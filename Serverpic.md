@@ -13,9 +13,7 @@ Cuando un Cliente se conecta a ServerPic, este le envía el texto <b>CONECTADO</
 
 En la siguiente imagen se observa una sesión de putty abierta con el servidor con el nombre de Julian, en azul `habla`el servidor, en amarillo lo hace el cliente.
 
-
-![ConexionaServerPic.PNG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/uKCsYA4rSLqPKG9pXzpm_ConexionaServerPic.PNG)
-
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ConexionaServerPic.PNG)
 
 Los Clientes, una vez conectados tienen acceso a una serie de funcionalidades que les ofrece el Servidor, estas funcionalidades se han ido ampliando, modificando y sustituyendo en función de las necesidades que se han ido presentando.
 
@@ -35,7 +33,7 @@ Julian-:-Hola Pepe, como estas?
 En la siguiente imagen se observa ese dialogo entre dos Clientes conectados a ServerPic.
 También se observa como el Cliente **Julian** manda el comando <b>Hora</b> al servidor y este le responde o, como **Julian**, manda el texto <b>Latido</b> al Servidor y este le responde <b>Ok</b>. 
 
-![Dialogo.PNG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/3qbsDH2eSRaKK4i8SiJc_Dialogo.PNG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dialogo.PNG)
 
 Como se dijo, un Cliente podrá ser cualquier cosa capaz de abrir un socket. Entre 'cualquier cosa' se contemplan los sensores y actuadores por un lado y por otro los ordenadores, tablets, teléfonos que abrirán socket en el Servidor mediante putty, php, Javascript... para hacer de interfaces del sistema.
 
