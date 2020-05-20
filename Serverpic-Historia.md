@@ -1,4 +1,4 @@
-###### 1.- Un poco de historia
+### 1.- Un poco de historia
  
 
 En realidad este proyecto se inició hace ya unos cuantos años
@@ -7,16 +7,21 @@ Durante muchos años,  mis obligaciones profesionales me tuvieron apartado de la
 En la etapa universitaria de Oscar, mi hijo, me vi en la necesidad de 'reengancharme' a la electrónica para asesorarle en sus estudios y un buen día nos planteamos la podsibilidad de telecontrolar distintos dispositivos del hogar con electrónica diseñada por nosotros para poderla personalizar a nuestras necesidades y para que resultara lo mas económica posible. El aportaba programación y tecnologías actuales y yo algo de conocimientos de electrónica y experiencia.
 
 En esa época, todavía no se comercializaba el ESP8266, los primeros intentos los realizamos con el modulo RN-171, un buen dispositivo pero excesivamente caro para utilizarlo de forma masiva en un sistema.
-<img class="center" src="https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/P4kwo2FfTNqpQH9hxWuu_RN-171.jpg">
+
+<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/RN-171.jpg">
 
 El precio del RN-171 nos hizo buscar dispositivos que fueran mas económicos y, descubrimos y probamos con éxito el HLK-RM04 de Hi-Link: Este transceptor WIFI es relativamente pequeño  pero necesitaba un microcontrolador para poderlo gestionar.
 
 Diseñamos una placa con el PIC 18F2550 y conseguimos unos resultados gratificantes aunque el dispositivo final era algo voluminoso por que, a la placa ( 50 x 50 mm ), se le debía añadir una fuente de alimentación.
 
 Es un modulo con muchas posibilidades, además de WIFI gestiona también puertos Ethernet, incluye una web de configuración sin embargo no conseguimos hacerlo lo suficientemente reducido para nuestras necesidades.
-<img class="center" src="https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/baWquweWTIO8u7PnFtTy_HLK-RM04.jpg" style="zoom:50%;">
+
+<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/HLK-RM04.jpg" style="zoom:50%;">
+
 Nos pusimos a buscar soluciones que nos permitieran diseñar dispositivos de control domótico mas pequeños, nos encontramos entonces con el modulo Linkit 7681 de Meidatec Labs.
-<img class="center" src="https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/ab2BSz9bQxqYmSmRF29g_Linkit7681.jpg">
+
+<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/HLK-RM04.jpg">
+
 Un módulo de reducidas dimensiones y lo mas importante es que dentro del mismo se incluye un microcontrolador con varios pines de  Entradas/Salidas. Parecía la solución ideal
 
 Mediatek Labs ofrece para este dispositivo una placa de desarrollo y un SDK para su programación. Los resultados fueron también satisfactorios.
