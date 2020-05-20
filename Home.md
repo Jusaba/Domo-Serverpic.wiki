@@ -5,7 +5,7 @@ Se pretende conseguir un sistema abierto, flexible, económico y accesible a cua
 
 En la siguiente figura se observa una distribución general del sistema
 
-![Instalacion domotica](s3://bucket.jusaba.imagenes/bFgSkh9RVSBGasMFZbNa_InstalacionDomoticaNew.png)
+https://s3.amazonaws.com/bucket.jusaba.imagenes/bFgSkh9RVSBGasMFZbNa_InstalacionDomoticaNew.png
 
 El sistema está formado por:
 
