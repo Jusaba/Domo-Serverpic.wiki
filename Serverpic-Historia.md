@@ -59,4 +59,4 @@ Acabado el curso de Arduino.... se produjo el milagro, descubrímos que era posi
 
 
 
-El siguiente paso es continuar con la descripción de [[Serverpic|Serverpic/Serverpic]]
+El siguiente paso es continuar con la descripción de [[Serverpic|Serverpic]]
