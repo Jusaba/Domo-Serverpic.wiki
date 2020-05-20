@@ -1,5 +1,4 @@
 ### 1.- Un poco de historia
- 
 
 En realidad este proyecto se inició hace ya unos cuantos años
 Durante muchos años,  mis obligaciones profesionales me tuvieron apartado de la electrónica, programación y cacharreria en general.
