@@ -1,1 +1,2 @@
-Como se describió en la [Introducción](https://github.com/Jusaba/Domo-Serverpic.wiki.git)
+Como se describió en la [Introducción](https://github.com/Jusaba/Domo-Serverpic.wiki.git), el sistema domótico se compone de la centralita, los terminales y los dispositivos entre los que diferenciábamos entre transductores y sensores.
+En este apartado se va a profundiczar en los dispositivos. Tal como se indico e esa introducción, el objetivo del proyecto 
