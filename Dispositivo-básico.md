@@ -1,1 +1,1 @@
-Como se ha ido adelantando en páginas anteriores, los dispositivos 
+Como se describió en la 
