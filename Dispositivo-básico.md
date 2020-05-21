@@ -1,1 +1,1 @@
-Como se describió en la 
+Como se describió en la [Introducción](https://github.com/Jusaba/Domo-Serverpic.wiki.git)
