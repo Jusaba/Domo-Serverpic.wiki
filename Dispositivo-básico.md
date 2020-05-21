@@ -1,0 +1,1 @@
+Como se ha ido adelantando en páginas anteriores, los dispositi
