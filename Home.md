@@ -28,7 +28,7 @@ Para sensores y actuadores, aunque hay muchas posibilidades se ha optado por des
 
 Aunque ya se han diseñado varios sensores y actuadores, como se ha comentado, no es un sistema cerrado, la descripción del software permitirá diseñar nuevos elementos en función de las necesidades y la electrónica disponible. **Se trata pues de proporcionar herramientas y conocimientos para poder desarrollar unos módulos lo más simples y económicos posibles que puedan iteractuar entre ellos y puedan ser telecontrolados desde internet**.
 
-Este proyecto es una apuesta personal que viene ya de hace unos cuantos años segun se describe en el apartado [[Un poco de historia|Serverpic/Historia]], si no te apetece conocer la historia del proyecto, puedes ir directamente a la sección [[Serverpic|Serverpic/Serverpic]]
+Este proyecto es una apuesta personal que viene ya de hace unos cuantos años segun se describe en el apartado [[Un poco de historia|Serverpic/Historia]], si no te apetece conocer la historia del proyecto, puedes ir directamente a la sección [[Serverpic|Serverpic]]
 
 
 
