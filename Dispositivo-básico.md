@@ -3,4 +3,4 @@ En este apartado se va a profundizar en los dispositivos. Tal como se indico e e
 
 Tanto los sensores como los transductores serán elementos que se conectarán a Serverpic y, unos, esperarán a recibir ordenes para convertirlas en actuaciones y otros, recogerán información del entorno y la mandarán a algún destinatario conectado a Serverpic.
 
-
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.png)
