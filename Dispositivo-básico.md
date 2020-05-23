@@ -5,11 +5,12 @@ Tanto los sensores como los transductores serán elementos que se conectarán a 
 
 Inicialmente, los dispositivos deben ser configurados, es decir, se les debe indicar a que SSID conectarse, la ubicación de Serverpic y el nombre con el que se ha de conectar, para ello, cuando el dispositivo se arranca por primera vez, crea una red wifi y conectándonos a ella con un terminal, le proporcionaremos los datos de configuración. Una vez configurado, el dispositivo guarda los parámetros en la EEPROM de forma que cuando arranque de nuevo, pueda recuperar esos datos y utilizarlos para conectarse a Serverpic. Una vez conectado a Serverpic, el dispositivo, además de aceptar ordenes y proporcionar información, debe supervisar la conexión con Serverpic y responder a las peticiones de hardware que se le puedan hacer en local ( pulsador on/off, reset, .... ).
 
-Según la función para la que se diseñe cada dispositivo, aceptará unas ordenes y proporcionara una información que será particular de cada diseño sin embargo, lo que es la configuración, la conexión, la gestión de la EEPROM...... son facilidades que van a compartir todos los dispotivos. Para dotas a los dispositivos de esas facilidades se han diseñado unas librerías que serán la base de cualquier dispostivio.
+Según la función para la que se diseñe cada dispositivo, aceptará unas ordenes y proporcionara una información que será particular de cada diseño, sin embargo, lo que es la configuración, la conexión, la gestión de la EEPROM...... son facilidades que van a compartir todos los dispotivos. Para dotas a los dispositivos de esas facilidades se han diseñado unas librerías que serán la base de cualquier dispostivio.
 
 Las librerías se encuentran en el repositorio y se componen de los siguiemtes módulos
 ```
-Configuracion 	Funciones para configurar el módulo. Crea una estructura de datos de configuración ( DataConfig ) y las funciones para almacenrla y recuperarla de la EEPROM
+Configuracion 	Funciones para configurar el módulo. Crea una estructura de datos de configuración ( DataConfig ) y las 
+                funciones para almacenrla y recuperarla de la EEPROM
 Eprom 		Funciones para operar con la EEPROM. Permiten guardar/recuperar configuraciónes del módulo a/de la EEPROM   
 Global 		Funciones y parametros generales de la aplicacion que por definición no pueden ser ubicadas en módulos de software específicos. 	
 ModoAP 		Funciones que ponen el módulo en modo AP, envía la página de configuración, una ver rellenada, la recibe y extrae los datos de configuración para grabarla en Eprom con los paquetes anteriores.
