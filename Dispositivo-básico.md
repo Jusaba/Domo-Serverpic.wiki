@@ -8,8 +8,15 @@ Inicialmente, los dispositivos deben ser configurados, es decir, se les debe ind
 Según la función para la que se diseñe cada dispositivo, aceptará unas ordenes y proporcionara una información que será particular de cada diseño sin embargo, lo que es la configuración, la conexión, la gestión de la EEPROM...... son facilidades que van a compartir todos los dispotivos. Para dotas a los dispositivos de esas facilidades se han diseñado unas librerías que serán la base de cualquier dispostivio.
 
 Las librerías se encuentran en el repositorio y se componen de los siguiemtes módulos
-
-
+```
+Configuracion.h 	Funciones para configurar el módulo. Crea una estructura de datos de configuración ( DataConfig ) y las funciones para almacenrla y recuperarla de la EEPROM
+ *	- Eprom.h 		Funciones para operar con la EEPROM. Permiten guardar/recuperar configuraciónes del módulo a/de la EEPROM   
+ *	- Global.h 		Funciones y parametros generales de la aplicacion que por definición no pueden ser ubicadas en módulos de software específicos. 	
+ *	- ModoAP.h 		Funciones que ponen el módulo en modo AP, envía la página de configuración, una ver rellenada, la recibe y extrae los datos de configuración para grabarla en Eprom con los paquetes anteriores.
+ *	- ModoOTA.h 		Funciones que ponen el módulo en modo OTA para grabación del modulo de forma inalambrica
+ *	- ModoSTA.h 		Funciones que ponen el módulo en modo STA y lo conecta a la red correspondiente a la configuración guardada en EEPROM
+ *	- Servidor.h 		Funciones que conectan el módulo a ServerPic y gestiona la comunicación desde y hacia  ServerPic mediante una estructura de datos definida en este modulo ( Telegrama )	
+```
 
 
  
