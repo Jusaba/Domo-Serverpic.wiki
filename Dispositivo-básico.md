@@ -27,6 +27,6 @@ Servidor 	Funciones que conectan el módulo a ServerPic y gestiona la comunicaci
                 modulo ( Telegrama )	
 ```
 
-
+[librerias](https://github.com/Jusaba/Domo-Serverpic/blob/master/html/index.html)
  
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.png)
