@@ -13,9 +13,9 @@ Configuracion 	Funciones para configurar el módulo. Crea una estructura de dato
 Eprom 		Funciones para operar con la EEPROM. Permiten guardar/recuperar configuraciónes del módulo a/de la EEPROM   
 Global 		Funciones y parametros generales de la aplicacion que por definición no pueden ser ubicadas en módulos de software específicos. 	
 ModoAP 		Funciones que ponen el módulo en modo AP, envía la página de configuración, una ver rellenada, la recibe y extrae los datos de configuración para grabarla en Eprom con los paquetes anteriores.
-ModoOTA 		Funciones que ponen el módulo en modo OTA para grabación del modulo de forma inalambrica
-ModoSTA 		Funciones que ponen el módulo en modo STA y lo conecta a la red correspondiente a la configuración guardada en EEPROM
-Servidor 		Funciones que conectan el módulo a ServerPic y gestiona la comunicación desde y hacia  ServerPic mediante una estructura de datos definida en este modulo ( Telegrama )	
+ModoOTA 	Funciones que ponen el módulo en modo OTA para grabación del modulo de forma inalambrica
+ModoSTA 	Funciones que ponen el módulo en modo STA y lo conecta a la red correspondiente a la configuración guardada en EEPROM
+Servidor 	Funciones que conectan el módulo a ServerPic y gestiona la comunicación desde y hacia  ServerPic mediante una estructura de datos definida en este modulo ( Telegrama )	
 ```
 
 
