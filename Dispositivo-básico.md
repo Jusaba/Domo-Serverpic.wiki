@@ -10,10 +10,10 @@ Según la función para la que se diseñe cada dispositivo, aceptará unas orden
 Las librerías se encuentran en el repositorio y se componen de los siguiemtes módulos
 ```
 Configuracion 	Funciones para configurar el módulo. Crea una estructura de datos de configura-
-                ción ( DataConfig ) y las funciones para almacenrla y recuperar de la EPROM
-Eprom 		Funciones para operar con la EEPROM. Permiten guardar/recuperar configuraciónes 
+                ción ( DataConfig ) y las funciones para almacenarla y recuperarla de la EPROM.
+Eprom 		Funciones para operar con la EEPROM. Permiten guardar/recuperar configuraciones 
                 del módulo en/de la EEPROM   
-Global 		Funciones y parametros generales de la aplicacion que por definición no pueden 
+Global 		Funciones y parámetros generales de la aplicación que por definición no pueden 
                 ser ubicadas en módulos de software específicos. 	
 ModoAP 		Funciones que ponen el módulo en modo AP, envía la página de configuración, 
                 una ver rellenada, la recibe y extrae los datos de configuración para 
