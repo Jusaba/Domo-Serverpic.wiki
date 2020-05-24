@@ -56,39 +56,37 @@ void setup() {
   {																							 
 	ModoAP();																		
   }else{																				
- 	if ( ClienteSTA() )																//Lo poenmos en modo STA y nos conectamos a la SSID
-		{																				//Si jha conseguido conectarse a ls SSID en modo STA
-	        if ( ClienteServerPic () )													//Intentamos conectar a ServerPic
-    		{
-				CheckFirmware();    													//Comprobamos si el firmware esta actualizado a la ultima version
-		    	#ifdef Debug
+ 	if ( ClienteSTA() )																		 
+	{																					        
+		 if ( ClienteServerPic () )													    			 
+		 {
+			CheckFirmware();    															    	 
+			#ifdef Debug
         			Serial.println(" ");
         			Serial.println("Conectado al servidor...");
       			#endif 
+			DataConfig aCfg = EpromToConfiguracion ();     											 
+			char USUARIO[1+aCfg.Usuario.length()]; 
+			(aCfg.Usuario).toCharArray(USUARIO, 1+1+aCfg.Usuario.length()); 
+			cDispositivo = USUARIO;
+			lHomeKit = aCfg.lHomeKit;
+			lWebSocket = aCfg.lWebSocket;
+			lEstadisticas = aCfg.lEstadisticas;
 
-				DataConfig aCfg = EpromToConfiguracion ();     							//Leemos la configuracin de la EEprom
-				char USUARIO[1+aCfg.Usuario.length()]; 
-				(aCfg.Usuario).toCharArray(USUARIO, 1+1+aCfg.Usuario.length());         //Almacenamos en el array USUARIO el nombre de usuario 
-				cDispositivo = USUARIO;
-				lHomeKit = aCfg.lHomeKit;
-				lWebSocket = aCfg.lWebSocket;
-				lEstadisticas = aCfg.lEstadisticas;
-
-				if ( lEstadisticas )													//Si están habilitadas las estadisticas, actualizamos el numero de inicios
-				{
+			if ( lEstadisticas )																	 
+			{
 					GrabaVariable ("inicios", 1 + LeeVariable("inicios") );
-				}
+			}
 
-				//#endif
     		}
     	}	
-	}
-    cSalida = LeeValor();																//Arrancamos con el ultimo valor
-    if ( cSalida == "ERROR")															//Si no habia ultimo valor, arrancamos con On
-    {
+  }
+  cSalida = LeeValor();																    
+  if ( cSalida == "ERROR")															    
+  {
     	DispositivoOn();			
-    }else{																				//Si existia ultimo valor, arrancamos con el valor registrado
-    	if (cSalida == "On")
+  }else{																				    	 
+	if (cSalida == "On")
     	{
     		DispositivoOn();
     	}
@@ -96,6 +94,6 @@ void setup() {
     	{
     		DispositivoOff();
     	}	
-	}	
+  }	
 }
 ```
