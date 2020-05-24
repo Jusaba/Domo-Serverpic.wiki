@@ -26,7 +26,8 @@ Servidor 	Funciones que conectan el módulo a ServerPic y gestiona la comunicaci
                 desde y hacia  ServerPic mediante una estructura de datos definida en este 
                 modulo ( Telegrama )	
 ```
+Como se decía, estas librerías contienen las funciones comunes a todos los dispositivos, cualquier dispositivo hará uso de estas librerías para desarrollar la función para la que fué diseñado 
 
-[librerias](https://github.com/Jusaba/Domo-Serverpic/blob/master/html/index.html)
+En la siguiente figura se describe el diagrama de flujo de funcionamiento de un módulo básico
  
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.png)
