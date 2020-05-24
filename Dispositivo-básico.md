@@ -69,20 +69,26 @@ void setup() {
   //Lee el Flag de configuracion
   //----------------------------------
   if ( LeeByteEprom ( FlagConfiguracion ) == 0 )											 
-  {				
+  {
+	//-------------------------------------------		
 	//Si es 0 se pone en modo AP para la configuracion
 	//Se crea la red Jusaba con passwoer 24081960
 	//Conectandosnos con terminal e esta red a la direccion 192.168.4.1
-	//Se presenta formulario de configuracion 																			 
+	//Se presenta formulario de configuracion 
+	//-------------------------------------------																			 
 	ModoAP();																		
-  }else{	
+  }else{
+	//-------------------------------------------
 	//Si es 1, ponemos el modulo en modo STA
 	//Se leen datos de configuracion y se conecta a la SSID																			
+	//-------------------------------------------
  	if ( ClienteSTA() )																		 
-	{																					        
+	{	
+		//-------------------------------------------																			        
 	 	//Si se ha conectado a la SSID
 	 	//Leemos la configuracion de la conexion a
 	 	//Serverpic y establecemos conexion
+		//------------------------------------------
 		 if ( ClienteServerPic () )													    			 
 		 {
 			//-------------------------------------------
