@@ -39,3 +39,67 @@ Si cuando arranca el módulo, el flag de configuración está a 1 indica que ya 
 Una vez conectado a Serverpic, se recuperan otros datos de configuración que indicará al módulo si tiene que interactuar con HomeKit y WebSocket y si tiene que gestionar estadisticas de arranques, perdidas de conexión y recepción de comandos.
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado. 
 
+```
+#include "ServerPic.h"
+#include "IO.h"
+
+void setup() {
+
+  	#ifdef Debug																		//Usamos el puereto serie solo para debugar	
+		Serial.begin(9600);																//Si no debugamos quedan libres los pines Tx, Rx para set urilizados
+		Serial.println("Iniciando........");
+	#endif
+	EEPROM.begin(128);																	//Reservamos zona de EEPROM
+
+  	pinMode(PinReset, INPUT_PULLUP);           											//Configuramos el pin de reset como entrada
+
+
+	if ( LeeByteEprom ( FlagConfiguracion ) == 0 )										//Comprobamos si el Flag de configuracion esta a 0
+	{																					// y si esta
+		ModoAP();																		//Lo ponemos en modo AP
+
+	}else{																				//Si no esta
+ 
+		if ( ClienteSTA() )																//Lo poenmos en modo STA y nos conectamos a la SSID
+		{																				//Si jha conseguido conectarse a ls SSID en modo STA
+	        if ( ClienteServerPic () )													//Intentamos conectar a ServerPic
+    		{
+				CheckFirmware();    													//Comprobamos si el firmware esta actualizado a la ultima version
+		    	#ifdef Debug
+        			Serial.println(" ");
+        			Serial.println("Conectado al servidor...");
+      			#endif 
+
+				DataConfig aCfg = EpromToConfiguracion ();     							//Leemos la configuracin de la EEprom
+				char USUARIO[1+aCfg.Usuario.length()]; 
+				(aCfg.Usuario).toCharArray(USUARIO, 1+1+aCfg.Usuario.length());         //Almacenamos en el array USUARIO el nombre de usuario 
+				cDispositivo = USUARIO;
+				lHomeKit = aCfg.lHomeKit;
+				lWebSocket = aCfg.lWebSocket;
+				lEstadisticas = aCfg.lEstadisticas;
+
+				if ( lEstadisticas )													//Si están habilitadas las estadisticas, actualizamos el numero de inicios
+				{
+					GrabaVariable ("inicios", 1 + LeeVariable("inicios") );
+				}
+
+				//#endif
+    		}
+    	}	
+	}
+    cSalida = LeeValor();																//Arrancamos con el ultimo valor
+    if ( cSalida == "ERROR")															//Si no habia ultimo valor, arrancamos con On
+    {
+    	DispositivoOn();			
+    }else{																				//Si existia ultimo valor, arrancamos con el valor registrado
+    	if (cSalida == "On")
+    	{
+    		DispositivoOn();
+    	}
+    	if (cSalida == "Off")
+    	{
+    		DispositivoOff();
+    	}	
+	}	
+}
+```
