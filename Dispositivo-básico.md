@@ -5,9 +5,8 @@ Tanto los sensores como los transductores serán elementos que se conectarán a 
 
 Inicialmente, los dispositivos deben ser configurados, es decir, se les debe indicar a que SSID conectarse, la ubicación de Serverpic y el nombre con el que se ha de conectar, para ello, cuando el dispositivo se arranca por primera vez, crea una red wifi y conectándonos a ella con un terminal, le proporcionaremos los datos de configuración. Una vez configurado, el dispositivo guarda los parámetros en la EEPROM de forma que cuando arranque de nuevo, pueda recuperar esos datos y utilizarlos para conectarse a Serverpic. Una vez conectado a Serverpic, el dispositivo, además de aceptar ordenes y proporcionar información, debe supervisar la conexión con Serverpic y responder a las peticiones de hardware que se le puedan hacer en local ( pulsador on/off, reset, .... ).
 
-Según la función para la que se diseñe cada dispositivo, aceptará unas ordenes y proporcionara una información que será particular de cada diseño, sin embargo, lo que es la configuración, la conexión, la gestión de la EEPROM...... son facilidades que van a compartir todos los dispositivos. Para dotar a los dispositivos de esas facilidades se han diseñado unas librerías que serán la base de cualquier dispositivo.
+Según la función para la que se diseñe cada dispositivo, aceptará unas ordenes y proporcionara una información que será particular de cada diseño, no es lo mismo un interruptor que uns sonda de temperatura o un detector de inundación, cada dispositivo tiene unos comportamientos particulares,  sin embargo, lo que es la configuración, la conexión, la gestión de la EEPROM...... son facilidades que van a compartir todos ellos. Para proporcionar esas facilidades se han diseñado unas librerías que se encuentran en un [repositorio](https://github.com/oscarsm91/LibreriasServerpic) y se componen de los siguientes módulos
 
-Las librerías se encuentran en el [repositorio](https://github.com/oscarsm91/LibreriasServerpic) y se componen de los siguientes módulos
 ```
 Configuracion 	Funciones para configurar el módulo. Crea una estructura de datos de configura-
                 ción ( DataConfig ) y las funciones para almacenarla y recuperarla de la EPROM.
@@ -26,8 +25,10 @@ Servidor 	Funciones que conectan el módulo a ServerPic y gestiona la comunicaci
                 desde y hacia  ServerPic mediante una estructura de datos definida en este 
                 modulo ( Telegrama )	
 ```
-Como se decía, estas librerías contienen las funciones comunes a todos los dispositivos, cualquier dispositivo hará uso de estas librerías para desarrollar la función para la que fué diseñado 
+Como se decía, estas librerías contienen las funciones comunes a todos los dispositivos, cualquier dispositivo hará uso de estas librerías para desarrollar la función para la que fue diseñado.
 
-En la siguiente figura se describe el diagrama de flujo de funcionamiento de un módulo básico
+Para el desarrollo de los dispositivos partiremos de una estructura básica desarrollada sobre un módulo al que se he denominado **Módulo Básico**  
+
+En la siguiente figura se describe el diagrama de flujo de funcionamiento de un módulo básico en el que se basará cualquier dispositivo que se desee conectar a Serverpic.
  
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.png)
