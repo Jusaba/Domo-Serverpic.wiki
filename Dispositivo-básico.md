@@ -33,13 +33,20 @@ En la siguiente figura se describe el diagrama de flujo de funcionamiento de un 
  
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.jpg)
 
+El diagrama de flujo se ha dividido en los dos bloques típicos utilizados en Arduino: Setup() y Loop()
+
+El el bloque Setup() se configuran los terminales del módulo y se gestiona el arranque
+
 Cuando arranca el módulo, lo primero que se hace es cargar las librerias y los ficheros de configuración, inmediatamente después, recupera el flag de configuración grabado en EPROM, si el flag es 0, entiende el módulo que no está configurado y se pone en modo AP creando una red wifi  **Jusaba** con password **24081960**. Conectandose a esa red con un terminal en la dirección **192.168.4.1** se nos presenta un formulario de configuración que deberemos rellenar con los datos de la SSID, la ubicación de Serverpic y el nombre que deseamos para este dispositivo una vez se conecte a Serverpic. Con los datos rellenados, enviamos el formulario al módulo, este los almacenará en la Erpom para establecer la conexión, al mismo tiempo, se pone el flag de configuración a 1 para indicar al módulo en el próximo arranque que ya está configurado.
 
 Si cuando arranca el módulo, el flag de configuración está a 1 indica que ya está configurado, entonces, se recuperan de la Eprom los datos de conexión a la SSID y se conecta, si la conexión es satisfactoria, se recuperan los datos de conexión a Serverpic y se establece esa conexión. 
 Una vez conectado a Serverpic, se chaquea la versión del último firmware y si se actualiza si es necesario, luego se recuperan otros datos de configuración que indicará al módulo si tiene que interactuar con HomeKit y WebSocket y si tiene que gestionar estadisticas de arranques, perdidas de conexión y recepción de comandos.
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado. 
 
-El diagrama de flujo se ha dividido en los dos bloques típicos utilizados en Arduino: Setup() y Loop()
+En el bloque Loop() se supervisa el botón de reset, la conexión con el seervidor y se interactua con el.
+En primer lugar, se comprueba si el botón de reset está pulsado y, en caso de que esté pulsado comprueba si es una pulsación corta que hace un reset de encendiuso del módulo o una pulsación larga que restablece el módulo  a sus condiciones de fábrica. Si el reset no está pulsado, se comprueba si existe conexión con Serverpic y si se ha perdido la conexión hace intentos de reconexión hasta que lo consigue. Si la conexión es correcta, comprueba si se ha recibido alguan orden de serverpic o envia la infromación que corresponda, es decir, interactua con el sistema.
+
+
 A continuación se detalla el código de ambos bloques
 
 ```C++
