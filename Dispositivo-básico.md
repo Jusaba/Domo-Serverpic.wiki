@@ -45,8 +45,8 @@ El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispo
 
 void setup() {
 
-  	#ifdef Debug																		//Usamos el puereto serie solo para debugar	
-		Serial.begin(9600);																//Si no debugamos quedan libres los pines Tx, Rx para set urilizados
+  	#ifdef Debug																						 
+		Serial.begin(9600);																		 
 		Serial.println("Iniciando........");
 	#endif
 	EEPROM.begin(128);																	//Reservamos zona de EEPROM
