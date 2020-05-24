@@ -105,6 +105,10 @@ void setup() {
 			lWebSocket = aCfg.lWebSocket;
 			lEstadisticas = aCfg.lEstadisticas;
 
+			//-------------------------------------------
+	 		//Si están habilitadas las estadisticas
+	 		//Se actualiza el numero de reinicios	
+			//-------------------------------------------
 			if ( lEstadisticas )																	 
 			{
 					GrabaVariable ("inicios", 1 + LeeVariable("inicios") );
@@ -113,6 +117,11 @@ void setup() {
     		}
     	}	
   }
+  //---------------------------------------------------------
+  //Recuperamos el ultimo estado antes de que se desconectara
+  //Si no se habia registrado estado, se pone el dispositivo 
+  //en On
+  //---------------------------------------------------------
   cSalida = LeeValor();																    
   if ( cSalida == "ERROR")															    
   {
