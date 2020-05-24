@@ -45,22 +45,18 @@ El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispo
 
 void setup() {
 
-  	#ifdef Debug																						 
-		Serial.begin(9600);																		 
-		Serial.println("Iniciando........");
-	#endif
-	EEPROM.begin(128);																	//Reservamos zona de EEPROM
+  #ifdef Debug																						 
+	Serial.begin(9600);																		 
+	Serial.println("Iniciando........");
+  #endif
+  EEPROM.begin(128);																	
+  pinMode(PinReset, INPUT_PULLUP);           											
 
-  	pinMode(PinReset, INPUT_PULLUP);           											//Configuramos el pin de reset como entrada
-
-
-	if ( LeeByteEprom ( FlagConfiguracion ) == 0 )										//Comprobamos si el Flag de configuracion esta a 0
-	{																					// y si esta
-		ModoAP();																		//Lo ponemos en modo AP
-
-	}else{																				//Si no esta
- 
-		if ( ClienteSTA() )																//Lo poenmos en modo STA y nos conectamos a la SSID
+  if ( LeeByteEprom ( FlagConfiguracion ) == 0 )											 
+  {																							 
+	ModoAP();																		
+  }else{																				
+ 	if ( ClienteSTA() )																//Lo poenmos en modo STA y nos conectamos a la SSID
 		{																				//Si jha conseguido conectarse a ls SSID en modo STA
 	        if ( ClienteServerPic () )													//Intentamos conectar a ServerPic
     		{
