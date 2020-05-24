@@ -40,6 +40,11 @@ Una vez conectado a Serverpic, se recuperan otros datos de configuración que in
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado. 
 
 ```C++
+//----------------------------------
+// Carga de Librerias
+// Carga ficheros de configuración
+//----------------------------------
+
 #include "ServerPic.h"
 #include "IO.h"
 
@@ -49,8 +54,17 @@ void setup() {
 	Serial.begin(9600);																		 
 	Serial.println("Iniciando........");
   #endif
+ 
+  //----------------------------------
+  //Inicializa Eprom
+  //----------------------------------
   EEPROM.begin(128);																	
+
+  //----------------------------------
+  //Pin de Reset
+  //----------------------------------
   pinMode(PinReset, INPUT_PULLUP);           											
+
 
   if ( LeeByteEprom ( FlagConfiguracion ) == 0 )											 
   {																							 
