@@ -39,6 +39,9 @@ Si cuando arranca el módulo, el flag de configuración está a 1 indica que ya 
 Una vez conectado a Serverpic, se chaquea la versión del último firmware y si se actualiza si es necesario, luego se recuperan otros datos de configuración que indicará al módulo si tiene que interactuar con HomeKit y WebSocket y si tiene que gestionar estadisticas de arranques, perdidas de conexión y recepción de comandos.
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado. 
 
+El diagrama de flujo se ha dividido en los dos bloques típicos utilizados en Arduino: Setup() y Loop()
+A continuación se detalla el código de ambos bloques
+
 ```C++
 //----------------------------------
 // Carga de Librerias
