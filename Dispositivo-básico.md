@@ -39,7 +39,7 @@ Si cuando arranca el módulo, el flag de configuración está a 1 indica que ya 
 Una vez conectado a Serverpic, se recuperan otros datos de configuración que indicará al módulo si tiene que interactuar con HomeKit y WebSocket y si tiene que gestionar estadisticas de arranques, perdidas de conexión y recepción de comandos.
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado. 
 
-```
+```C++
 #include "ServerPic.h"
 #include "IO.h"
 
