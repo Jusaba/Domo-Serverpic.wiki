@@ -31,7 +31,7 @@ Para el desarrollo de los dispositivos partiremos de una estructura básica desa
 
 En la siguiente figura se describe el diagrama de flujo de funcionamiento de un **Módulo Básico** en el que se basará cualquier dispositivo que se desee conectar a Serverpic.
  
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.png)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.jpg)
 
 Cuando arranca el módulo, lo primero que se hace es cargar las librerias y los ficheros de configuración, inmediatamente después, recupera el flag de configuración grabado en EPROM, si el flag es 0, entiende el módulo que no está configurado y se pone en modo AP creando una red wifi  **Jusaba** con password **24081960**, conectandose a esa red con un terminal en la dirección **192.168.4.1** se nos presenta un formulario de configuración que deberemos rellenar con los datos de la SSID, la ubicación de Serverpic y el nombre que deseamos para este dispositivo una vez se conecte a Serverpic. Con los datos rellenados, enviamos el formulario al módulo que almacenará en la Erpom para establecer la conexión, al mismo tiempo, se pne el flag de configuración a 1 para indicar al módulo en el próximo arranque que ya está configurado.
 
