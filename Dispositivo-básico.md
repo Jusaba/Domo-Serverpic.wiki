@@ -250,8 +250,8 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//---------------------------------
 	//CARACTERISTICAS DE LA COMPILACION
 	//---------------------------------
-	#define Compiler "Stino";				//Compilador
-	#define VCore "2.5.2";					//Versión del Core Arduino
+	#define Compiler "Stino";	//Compilador
+	#define VCore "2.5.2";		//Versión del Core Arduino
 
 	#include "IO.h";
 
@@ -273,7 +273,7 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//----------------------------------------------
 	//Teimpo de Test de conexion
 	//----------------------------------------------
-	#define TiempoTest	14000			//Tiempo en milisegundos para Test de conexion a servidor
+	#define TiempoTest	14000		//Tiempo en milisegundos para Test de conexion a servidor
 
 
 	//----------------------------------------------
