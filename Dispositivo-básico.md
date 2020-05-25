@@ -283,7 +283,7 @@ Esta sería la estructura básica del fichero **serverpic.h**
 
 
 
-
+	//--------------------------------------------------------------------------
 	//Variables donde se almacenan los datos definidos anteriormente para 
 	//pasarlos a Serverpic.h para mandar la información del Hardware 
 	//y Software utilizados. 
@@ -292,21 +292,18 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//Con ese comando, el dispositivo mandara toda esta información al cliente 
 	//que se lo pida
 	//ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
-	//----------------------------
+	//--------------------------------------------------------------------------
+
 	//Datos del programa principal
-	//----------------------------
 	String VMain = VIno;
 	String Main = Ino; 
 	String VModulo = VBuild;
-	//----------------------------
+
 	//Datos de compilación
-	//----------------------------	
 	String Compilador = Compiler;
 	String VersionCore = VCore;
 
-	//----------------------------
 	//Datos de Hardware
-	//----------------------------	
 	String ModeloESP = Modelo;
 	String Board = Placa;
 
