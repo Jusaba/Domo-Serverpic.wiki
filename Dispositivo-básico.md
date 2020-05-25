@@ -155,29 +155,29 @@ void setup() {
 }
 ```
 ```C++
-  void loop() {
+void loop() {
 
-	TestBtnReset (PinReset);
+  TestBtnReset (PinReset);
 
-	if ( TiempoTest > 0 )
+  if ( TiempoTest > 0 )
+  {
+	if ( millis() > ( nMiliSegundosTest + TiempoTest ) )	
 	{
-		if ( millis() > ( nMiliSegundosTest + TiempoTest ) )	
+		nMiliSegundosTest = millis();
+		if ( !TestConexion() )
 		{
-			nMiliSegundosTest = millis();
-			if ( !TestConexion() )
-			{
-				//Aqui pondremos las acciones a ejecutar si se pierde la conexion
-				//Por ejemplo, se puede poner el dispositivo controlado en off que seria
-				//el estado deseado cuando perdemos la conexion y no lo podemos telecontrolar
-			}												                                                         
-    		}	
-	}
+			//Aqui pondremos las acciones a ejecutar si se pierde la conexion
+			//Por ejemplo, se puede poner el dispositivo controlado en off que seria
+			//el estado deseado cuando perdemos la conexion y no lo podemos telecontrolar
+		}												                                                         
+ 	}	
+  }
     	
-	oMensaje = Mensaje ();								 					 
-	if ( oMensaje.lRxMensaje)										/
-	{
-		//En este punto empieza el bloque de programa particular del dispositivo segun la utilizacion	
-	}
-    wdt_reset(); 													
+  oMensaje = Mensaje ();								 					 
+  if ( oMensaje.lRxMensaje)										/
+  {
+	//En este punto empieza el bloque de programa particular del dispositivo segun la utilizacion	
+  }
+  wdt_reset(); 													
 }
 ```
