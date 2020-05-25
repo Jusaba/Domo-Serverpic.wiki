@@ -315,3 +315,28 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//añadidas al programa principal
 
 ```
+El segundo de los ficheros, **IO.ino** contiene la asignación de pins's que se utilizarán en el dispositivo en función del modelo ESP utilizada en el hardware.
+
+```C++
+#ifndef IO_H
+	#define IO_H
+
+	#ifdef ESP01
+		#define Modelo "ESP01"
+		int PinReset = 0;
+		//Resto de PIN's utilizados en ESP01														
+	#endif
+	#ifdef ESP11
+		#define Modelo "ESP11"
+		int PinReset = 0;	
+		//Resto de PIN's utilizados en ESP11																					
+	#endif		
+	#ifdef ESP12
+		#define Modelo "ESP12"
+		int PinReset = 4;
+		//Resto de PIN's utilizados en ESP12																																	
+	#endif	
+#endif
+```
+Todo esto lo aquí expuesto, es la base de los dispositivos que se crearán para operar en Serverpic, luego, cada dispositivo específico tendrá sus particularidades.
+Aunque ahora todo esto  puede quedar algo confuso, en cuanto se detalle el software de un módulo específico quedará bastante más claro.  
