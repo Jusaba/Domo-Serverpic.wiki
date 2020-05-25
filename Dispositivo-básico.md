@@ -232,31 +232,21 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	unsigned long nMiliSegundosTest = 0;									
 
 
-	//----------------------------
-	//Declaracion de variables PARTICULARES
-	//----------------------------
+	//-------------------------------------------
+	//Declaración de variables PARTICULARES
+	//-------------------------------------------
+	//Aquí se declaran las variables particulares
+        //del programa principal
 
 
-	boolean lOnOff = 1;			//Flag que indica si el PIR está habilitado o no												
-	boolean lDispositivo = 0;												//Flag que indica que se ha dado la orden al  dispositivo remoto para que actue
-	boolean lPush ;														    //Flag donde para que indica si se usa Push o no ( 1/0 )
-
-	boolean lInput1 = 0;													//Flag donde se almacenará el estado de la entrada 1
-	boolean lInput2 = 0;													//Flag donde se almacenará el estado de la entrada 2
-	int nTipoEntrada = 0;													//Variable donde se alamcana el tipo de arranque segun tabla de definiciones tipos de netrada	
-
-	long nTiempoSueno = 0;													//Tiempo de sueño
-
-	long nTempoInicio = 0;													//Instante en el que se ejecuta una de las funciones de tratamiento de mode de despertado
-	
 	//----------------------------
 	//CARACTERISTICAS DISPOSITIVO
 	//----------------------------
-	#define ESP12							//Modelo de ESP8266
-	#define Ino "pir"						//Nombre del programa principal
-	#define VIno "1.0"						//Version del programa principal
-	#define Placa "Nodemcu"				    //Placa utilizada
-	#define VBuild  "13"
+	#define ESP12			//Modelo de ESP8266
+	#define Ino "basico"		//Nombre del programa principal
+	#define VIno "1.0"		//Version del programa principal
+	#define Placa "Nodemcu"		//Placa utilizada
+	#define VBuild  "1"		//Versión compilación
 	//---------------------------------
 	//CARACTERISTICAS DE LA COMPILACION
 	//---------------------------------
