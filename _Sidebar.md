@@ -6,4 +6,4 @@
 
 [home]: https://github.com/Jusaba/Domo-Serverpic.wiki.git
 [historia]: https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-Historia
-[home]:  https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic
+[Serverpic]:  https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic
