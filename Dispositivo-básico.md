@@ -167,12 +167,12 @@ void loop() {
 		if ( !TestConexion() )
 		{
 
-      	  	   //***************************************************************************
+      	  	   //**********************************************************************
 		   //Aqui pondremos las acciones a ejecutar si se pierde la conexion
 		   //Por ejemplo, se puede poner el dispositivo controlado en off que seria
 		   //el estado deseado cuando perdemos la conexion y no lo podemos 
 		   //telecontrolar
-      	  	   //***************************************************************************
+      	  	   //**********************************************************************
 		}												                                                         
  	}	
   }
