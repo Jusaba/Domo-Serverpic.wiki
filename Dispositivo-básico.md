@@ -167,11 +167,11 @@ void loop() {
 		if ( !TestConexion() )
 		{
 
-      	  		//***************************************************************************
-			//Aqui pondremos las acciones a ejecutar si se pierde la conexion
-			//Por ejemplo, se puede poner el dispositivo controlado en off que seria
-			//el estado deseado cuando perdemos la conexion y no lo podemos telecontrolar
-      	  		//***************************************************************************
+      	  	   //***************************************************************************
+		   //Aqui pondremos las acciones a ejecutar si se pierde la conexion
+		   //Por ejemplo, se puede poner el dispositivo controlado en off que seria
+		   //el estado deseado cuando perdemos la conexion y no lo podemos telecontrolar
+      	  	   //***************************************************************************
 		}												                                                         
  	}	
   }
@@ -179,10 +179,10 @@ void loop() {
   oMensaje = Mensaje ();								 					 
   if ( oMensaje.lRxMensaje)										
   {
-	//*******************************************************************************************
-	//En este punto empieza el bloque de programa particular del dispositivo según la utilización
-	//Se analiza el mensaje recibido y se actúa en cinsecuencia
-	//*******************************************************************************************
+     //*******************************************************************************************
+     //En este punto empieza el bloque de programa particular del dispositivo según la utilización
+     //Se analiza el mensaje recibido y se actúa en cinsecuencia
+     //*******************************************************************************************
   }
   wdt_reset(); 													
 }
