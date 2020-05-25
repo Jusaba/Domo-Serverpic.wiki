@@ -39,9 +39,9 @@ El el bloque Setup() se configuran los terminales del módulo y se gestiona el a
 
 Cuando arranca el módulo, lo primero que se hace es cargar las librerias y los ficheros de configuración, inmediatamente después, recupera el flag de configuración grabado en EPROM, si el flag es 0, entiende el módulo que no está configurado y se pone en modo AP creando una red wifi  **Jusaba** con password **24081960**. Conectandose a esa red con un terminal en la dirección **192.168.4.1** se nos presenta un formulario de configuración que deberemos rellenar con los datos de la SSID, la ubicación de Serverpic y el nombre que deseamos para este dispositivo una vez se conecte a Serverpic. Con los datos rellenados, enviamos el formulario al módulo, este los almacenará en la Erpom para establecer la conexión, al mismo tiempo, se pone el flag de configuración a 1 para indicar al módulo en el próximo arranque que ya está configurado.
 
-Si cuando arranca el módulo, el flag de configuración está a 1 indica que ya está configurado, entonces, se recuperan de la Eprom los datos de conexión a la SSID y se conecta, si la conexión es satisfactoria, se recuperan los datos de conexión a Serverpic y se establece esa conexión. 
-Una vez conectado a Serverpic, se chaquea la versión del último firmware y si se actualiza si es necesario, luego se recuperan otros datos de configuración que indicará al módulo si tiene que interactuar con HomeKit y WebSocket y si tiene que gestionar estadisticas de arranques, perdidas de conexión y recepción de comandos.
-El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado. 
+Si cuando arranca el módulo, el flag de configuración está a 1 el módulo entiende que ya fué configurado, entonces, se recuperan de la Eprom los datos de conexión a la SSID y se intenta conectar, si la conexión es satisfactoria, se recuperan los datos de conexión a Serverpic y se establece esa conexión. 
+Una vez conectado a Serverpic, se chequea la versión del último firmware publicado y se actualiza si es necesario, luego se recuperan otros datos de configuración que indicará al módulo si tiene que interactuar con HomeKit y WebSocket y si tiene que gestionar estadisticas de arranques, perdidas de conexión y recepción de comandos.
+El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado, esto es útil para cuando el dispositivo se desconecto por un fallo de red electrica ( por ejempolo ). Cuando el dispositivo se inicia por primera vez, no existe ultimo valor y recibe del servidor el texto **ERROR**. 
 
 En el bloque Loop() se supervisa el botón de reset, la conexión con el seervidor y se interactua con el.
 En primer lugar, se comprueba si el botón de reset está pulsado y, en caso de que esté pulsado comprueba si es una pulsación corta que hace un reset de encendiuso del módulo o una pulsación larga que restablece el módulo  a sus condiciones de fábrica. Si el reset no está pulsado, se comprueba si existe conexión con Serverpic y si se ha perdido la conexión hace intentos de reconexión hasta que lo consigue. Si la conexión es correcta, comprueba si se ha recibido alguan orden de serverpic o envia la infromación que corresponda, es decir, interactua con el sistema.
@@ -152,5 +152,32 @@ void setup() {
     	//contenido del ultimo valor
     	//*******************************	
   }	
+}
+```
+```C++
+  void loop() {
+
+	TestBtnReset (PinReset);
+
+	if ( TiempoTest > 0 )
+	{
+		if ( millis() > ( nMiliSegundosTest + TiempoTest ) )	
+		{
+			nMiliSegundosTest = millis();
+			if ( !TestConexion() )
+			{
+				//Aqui pondremos las acciones a ejecutar si se pierde la conexion
+				//Por ejemplo, se puede poner el dispositivo controlado en off que seria
+				//el estado deseado cuando perdemos la conexion y no lo podemos telecontrolar
+			}												                                                         
+    		}	
+	}
+    	
+	oMensaje = Mensaje ();								 					 
+	if ( oMensaje.lRxMensaje)										/
+	{
+		//En este punto empieza el bloque de programa particular del dispositivo segun la utilizacion	
+	}
+    wdt_reset(); 													
 }
 ```
