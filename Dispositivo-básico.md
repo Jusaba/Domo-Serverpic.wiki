@@ -194,5 +194,360 @@ El primero de ellos, **Serverpic.h**, en el primero de sus bloques contiene la c
 
 Esta sería la estructura básica del fichero **serverpic.h**
 ```C++
+#ifndef SERVERPIC_H
+  #define SERVERPIC_H
+	//----------------------------------------------
+	//Include
+	//----------------------------------------------
+	#include <ESP8266WiFi.h>
+	#include <WiFiClient.h> 
+	#include <ESP8266WebServer.h>
+	#include <WiFiUdp.h>
+	#include <ArduinoOTA.h>
 
+	#include "Global.h"
+	#include "Configuracion.h"
+	#include "Eprom.h"
+	#include "ModoAP.h"
+	#include "ModoSTA.h"
+	#include "Servidor.h"
+
+
+
+	//----------------------------
+	//Declaracion de variables UNIVERSALES
+	//----------------------------
+	ESP8266WebServer server(80);												 
+	WiFiClient Cliente;															 
+	Telegrama oMensaje;									 					 
+	String cDispositivo = String(' ');											 
+	String cSalida;																 
+	boolean lEstado = 0;														 
+	boolean lConexionPerdida = 0;											
+
+	boolean lHomeKit;													    	 
+	boolean lWebSocket ;  														 
+	boolean lEstadisticas;													
+ 
+	unsigned long nMiliSegundosTest = 0;									
+
+
+	//----------------------------
+	//Declaracion de variables PARTICULARES
+	//----------------------------
+
+
+	boolean lOnOff = 1;														//Flag que indica si el PIR está habilitado o no												
+	boolean lDispositivo = 0;												//Flag que indica que se ha dado la orden al  dispositivo remoto para que actue
+	boolean lPush ;														    //Flag donde para que indica si se usa Push o no ( 1/0 )
+
+	boolean lInput1 = 0;													//Flag donde se almacenará el estado de la entrada 1
+	boolean lInput2 = 0;													//Flag donde se almacenará el estado de la entrada 2
+	int nTipoEntrada = 0;													//Variable donde se alamcana el tipo de arranque segun tabla de definiciones tipos de netrada	
+
+	long nTiempoSueno = 0;													//Tiempo de sueño
+
+	long nTempoInicio = 0;													//Instante en el que se ejecuta una de las funciones de tratamiento de mode de despertado
+	
+	//----------------------------
+	//CARACTERISTICAS DISPOSITIVO
+	//----------------------------
+	#define ESP12							//Modelo de ESP8266
+	#define Ino "pir"						//Nombre del programa principal
+	#define VIno "1.0"						//Version del programa principal
+	#define Placa "Nodemcu"				    //Placa utilizada
+	#define VBuild  "13"
+	//---------------------------------
+	//CARACTERISTICAS DE LA COMPILACION
+	//---------------------------------
+	#define Compiler "Stino";				//Compilador
+	#define VCore "2.5.2";					//Versión del Core Arduino
+
+	#include "IO.h";
+
+
+
+	//----------------------------------------------
+	//DEBUG
+	//----------------------------------------------
+	#define Debug
+	//----------------------------------------------
+	//Pulsador-LED !SOLO PARA OUTLET!
+	//----------------------------------------------	
+	#define Led
+	//----------------------------------------------
+	//HOME KIT
+	//----------------------------------------------
+	//#define HomeKit
+
+	//----------------------------------------------
+	//Teimpo de Test de conexion
+	//----------------------------------------------
+	#define TiempoTest	14000												//Tiempo en milisegundos para Test de conexion a servidor
+
+
+	//----------------------------------------------
+	//TiEmpo de rebotes
+	//----------------------------------------------
+ 	#define TempoRebotes 150
+
+
+	//----------------------------------------------
+ 	//Definiciones tipo de entrada
+	//----------------------------------------------
+	#define TipoEntrada1				1
+	#define TipoEntrada2				2
+	#define TipoEntradaTemporizacion	3
+	#define TipoEntradaNormal			4
+	#define TipoEntradaOrden			5 	
+
+	//-----------------------------------------------
+	//Tiempos de sueño en segundos
+	//-----------------------------------------------
+	#define TiempoSuenoNormal			60
+
+
+	//Variables donde se almacenan los datos definidos anteriormente para pasarlos a Serverpic.h
+	//para mandar la información del Hardware y Software utilizados
+	//En la libreria ServerPic.h estan definidos como datos externos y se utilizan en la funcion
+	//Mensaje () para responder al comando generico #Info.
+	//Con ese comando, el dispositivo mandara toda esta información al cliente que se lo pida
+	// ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
+	//----------------------------
+	//Datos del programa principal
+	//----------------------------
+	String VMain = VIno;
+	String Main = Ino; 
+	String VModulo = VBuild;
+	//----------------------------
+	//Datos de compilación
+	//----------------------------	
+	String Compilador = Compiler;
+	String VersionCore = VCore;
+
+	//----------------------------
+	//Datos de Hardware
+	//----------------------------	
+	String ModeloESP = Modelo;
+	String Board = Placa;
+
+
+
+void GrabaTiempoSueno ( int nSegundos )
+{
+	GrabaIntEprom ( nPosicionDataUsuario, nSegundos );
+	EEPROM.commit();
+}
+int LeeTiempoSueno ( void )
+{
+	int nSegundos = LeeIntEprom ( nPosicionDataUsuario );
+	return ( nSegundos );
+}
+void GrabalPuh ( boolean lFlagPush )
+{
+Serial.print("Graba lPush: ");
+Serial.println (lPush);	
+	if ( lPush )
+	{
+		GrabaIntEprom ( nPosicionDataUsuario + 1, 1 );
+	}else{
+		GrabaIntEprom ( nPosicionDataUsuario + 1, 0 );
+	}
+	EEPROM.commit();
+
+}
+boolean LeelPush ( void )
+{
+	boolean lSalida;
+	int nPush = LeeIntEprom ( nPosicionDataUsuario + 1 );
+	if ( nPush == 1)
+	{
+		lSalida = 1;
+	}else{
+		lSalida = 0;
+	}
+	return lSalida;
+}
+/**
+******************************************************
+* @brief Enciende el led
+*
+*/
+void EnciendeLed (void)
+{
+  digitalWrite(PinLed, LOW);	
+}
+/**
+******************************************************
+* @brief Apaga el led
+*
+*/
+void ApagaLed (void)
+{
+  digitalWrite(PinLed, HIGH);	
+}
+/**
+******************************************************
+* @brief Devielve el estado del dispositivo
+*
+* @return devuelve <b>1</b> si el dispositivo esta conectado o <b>0<\b> en caso de que no este conectado
+*/
+boolean GetDispositivo (void)
+{
+
+	return ( lOnOff );
+
+}
+/**
+******************************************************
+* @brief Pone el dispositivo en On
+*
+*/
+void DispositivoOn (void)
+{
+	lOnOff=1;
+}
+/**
+******************************************************
+* @brief Pone el dispositivo en OPff
+*
+*/
+void DispositivoOff (void)
+{
+ 	lOnOff=0;
+}
+/**
+******************************************************
+* @brief Hace un flash en el led
+*
+*/
+void FlashLed (void)
+{
+  EnciendeLed();
+  delay(50);
+  ApagaLed();
+  delay(50);
+  EnciendeLed();
+  delay(50);
+  ApagaLed();
+  delay(50);
+  EnciendeLed();
+  delay(50);
+  ApagaLed();
+}
+/**
+******************************************************
+* @brief  Manda un Push a la cuanta de Julian
+*/
+
+boolean PushJulilan (void)
+{
+	Serial.print("Envio Push:");
+	Serial.println(lPush);
+	long nMiliSegundos = 0;
+	boolean lSalida = 0;
+	Cliente.print("push-:-a1q5w28e6t1yoa39en7kz73afh5txd-:-utjnmdhooubzbsozeu7vkqzjkg4j4n-:-Iphone_Julian-:-Deteccion Movimiento-:-Se ha detectado movimiento-:-updown");
+	Cliente.print("\n");
+	delay(200) ;					
+   	nMiliSegundos = millis();
+   	while ( !Cliente.available() && millis() < nMiliSegundos + 5000 ){}                         //Mientras recibamos datos del servidor
+  	if ( Cliente.readStringUntil('\n') == Ok )                                                                         //Si se recibe, se ha realizado la conexion con exito
+  	{
+  		lSalida=1;
+  	}  
+  	return ( lSalida );
+}
+/**
+******************************************************
+* @brief  Manda un Push a la cuanta de Jesus
+*
+*/
+boolean PushJesus (void)
+{
+	long nMiliSegundos = 0;
+	boolean lSalida = 0;
+	Cliente.print("push-:-ag8i5hnczdm9incg8b42zm4xpt2n7n-:-uc4niuf2dj3v82eakpduxfvkkxymtr-:-jesus-:-Deteccion Movimiento-:-Se ha detectado movimiento-:-updown");
+	Cliente.print("\n");
+	delay(200) ;					
+   	nMiliSegundos = millis();
+   	while ( !Cliente.available() && millis() < nMiliSegundos + 5000 ){}                         //Mientras recibamos datos del servidor
+  	if ( Cliente.readStringUntil('\n') == Ok )                                                                         //Si se recibe, se ha realizado la conexion con exito
+  	{
+  		lSalida=1;
+  	}  
+  	return ( lSalida );
+}
+/**
+******************************************************
+* @brief  Función que se ejecuta cuando se detecta movimiento
+*
+*/
+
+void PirOn (void)
+{
+
+    oMensaje.Destinatario = cDispositivo + String("#");
+    oMensaje.Mensaje = "On";
+    EnviaMensaje(oMensaje);
+    delay(200); 			
+
+// 	 PushJulilan();
+//  PushJesus();
+}
+/**
+******************************************************
+* @brief  Función que se ejecuta ha transcurrido un tiempo desde que se detecto presencia
+*
+* Serviria para desconectar  o conectar algo
+*
+*/
+void PirOff (void)
+{
+
+    oMensaje.Destinatario = cDispositivo + String("#");
+	oMensaje.Mensaje = "Off";
+	EnviaMensaje(oMensaje);
+	delay(200);
+}
+/**
+******************************************************
+* @brief Habilita las entradas
+*
+*/
+void  InputsEnable (void)
+{
+	digitalWrite(Enable_1, LOW);
+	digitalWrite(Enable_2, LOW);	
+}
+/**
+******************************************************
+* @brief Deshabilita las entradas
+*
+*/
+void  InputsDisable (void)
+{
+	digitalWrite(Enable_1, HIGH);
+	digitalWrite(Enable_2, HIGH);	
+}
+/**
+* @brief Pone a dormir el módulo
+*
+*/
+void Dormir (void)
+{
+	InputsEnable();														//Hbilitamos las entradas
+	Cliente.print("exit");                                              //Pedimos al servidor que cierre el socket
+	Cliente.print("\n");                                                                  
+	delay(2000);														//Damos tiempo a que se envia la petición
+	ESP.deepSleep (nTiempoSueno*1e6, WAKE_RF_DEFAULT);					//Ponemos el micro a dormir
+}
+/**
+* @brief Pone en modo normal al modulo
+*
+*/
+void Despertar (void)
+{
+	nTipoEntrada = TipoEntradaOrden;
+}
+#endif
 ```
