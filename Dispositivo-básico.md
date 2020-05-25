@@ -237,7 +237,7 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//----------------------------
 
 
-	boolean lOnOff = 1;														//Flag que indica si el PIR está habilitado o no												
+	boolean lOnOff = 1;			//Flag que indica si el PIR está habilitado o no												
 	boolean lDispositivo = 0;												//Flag que indica que se ha dado la orden al  dispositivo remoto para que actue
 	boolean lPush ;														    //Flag donde para que indica si se usa Push o no ( 1/0 )
 
@@ -278,12 +278,12 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//----------------------------------------------
 	//HOME KIT
 	//----------------------------------------------
-	//#define HomeKit
+	#define HomeKit
 
 	//----------------------------------------------
 	//Teimpo de Test de conexion
 	//----------------------------------------------
-	#define TiempoTest	14000												//Tiempo en milisegundos para Test de conexion a servidor
+	#define TiempoTest	14000			//Tiempo en milisegundos para Test de conexion a servidor
 
 
 	//----------------------------------------------
@@ -292,19 +292,6 @@ Esta sería la estructura básica del fichero **serverpic.h**
  	#define TempoRebotes 150
 
 
-	//----------------------------------------------
- 	//Definiciones tipo de entrada
-	//----------------------------------------------
-	#define TipoEntrada1				1
-	#define TipoEntrada2				2
-	#define TipoEntradaTemporizacion	3
-	#define TipoEntradaNormal			4
-	#define TipoEntradaOrden			5 	
-
-	//-----------------------------------------------
-	//Tiempos de sueño en segundos
-	//-----------------------------------------------
-	#define TiempoSuenoNormal			60
 
 
 	//Variables donde se almacenan los datos definidos anteriormente para pasarlos a Serverpic.h
@@ -312,7 +299,7 @@ Esta sería la estructura básica del fichero **serverpic.h**
 	//En la libreria ServerPic.h estan definidos como datos externos y se utilizan en la funcion
 	//Mensaje () para responder al comando generico #Info.
 	//Con ese comando, el dispositivo mandara toda esta información al cliente que se lo pida
-	// ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
+	//ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
 	//----------------------------
 	//Datos del programa principal
 	//----------------------------
