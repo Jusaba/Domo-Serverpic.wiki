@@ -44,7 +44,7 @@ Una vez conectado a Serverpic, se chequea la versión del último firmware publi
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado, esto es útil para cuando el dispositivo se desconecto por un fallo de red electrica ( por ejempolo ). Cuando el dispositivo se inicia por primera vez, no existe ultimo valor y recibe del servidor el texto **ERROR**. 
 
 En el bloque Loop() se supervisa el botón de reset, la conexión con el seervidor y se interactua con el.
-En primer lugar, se comprueba si el botón de reset está pulsado y, en caso de que esté pulsado comprueba si es una pulsación corta que hace un reset de encendiuso del módulo o una pulsación larga que restablece el módulo  a sus condiciones de fábrica. Si el reset no está pulsado, se comprueba si existe conexión con Serverpic y si se ha perdido la conexión hace intentos de reconexión hasta que lo consigue. Si la conexión es correcta, comprueba si se ha recibido alguan orden de serverpic o envia la infromación que corresponda, es decir, interactua con el sistema.
+En primer lugar, se comprueba si el botón de reset está pulsado y, en caso de que esté pulsado comprueba si es una pulsación corta que hace que el módulo se reinicie o una pulsación larga que restablece el módulo  a sus condiciones de fábrica. Si el reset no está pulsado, se comprueba si existe conexión con Serverpic y si se ha perdido la conexión hace intentos de reconexión hasta que lo consigue. Si la conexión es correcta, comprueba si se ha recibido algún mensaje de Serverpic testeadno el flag oMensaje.lRxMensaje y, si se ha recibido actuará en consecuencia, esto es interactuar con Serverpic. POr último, se refresca el WDT.
 
 
 A continuación se detalla el código de ambos bloques
@@ -166,17 +166,23 @@ void loop() {
 		nMiliSegundosTest = millis();
 		if ( !TestConexion() )
 		{
+
+      	  		//***************************************************************************
 			//Aqui pondremos las acciones a ejecutar si se pierde la conexion
 			//Por ejemplo, se puede poner el dispositivo controlado en off que seria
 			//el estado deseado cuando perdemos la conexion y no lo podemos telecontrolar
+      	  		//***************************************************************************
 		}												                                                         
  	}	
   }
     	
   oMensaje = Mensaje ();								 					 
-  if ( oMensaje.lRxMensaje)										/
+  if ( oMensaje.lRxMensaje)										
   {
-	//En este punto empieza el bloque de programa particular del dispositivo segun la utilizacion	
+	//*******************************************************************************************
+	//En este punto empieza el bloque de programa particular del dispositivo según la utilización
+	//Se analiza el mensaje recibido y se actúa en cinsecuencia
+	//*******************************************************************************************
   }
   wdt_reset(); 													
 }
