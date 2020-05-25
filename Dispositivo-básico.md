@@ -135,22 +135,22 @@ void setup() {
   }
   //---------------------------------------------------------
   //Recuperamos el ultimo estado antes de que se desconectara
-  //Si no se habia registrado estado, se pone el dispositivo 
-  //en On
+  //Si no se había registrado estado, ejecuta un proceso 
+  //particular
   //---------------------------------------------------------
   cSalida = LeeValor();																    
   if ( cSalida == "ERROR")															    
   {
-    	DispositivoOn();			
+    	//*******************************
+    	//Proceso si no se almacenó último 
+    	//valor en la desconexión	
+    	//*******************************	
   }else{																				    	 
-	if (cSalida == "On")
-    	{
-    		DispositivoOn();
-    	}
-    	if (cSalida == "Off")
-    	{
-    		DispositivoOff();
-    	}	
+    	//*******************************
+    	//Proceso que pone el dispositivo 
+    	//en un estado en fucnión del 
+    	//contenido del ultimo valor
+    	//*******************************	
   }	
 }
 ```
