@@ -311,48 +311,50 @@ void loop() {
 	          if ( lConexionPerdida )             	  //Comprobamos si es una reconexion ( por perdida anterior )
 	          {					  //Si lo es
 		       lConexionPerdida = 0;              //Reseteamos flag de reconexion
-		       digitalWrite(PinSalida, !lEstado); //Ponemos el dispositivo en el estado anterior a la perdida de conexion
+		       digitalWrite(PinSalida, !lEstado); //Ponemos el dispositivo en el estado anterior a la perdida de 
+                                                          //conexion
 		       lEstado = 0;    			  //Reseteamos el Flag lEstado
 	           }	
             }	
-      }	
+       }	
   }
 
- 		/*----------------
- 		Analisis comandos
- 		------------------*/
-		oMensaje = Mensaje ();								 			//Iteractuamos con ServerPic, comprobamos si sigue conectado al servidor y si se ha recibido algun mensaje
-		if ( oMensaje.lRxMensaje)										//Si se ha recibido ( oMensaje.lRsMensaje = 1)
-		{
-	    	#ifdef Debug				
-				Serial.println(oMensaje.Remitente);						
-				Serial.println(oMensaje.Mensaje);
-			#endif	
+  /*----------------
+  Analisis comandos
+  ------------------*/
+  oMensaje = Mensaje ();								 					 
+  if ( oMensaje.lRxMensaje)			//Si se ha recibido ( oMensaje.lRsMensaje = 1)
+  {
+      #ifdef Debug				
+	 Serial.println(oMensaje.Remitente);						
+	 Serial.println(oMensaje.Mensaje);
+      #endif	
 
-	
-			//En este punto empieza el bloque de programa particular del dispositivo segun la utilizacion					
+      //En este punto empieza el bloque de programa particular del dispositivo					
 
-			if (oMensaje.Mensaje == "On")								//Si se recibe "On", se pone PinSalida a '1'
-			{	
-				DispositivoOn();	
-				cSalida = "On";
-			}
-			if (oMensaje.Mensaje == "Off")								//Si se recibe "Off", se pone PinSalida a '0'
-			{	
-				DispositivoOff();	
-				cSalida = "Off";
-			}
-			if (oMensaje.Mensaje == "Change")							//Si se recibe 'Change', cambia el estado de PinSalida 
-			{	
-				if ( GetDispositivo() )
-				{
-					DispositivoOff();
-					cSalida = "Off";
-				}else{
-					DispositivoOn();
-					cSalida = "On";
-				}
-			}
+       if (oMensaje.Mensaje == "On")			//Si se recibe "On", se pone PinSalida a '1'
+       {	
+            DispositivoOn();	
+	    cSalida = "On";                             //Preparamos el mensaje para enviar a HomeKit
+                                                        //Y/o WebSocket 
+       }
+       if (oMensaje.Mensaje == "Off")			//Si se recibe "Off", se pone PinSalida a '0'
+       {	
+	    DispositivoOff();	
+	    cSalida = "Off";                            //Preparamos el mensaje para enviar a HomeKit
+                                                        //Y/o WebSocket  
+       }
+       if (oMensaje.Mensaje == "Change")		//Si se recibe 'Change',  
+       {	                                        //cambia el estado de PinSalida
+            if ( GetDispositivo() )                     //Para ello, miramos el estado
+	    {                                           //actual
+	        DispositivoOff();                       //y lo cambiamos
+		cSalida = "Off";                        //Preparamos cSalida para  
+	    }else{                                      //para informar a HomeKit                  
+		DispositivoOn();                        //y/o WebSocket
+		cSalida = "On";
+	    }
+	 }
 			if (oMensaje.Mensaje == "ChangeGet")						//Si se recibe 'ChangeGet', cambia el estado de PinSalida y devuelve el nuevo estado al remitente 
 			{	
 				if ( GetDispositivo() )
