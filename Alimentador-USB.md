@@ -279,4 +279,163 @@ void setup() {
 	}
 }
 ```
+Se han comentado los bloques que se han añadido respecto al [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico)
+
+**loop()**
+
+```C++
+void loop() {
+
+	    long Inicio, Fin;
+
+ 		/*----------------
+ 		Comprobacion Reset
+ 		------------------*/
+
+		TestBtnReset (PinReset);
+
+ 		/*----------------
+ 		Comprobacion Conexion
+ 		------------------*/
+		if ( TiempoTest > 0 )
+		{
+			if ( millis() > ( nMiliSegundosTest + TiempoTest ) )			//Comprobamos si existe conexion  
+			{
+				nMiliSegundosTest = millis();
+				if ( !TestConexion(lEstadisticas) )							//Si se ha perdido la conexion
+				{
+					lConexionPerdida = 1;									//Ponemos el flag de perdida conexion a 1
+					if ( GetDispositivo() )									//Si el dispositivo estaba a On
+					{
+						lEstado = 1;										//Guardamos ese estado para tenerlo en cuenta en la reconexion
+						DispositivoOff();									//Ponemos a Off el dispositivo	
+					}	
+				}else{														//Si existe conexion
+				  	#ifdef  PulsadorLed										//Si no esta definido Debug
+				        ApagaLed();											//Apagamos el led para indicar que se ha finalizado el test                                                                                      
+				    #endif    
+					if ( lConexionPerdida )									//Comprobamos si es una reconexion ( por perdida anterior )
+					{														//Si lo es
+						lConexionPerdida = 0;								//Reseteamos flag de reconexion
+						digitalWrite(PinSalida, !lEstado);					//POnemos el dispositivo en el estado anterior a la perdida de conexion
+						lEstado = 0;										//Reseteamos el Flag lEstado
+					}	
+				}	
+ 	   		}	
+    	}
+
+ 		/*----------------
+ 		Analisis comandos
+ 		------------------*/
+		oMensaje = Mensaje ();								 			//Iteractuamos con ServerPic, comprobamos si sigue conectado al servidor y si se ha recibido algun mensaje
+		if ( oMensaje.lRxMensaje)										//Si se ha recibido ( oMensaje.lRsMensaje = 1)
+		{
+	    	#ifdef Debug				
+				Serial.println(oMensaje.Remitente);						
+				Serial.println(oMensaje.Mensaje);
+			#endif	
+
+	
+			//En este punto empieza el bloque de programa particular del dispositivo segun la utilizacion					
+
+			if (oMensaje.Mensaje == "On")								//Si se recibe "On", se pone PinSalida a '1'
+			{	
+				DispositivoOn();	
+				cSalida = "On";
+			}
+			if (oMensaje.Mensaje == "Off")								//Si se recibe "Off", se pone PinSalida a '0'
+			{	
+				DispositivoOff();	
+				cSalida = "Off";
+			}
+			if (oMensaje.Mensaje == "Change")							//Si se recibe 'Change', cambia el estado de PinSalida 
+			{	
+				if ( GetDispositivo() )
+				{
+					DispositivoOff();
+					cSalida = "Off";
+				}else{
+					DispositivoOn();
+					cSalida = "On";
+				}
+			}
+			if (oMensaje.Mensaje == "ChangeGet")						//Si se recibe 'ChangeGet', cambia el estado de PinSalida y devuelve el nuevo estado al remitente 
+			{	
+				if ( GetDispositivo() )
+				{
+					DispositivoOff();
+					cSalida = "Off";
+				}else{
+					DispositivoOn();
+					cSalida = "On";					
+				}
+				oMensaje.Mensaje = cSalida;								//Confeccionamos el mensaje a enviar hacia el servidor	
+				oMensaje.Destinatario = oMensaje.Remitente;
+				EnviaMensaje(oMensaje);									//Y lo enviamos
+			}			
+			if (oMensaje.Mensaje == "Get")								//Si se recibe 'Get', se devuelve el estado de PinSalida al remitente
+			{	
+				if ( GetDispositivo() )
+				{
+					cSalida = "On";
+				}else{
+					cSalida = "Off";
+				}
+				oMensaje.Mensaje = cSalida;
+				oMensaje.Destinatario = oMensaje.Remitente;
+				EnviaMensaje(oMensaje);	
+				cSalida = String(' ');					//No ha habido cambio de estado, Vaciamos cSalida para que no se envie a WebSocket y a HomeKit 
+			}	
+
+	 		/*----------------
+ 			Actualizacion ultimo valor
+ 			------------------*/
+
+			if ( cSalida != String(' ') )				//Si hay cambio de estado
+			{	
+				EnviaValor (cSalida);					//Actualizamos ultimo valor
+			}
+	 		/*----------------
+ 			Actualizacion WebSocket
+ 			------------------*/
+			#ifdef WebSocket
+				if ( cSalida != String(' ') && lWebSocket )				//Si está habililtado WebSocket y hay cambio de estado en el dispositivo, se notifica a WebSocket
+				{	
+					EnviaMensajeWebSocket(cSalida);						//Actualizamos las páginas html conectadas
+				}
+	 		#endif
+
+	 		/*----------------
+ 			Notificacion HomeKit
+ 			------------------*/
+			#ifdef HomeKit
+				if ( cSalida != String(' ') && oMensaje.Remitente != ( cDispositivo + String("_") ) && lHomeKit ) //Si está habililtadoHomeKit y hay cambio de estado en el dispositivo, se notifica a HomeKit
+				{
+					oMensaje.Destinatario = cDispositivo + String("_");
+					oMensaje.Mensaje = cSalida;
+					EnviaMensaje(oMensaje);
+				}
+			#endif		
+
+			cSalida = String(' ');
+
+			if ( lEstadisticas )									 	//Si están habilitadas las estadisticas, actualizamos el numero de comandos recibidos
+			{
+				GrabaVariable ("comandos", 1 + LeeVariable("comandos") );
+			}	
+
+
+			nMiliSegundosTest = millis();			//Refrescamos nMiliSegundosTest para no hacer test de conexión por que si se ha recibido mensaje es que hay conexion	
+	
+	
+		}
+
+
+	    wdt_reset(); 													//Refrescamos WDT
+
+
+}
+```
+
+
 
