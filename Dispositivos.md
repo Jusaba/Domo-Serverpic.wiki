@@ -29,4 +29,38 @@ Servidor 	Funciones que conectan el módulo a ServerPic y gestiona la comunicaci
 ```
 Como se decía, estas librerías contienen las funciones comunes a todos los dispositivos, cualquier dispositivo hará uso de estas librerías para desarrollar la función para la que fue diseñado.
 
-Para el desarrollo de los dispositivos partiremos de una estructura básica desarrollada sobre un módulo al que se he denominado  [Dispositivo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico) 
+Para el desarrollo de los dispositivos partiremos de una estructura básica desarrollada sobre un módulo al que se he denominado  [Dispositivo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico).
+
+Este **Dispositivo Básico** contiene la estructura de los dispositivos y, para crear un dispositivo específico tan solo será crear una líneas de código para adaptar las ordenes recibidas a la electrónica empleada.
+
+Cada uno de los dispositivos  específicos atenderá a unas ordenes particulares, un a Luz esperará recibir un **On** o un **Off**, una Sonda de Temperatura podrá recibir la orden **Mide** y esta, después de medir contestará el remitente con la temperatura medida pero, todos los dispositivos atenderán a unas ordenes comunes que se han denominado **Ordenes de Servicio**. Estas ordenes son independientes del hardware empleado y sirven para gestión de la coneción del dispositivo al sistema.
+Las **Ordenes de Servicio** se encuentran en el modulo **Servidor.cpp** y son las siguientes
+
+```
+#ping.-                 Devuelve pong al Remitente que le solicito ping
+#reset.-                Resetea el modulo
+#factory.-              Borra la flash y deja el modulo 'virgen'
+#nombressid.-           Cambia en EEPROM el nombre de la SSID actual por la que se le envia como parametro en esta orden
+#passwordssid.-         Cambia en EEPROM el password de la SSID actual por el que se le pasa como parametro en esta orden
+#usuarioservidor.-      Cambia en EEPROM el nombre de usuario del servidor actual por el que se le pasa como parametro en esta orden
+#websocket.-            
+   #webSocket.- Devuelve el estado del flag lWebSocket
+   #websocket-:-lEstado Pone el flag lWebSocket a lEstado
+#homekit.-              
+   #homekit.- Devuelve el estado del flag lHomeKit
+   #homekit-:-lEstado Pone el flag lHomeKit a lEstado
+#estadisticas.-              
+   #estadisticas.- Devuelve el estado del flag lestadisticas
+   #estadisticas-:-lEstado Pone el flag lestadisticas a lEstado
+#ESPInfo.-              Devuelve una cadena con la información del chip delmodulo 
+    ChipId-:-Version Core-:-Version SDK-:-Frecuencia CPU-:-Flash Id-:-Flash Size-:-Frecuencia Flash-:-Sketch Size-:-Sketch Free
+#Info.-                 Devuelve una cadena con la información del modulo (  IP. y la información de #Version)
+              Main->VMain-:-VLibreriaConfiguracion-:-VLibreriaEprom-:-VLibreriaGlobal-:-VLibreriaModoAP-:-VLibreriaModoSTA-:-VLibreriaModoOTA-:-VLIbreriaServidor-:-IP-:-ModeloESP-:-Board-:-Compilador-:-VerionCompilador   
+#IP.-                   Devuelve la IP del modulo
+#OTA.-                  Pone el módulo en modo OTA
+#OTAServer.-            Pone el módulo en modo OTA remoto
+#LeeVariable.-          Lee una variable almacenada en servidor       mensaje-:-Dispositivo-:-#LeeVariable-:-Temperatura
+#GrabaVariable.-        Graba una variable en el servidor             mensaje-:-Dispositivo-:-#GrabaVariable-:-Temperatura-:-12
+#DelVariable.-          Borra una variable almacenada en el servidor  mensaje-:-Dispositivo-:-DelVariable-:-Temperatura
+#ResetEstadisticas.-    Borra en el servidor las variables urilizadas para estadisticas ( inicios, recwifi, recserver, comandos )   
+```
