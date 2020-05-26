@@ -1,6 +1,7 @@
  
-
-En la siguiente figura se describe el diagrama de flujo de funcionamiento de un **Módulo Básico** en el que se basará cualquier dispositivo que se desee conectar a Serverpic.
+Como se decía en [la introducción a los dispositivos](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivos), existe una estructura básica para el diseño del del software de los dispositivos que se detalla en este apartado.
+ 
+En la siguiente figura se describe el diagrama de flujo de esa estructura.
  
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.jpg)
 
