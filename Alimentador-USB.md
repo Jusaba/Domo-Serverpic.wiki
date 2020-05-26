@@ -332,43 +332,45 @@ void loop() {
 
       //En este punto empieza el bloque de programa particular del dispositivo					
 
-       if (oMensaje.Mensaje == "On")			//Si se recibe "On", se pone PinSalida a '1'
+       if (oMensaje.Mensaje == "On")		//Si se recibe "On", se pone PinSalida a '1'
        {	
             DispositivoOn();	
-	    cSalida = "On";                             //Preparamos el mensaje para enviar a HomeKit
-                                                        //Y/o WebSocket 
+	    cSalida = "On";                     //Preparamos el mensaje para enviar a HomeKit
+                                                //Y/o WebSocket 
        }
-       if (oMensaje.Mensaje == "Off")			//Si se recibe "Off", se pone PinSalida a '0'
+       if (oMensaje.Mensaje == "Off")		//Si se recibe "Off", se pone PinSalida a '0'
        {	
 	    DispositivoOff();	
-	    cSalida = "Off";                            //Preparamos el mensaje para enviar a HomeKit
-                                                        //Y/o WebSocket  
+	    cSalida = "Off";                    //Preparamos el mensaje para enviar a HomeKit
+                                                //Y/o WebSocket  
        }
-       if (oMensaje.Mensaje == "Change")		//Si se recibe 'Change',  
-       {	                                        //cambia el estado de PinSalida
-            if ( GetDispositivo() )                     //Para ello, miramos el estado
-	    {                                           //actual
-	        DispositivoOff();                       //y lo cambiamos
-		cSalida = "Off";                        //Preparamos cSalida para  
-	    }else{                                      //para informar a HomeKit                  
-		DispositivoOn();                        //y/o WebSocket
+       if (oMensaje.Mensaje == "Change")	//Si se recibe 'Change',  
+       {	                                //cambia el estado de PinSalida
+            if ( GetDispositivo() )             //Para ello, miramos el estado
+	    {                                   //actual
+	        DispositivoOff();               //y lo cambiamos
+		cSalida = "Off";                //Preparamos cSalida para  
+	    }else{                              //para informar a HomeKit                  
+		DispositivoOn();                //y/o WebSocket
 		cSalida = "On";
 	    }
-	 }
-			if (oMensaje.Mensaje == "ChangeGet")						//Si se recibe 'ChangeGet', cambia el estado de PinSalida y devuelve el nuevo estado al remitente 
-			{	
-				if ( GetDispositivo() )
-				{
-					DispositivoOff();
-					cSalida = "Off";
-				}else{
-					DispositivoOn();
-					cSalida = "On";					
-				}
-				oMensaje.Mensaje = cSalida;								//Confeccionamos el mensaje a enviar hacia el servidor	
-				oMensaje.Destinatario = oMensaje.Remitente;
-				EnviaMensaje(oMensaje);									//Y lo enviamos
-			}			
+       }
+       if (oMensaje.Mensaje == "ChangeGet")	//Si se recibe 'ChangeGet', cambia 
+                                                //el estado de PinSalida y devuelve 
+                                                //el nuevo estado al remitente 
+       {	
+            if ( GetDispositivo() )
+	    {
+	        DispositivoOff();
+		cSalida = "Off";
+	    }else{
+		DispositivoOn();
+		cSalida = "On";					
+	    }
+	    oMensaje.Mensaje = cSalida;	       //Confeccionamos el mensaje a enviar hacia el servidor	
+	    oMensaje.Destinatario = oMensaje.Remitente;
+	    EnviaMensaje(oMensaje);           //Y lo enviamos
+	}			
 			if (oMensaje.Mensaje == "Get")								//Si se recibe 'Get', se devuelve el estado de PinSalida al remitente
 			{	
 				if ( GetDispositivo() )
