@@ -35,7 +35,7 @@ Para elaborar el software de este módulo, tal como hemos repitido en muchas oca
 A continuación se detallan los distintos bloques de código
 
 **IO.h**
-Este fichero establece los pin a utilizar, auqneu puede utilizar otros modelos de ESP, en el diseño hemos utilizado el ESP01
+Este fichero establece los pin a utilizar, auqneu puede utilizar otros modelos de ESP, en el diseño hemos utilizado el ESP01 y, como se puede ver, como pin de salida utilizadmos GPIO2
 
 ```C++
 #ifndef IO_H
@@ -60,3 +60,154 @@ Este fichero establece los pin a utilizar, auqneu puede utilizar otros modelos d
 
 #endif
 ```
+**Serverpic.h
+
+```C++
+#ifndef SERVERPIC_H
+	#define SERVERPIC_H
+
+	//----------------------------------------------
+	//Includes
+	//----------------------------------------------
+	#include <ESP8266WiFi.h>
+	#include <WiFiClient.h> 
+	#include <ESP8266WebServer.h>
+	#include <WiFiUdp.h>
+	#include <ArduinoOTA.h>
+
+	#include "Global.h"
+	#include "Configuracion.h"
+	#include "Eprom.h"
+	#include "ModoAP.h"
+	#include "ModoSTA.h"
+	#include "Servidor.h"
+
+
+	//----------------------------
+	//Declaracion de variables UNIVERSALES
+	//----------------------------
+	ESP8266WebServer server(80);												 
+	WiFiClient Cliente;														
+	Telegrama oMensaje;									 					
+
+	String cSalida;															
+	String cDispositivo = String(' ');	
+	boolean lEstado = 0;													
+	boolean lConexionPerdida = 0;											
+
+	boolean lHomeKit;													    
+	boolean lWebSocket ;  													
+	boolean lEstadisticas;													
+ 
+	long nMiliSegundosTest = 0;																					 
+
+	//----------------------------
+	//Declaracion de variables PARTICULARES
+	//----------------------------
+
+
+	//----------------------------
+	//CARACTERISTICAS DISPOSITIVO
+	//----------------------------
+	#define ESP01							
+	#define Ino "AlimentadorUSB" 			
+	#define VIno "1.1"						
+	#define Placa "ESP-01 POWER USB 1.0"	
+	#define VBuild  "6"	
+					
+	//---------------------------------
+	//CARACTERISTICAS DE LA COMPILACION
+	//---------------------------------
+	#define Compiler "Stino";				//Compilador
+	#define VCore "2.5.2";					//Versión del Core Arduino
+
+	#include "IO.h";
+
+
+
+	//----------------------------------------------
+	//DEBUG
+	//----------------------------------------------
+	//#define Debug
+	//----------------------------------------------
+	//HOME KIT
+	//----------------------------------------------
+	#define HomeKit
+	//----------------------------------------------
+	//Web Socket
+	//----------------------------------------------
+	#define WebSocket	
+
+	//----------------------------------------------
+	//Teimpo de Test de conexion
+	//----------------------------------------------
+	#define TiempoTest	14000												
+
+
+	//Variables donde se almacenan los datos definidos anteriormente para pasarlos a Serverpic.h
+	//para mandar la información del Hardware y Software utilizados
+	//En la libreria ServerPic.h estan definidos como datos externos y se utilizan en la funcion
+	//Mensaje () para responder al comando generico #Info.
+	//Con ese comando, el dispositivo mandara toda esta información al cliente que se lo pida
+	// ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
+	//----------------------------
+	//Datos del programa principal
+	//----------------------------
+	String VMain = VIno;
+	String Main = Ino; 
+	String VModulo = VBuild;	
+	//----------------------------
+	//Datos de compilación
+	//----------------------------	
+	String Compilador = Compiler;
+	String VersionCore = VCore;
+
+	//----------------------------
+	//Datos de Hardware
+	//----------------------------	
+	String ModeloESP = Modelo;
+	String Board = Placa;
+
+	//----------------------------
+	//Funciones particulares
+	//----------------------------	
+
+	/**
+	******************************************************
+	* @brief Devuelve el estado en el que se encuentra el dispositivo
+	*
+	* @param Devuelve 1 si el dispositivo esta en On, 0 en caso contrario
+	*/
+	boolean GetDispositivo (void)
+	{
+		boolean lEstadoDispositivo;
+		if ( digitalRead(PinSalida) == 0 )
+		{
+			lEstadoDispositivo = 1;
+		}else{
+			lEstadoDispositivo = 0;
+		}
+		return ( lEstadoDispositivo );
+	}
+	/**
+	******************************************************
+	* @brief Pone el dispositivo en On
+	*
+	*/
+	void DispositivoOn (void)
+	{
+		digitalWrite(PinSalida, LOW);
+	}
+	/**
+	******************************************************
+	* @brief Pone el dispositivo en OPff
+	*
+	*/
+	void DispositivoOff (void)
+	{
+ 		digitalWrite(PinSalida, HIGH);
+	}
+
+
+#endif
+````
