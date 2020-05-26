@@ -4,7 +4,7 @@
 * [Serverpic][Serverpic]
 	* [V0]
 * [Dispositivos][Dispositivos]
-* [Dispositivo Basico][DispositivoBasico]
+	* [Dispositivo Basico][DispositivoBasico]
 
 [home]: https://github.com/Jusaba/Domo-Serverpic.wiki.git
 [historia]: https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-Historia
