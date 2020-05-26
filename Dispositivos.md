@@ -40,9 +40,12 @@ Las **Ordenes de Servicio** se encuentran en el modulo **Servidor.cpp** y son la
 #ping.-              Devuelve pong al Remitente que le solicito ping
 #reset.-             Resetea el modulo
 #factory.-           Borra la flash y deja el modulo 'virgen'
-#nombressid.-        Cambia en EEPROM el nombre de la SSID actual por la que se le envia como parametro en esta orden
-#passwordssid.-      Cambia en EEPROM el password de la SSID actual por el que se le pasa como parametro en esta orden
-#usuarioservidor.-   Cambia en EEPROM el nombre de usuario del servidor actual por el que se le pasa como parametro en esta orden
+#nombressid.-        Cambia en EEPROM el nombre de la SSID actual por la que se le envia como 
+                     parametro en esta orden
+#passwordssid.-      Cambia en EEPROM el password de la SSID actual por el que se le pasa como 
+                     parametro en esta orden
+#usuarioservidor.-   Cambia en EEPROM el nombre de usuario del servidor actual por el que se 
+                     le pasa como parametro en esta orden
 #websocket.-            
    #webSocket.-      Devuelve el estado del flag lWebSocket
    #websocket-:-     lEstado Pone el flag lWebSocket a lEstado
@@ -53,17 +56,26 @@ Las **Ordenes de Servicio** se encuentran en el modulo **Servidor.cpp** y son la
    #estadisticas.-   Devuelve el estado del flag lestadisticas
    #estadisticas-:-  lEstado Pone el flag lestadisticas a lEstado
 #ESPInfo.-           Devuelve una cadena con la información del chip delmodulo 
-    ChipId-:-Version Core-:-Version SDK-:-Frecuencia CPU-:-Flash Id-:-Flash Size-:-Frecuencia Flash-:-Sketch Size-:-Sketch Free
-#Info.-              Devuelve una cadena con la información del modulo (  IP. y la información de #Version)
-              Main->VMain-:-VLibreriaConfiguracion-:-VLibreriaEprom-:-VLibreriaGlobal-:-VLibreriaModoAP-:-VLibreriaModoSTA-:-VLibreriaModoOTA-:-VLIbreriaServidor-:-IP-:-ModeloESP-:-Board-:-Compilador-:-VerionCompilador   
+                           ChipId-:-Version Core-:-Version SDK-:-
+                           Frecuencia CPU-:-Flash Id-:-Flash Size-:-
+                           Frecuencia Flash-:-Sketch Size-:-Sketch Free
+#Info.-              Devuelve una cadena con la información del modulo (IP. y la 
+                     información de #Version)
+                           Main->VMain-:-VLibreriaConfiguracion-:-
+                           VLibreriaEprom-:-VLibreriaGlobal-:-
+                           VLibreriaModoAP-:-VLibreriaModoSTA-:-
+                           VLibreriaModoOTA-:-VLIbreriaServidor-:-
+                           IP-:-ModeloESP-:-Board-:-Compilador-:-
+                           VerionCompilador   
 #IP.-                Devuelve la IP del modulo
 #OTA.-               Pone el módulo en modo OTA
 #OTAServer.-         Pone el módulo en modo OTA remoto
 #LeeVariable.-       Lee una variable almacenada en servidor       
-   mensaje-:-Dispositivo-:-#LeeVariable-:-Temperatura
+                         mensaje-:-Dispositivo-:-#LeeVariable-:-Temperatura
 #GrabaVariable.-     Graba una variable en el servidor             
-   mensaje-:-Dispositivo-:-#GrabaVariable-:-Temperatura-:-12
+                         mensaje-:-Dispositivo-:-#GrabaVariable-:-Temperatura-:-12
 #DelVariable.-       Borra una variable almacenada en el servidor  
-   mensaje-:-Dispositivo-:-DelVariable-:-Temperatura
-#ResetEstadisticas.- Borra en el servidor las variables urilizadas para estadisticas ( inicios, recwifi, recserver, comandos )   
+                         mensaje-:-Dispositivo-:-DelVariable-:-Temperatura
+#ResetEstadisticas.- Borra en el servidor las variables urilizadas para estadisticas 
+                     ( inicios, recwifi, recserver, comandos )   
 ```
