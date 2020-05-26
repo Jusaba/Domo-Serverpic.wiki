@@ -16,7 +16,7 @@ Una vez conectado a Serverpic, se chequea la versión del último firmware publi
 El siguiente paso es recuperar el ultimo estado en el que se encontraba el dispositivo en la última parada y restablecerlo a ese estado, esto es útil para cuando el dispositivo se desconecto por un fallo de red electrica ( por ejempolo ). Cuando el dispositivo se inicia por primera vez, no existe ultimo valor y recibe del servidor el texto **ERROR**. 
 
 En el bloque loop() se supervisa el botón de reset, la conexión con el seervidor y se interactua con el.
-En primer lugar, se comprueba si el botón de reset está pulsado y, en caso de que esté pulsado comprueba si es una pulsación corta que hace que el módulo se reinicie o una pulsación larga que restablece el módulo  a sus condiciones de fábrica. Si el reset no está pulsado, se comprueba si existe conexión con Serverpic y si se ha perdido la conexión hace intentos de reconexión hasta que lo consigue. Si la conexión es correcta, comprueba si se ha recibido algún mensaje de Serverpic testeadno el flag oMensaje.lRxMensaje y, si se ha recibido actuará en consecuencia, esto es interactuar con Serverpic. POr último, se refresca el WDT.
+En primer lugar, se comprueba si el botón de reset está pulsado y, en caso de que esté pulsado comprueba si es una pulsación corta que hace que el módulo se reinicie o una pulsación larga que restablece el módulo  a sus condiciones de fábrica. Si el reset no está pulsado, se comprueba si existe conexión con Serverpic y si se ha perdido la conexión hace intentos de reconexión hasta que lo consigue. Si la conexión es correcta, comprueba si se ha recibido algún mensaje de Serverpic testeadno el flag oMensaje.lRxMensaje y, si se ha recibido actuará en consecuencia, esto es interactuar con Serverpic. Por último, se refresca el WDT.
 
 
 A continuación se detalla el código de ambos bloques
@@ -312,5 +312,6 @@ El segundo de los ficheros, **IO.ino** contiene la asignación de pins's que se 
 	#endif	
 #endif
 ```
-Todo esto lo aquí expuesto, es la base de los dispositivos que se crearán para operar en Serverpic, luego, cada dispositivo específico tendrá sus particularidades.
-Aunque ahora todo esto  puede quedar algo confuso, en cuanto se detalle el software de un módulo específico quedará bastante más claro.  
+Bien pues todo lo aquí expuesto, es la base de los dispositivos que se crearán para operar en Serverpic, luego, como ya se ha dicho en múltiples ocasiones, cada dispositivo específico tendrá sus particularidades.
+Es psible que todo esto resulte algo confuso y espeso pero,  en cuanto se detalle el software de un módulo específico sencillo quedará todo bastante más claro.  
+En el siguiente apartado, trataremos el primer módulo específico, el módulo se ha bautizado como 
