@@ -260,12 +260,12 @@ void setup() {
 				delay(200);
 			}
     			cSalida = LeeValor();													
-      			if ( cSalida == "ERROR")            //Si no tiene registrado ultimo valor												      			 
-      			{                                   //por que es nuevo o por cualquier
-      				DispositivoOn();            //otra causa, conectamos la carga
-      			}else{				    //Si si que se registro ultimo valor 													      				      				 
-      				if (cSalida == "On")        //ponemos la carga tal como quedó
-      				{                           //cuando se desconecto el dispositivo
+      			if ( cSalida == "ERROR")        //Si no tiene registrado ultimo valor												      			 
+      			{                               //por que es nuevo o por cualquier
+      				DispositivoOn();        //otra causa, conectamos la carga
+      			}else{				//Si si que se registro ultimo valor 													      				      				 
+      				if (cSalida == "On")    //ponemos la carga tal como quedó
+      				{                       //cuando se desconecto el dispositivo
       					DispositivoOn();
       				}
       				if (cSalida == "Off")
