@@ -371,19 +371,21 @@ void loop() {
 	    oMensaje.Destinatario = oMensaje.Remitente;
 	    EnviaMensaje(oMensaje);           //Y lo enviamos
 	}			
-			if (oMensaje.Mensaje == "Get")								//Si se recibe 'Get', se devuelve el estado de PinSalida al remitente
-			{	
-				if ( GetDispositivo() )
-				{
-					cSalida = "On";
-				}else{
-					cSalida = "Off";
-				}
-				oMensaje.Mensaje = cSalida;
-				oMensaje.Destinatario = oMensaje.Remitente;
-				EnviaMensaje(oMensaje);	
-				cSalida = String(' ');					//No ha habido cambio de estado, Vaciamos cSalida para que no se envie a WebSocket y a HomeKit 
-			}	
+	if (oMensaje.Mensaje == "Get")        //Si se recibe 'Get', 
+	{                                     //se devuelve el estado de PinSalida al remitente	
+	    if ( GetDispositivo() )
+	    {
+	        cSalida = "On";
+	    }else{
+		cSalida = "Off";
+	    }
+	    oMensaje.Mensaje = cSalida;       //Confeccionamos el mensaje a enviar hacia el servidor 
+	    oMensaje.Destinatario = oMensaje.Remitente;
+	    EnviaMensaje(oMensaje);	
+	    cSalida = String(' ');	      //No ha habido cambio de estado, 
+                                              //Vaciamos cSalida para que no se envie 
+                                              //a WebSocket y a HomeKit 
+	}	
 
 	 		/*----------------
  			Actualizacion ultimo valor
