@@ -44,14 +44,14 @@ Las **Ordenes de Servicio** se encuentran en el modulo **Servidor.cpp** y son la
 #passwordssid.-      Cambia en EEPROM el password de la SSID actual por el que se le pasa como parametro en esta orden
 #usuarioservidor.-   Cambia en EEPROM el nombre de usuario del servidor actual por el que se le pasa como parametro en esta orden
 #websocket.-            
-   #webSocket.- Devuelve el estado del flag lWebSocket
-   #websocket-:-lEstado Pone el flag lWebSocket a lEstado
+   #webSocket.-      Devuelve el estado del flag lWebSocket
+   #websocket-:-     lEstado Pone el flag lWebSocket a lEstado
 #homekit.-              
-   #homekit.- Devuelve el estado del flag lHomeKit
-   #homekit-:-lEstado Pone el flag lHomeKit a lEstado
+   #homekit.-        Devuelve el estado del flag lHomeKit
+   #homekit-:-       lEstado Pone el flag lHomeKit a lEstado
 #estadisticas.-              
-   #estadisticas.- Devuelve el estado del flag lestadisticas
-   #estadisticas-:-lEstado Pone el flag lestadisticas a lEstado
+   #estadisticas.-   Devuelve el estado del flag lestadisticas
+   #estadisticas-:-  lEstado Pone el flag lestadisticas a lEstado
 #ESPInfo.-           Devuelve una cadena con la información del chip delmodulo 
     ChipId-:-Version Core-:-Version SDK-:-Frecuencia CPU-:-Flash Id-:-Flash Size-:-Frecuencia Flash-:-Sketch Size-:-Sketch Free
 #Info.-              Devuelve una cadena con la información del modulo (  IP. y la información de #Version)
