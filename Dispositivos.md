@@ -33,7 +33,9 @@ Para el desarrollo de los dispositivos partiremos de una estructura básica desa
 
 Este **Dispositivo Básico** contiene la estructura de los dispositivos y, para crear un dispositivo específico tan solo será crear una líneas de código para adaptar las ordenes recibidas a la electrónica empleada.
 
-Cada uno de los dispositivos  específicos atenderá a unas ordenes particulares, un a Luz esperará recibir un **On** o un **Off**, una Sonda de Temperatura podrá recibir la orden **Mide** y esta, después de medir contestará el remitente con la temperatura medida pero, todos los dispositivos atenderán a unas ordenes comunes que se han denominado **Ordenes de Servicio**. Estas ordenes son independientes del hardware empleado y sirven para gestión de la coneción del dispositivo al sistema.
+Cada uno de los dispositivos  específicos atenderá a unas ordenes particulares, un a Luz esperará recibir un **On** o un **Off**, una Sonda de Temperatura podrá recibir la orden **Mide** y esta, después de medir contestará el remitente con la temperatura medida pero, todos los dispositivos atenderán a unas ordenes comunes que se han denominado **Ordenes de Servicio**. Estas ordenes son independientes del hardware empleado y sirven para gestión de la conexión del dispositivo al sistema.
+Las **Ordenes de Servicio**, empiezan todas por el caracter **#** para diferenciarlas de las **Ordenes de Dispositivo** 
+
 Las **Ordenes de Servicio** se encuentran en el modulo **Servidor.cpp** y son las siguientes
 
 ```
