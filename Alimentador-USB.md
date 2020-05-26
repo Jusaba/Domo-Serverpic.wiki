@@ -215,3 +215,68 @@ Este fichero es muy similar al expuesto en el [Módulo Básico](https://github.c
 
 No utiliza VARIABLES PARTICULARES, Las características del dispositivo  son las propias de este dispositivo y por últinmo las funciones particulares, utiliza trres funciones muy sencillas, DispositivoOn, DispositivoOff y GetDispositivo que por su sencillez no se van a comentar, tan solo, observar el empleo de lógica negativa para encender/apagar la carga.
 
+**AlimentadorUSB.ino**
+
+El programa principal, a diferencia del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico) desarrolla los bloques que se análsiis de mensaje, y conexión desconexión de la carga, empezamos por el bloque **setup()**
+
+```C++
+
+
+void setup() {
+
+  #ifdef Debug																 
+	Serial.begin(9600);												 
+	Serial.println("Iniciando........");
+  #endif
+  EEPROM.begin(128);														
+  pinMode(PinReset, INPUT_PULLUP);                       
+  pinMode(PinSalida, OUTPUT);       //Configuramos el pin del transistor como salida salida
+  DispositivoOff ();	            //Apagamos el dispositivo cuando arranca
+
+  if ( LeeByteEprom ( FlagConfiguracion ) == 0 )
+  {																			 
+	ModoAP();														
+  }else{																 
+	if ( ClienteSTA() )
+	{																	        
+		if ( ClienteServerPic () )				   					    		 
+		{
+			CheckFirmware();    											    	 
+			#ifdef Debug
+        			Serial.println(" ");
+        			Serial.println("Conectado al servidor");
+      			#endif 
+			DataConfig aCfg = EpromToConfiguracion (); 
+			char USUARIO[1+aCfg.Usuario.length()]; 
+			(aCfg.Usuario).toCharArray(USUARIO, 1+1+aCfg.Usuario.length()); 
+			cDispositivo = USUARIO;
+			lHomeKit = aCfg.lHomeKit;
+			lWebSocket = aCfg.lWebSocket;
+			lEstadisticas = aCfg.lEstadisticas;
+			if ( lEstadisticas )
+			{
+				delay(200);				
+				GrabaVariable ("inicios",1 + LeeVariable("inicios") );
+				delay(200);
+			}
+    			cSalida = LeeValor();													
+      			if ( cSalida == "ERROR")            //Si no tiene registrado ultimo valor												      			 
+      			{                                   //por que es nuevo o por cualquier
+      				DispositivoOn();            //otra causa, conectamos la carga
+      			}else{				    //Si si que se registro ultimo valor 													      				      				 
+      				if (cSalida == "On")        //ponemos la carga tal como quedó
+      				{                           //cuando se desconecto el dispositivo
+      					DispositivoOn();
+      				}
+      				if (cSalida == "Off")
+      				{
+      					DispositivoOff();
+      				}	
+
+      			}	
+    		}
+    	}	
+	}
+}
+```
+
