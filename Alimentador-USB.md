@@ -301,17 +301,17 @@ void loop() {
           nMiliSegundosTest = millis();
           if ( !TestConexion(lEstadisticas) )		  //Si se ha perdido la conexion
           {
-              lConexionPerdida = 1;				  //Ponemos el flag de perdida conexion a 1
+              lConexionPerdida = 1;			  //Ponemos el flag de perdida conexion a 1
 	      if ( GetDispositivo() )			  //Si el dispositivo estaba a On
 	      {
 	          lEstado = 1;				  //Guardamos ese estado para tenerlo en cuenta en la reconexion
-	          DispositivoOff();				  //Ponemos a Off el dispositivo	
+	          DispositivoOff();			  //Ponemos a Off el dispositivo	
 	      }	
            }else{																			 
 	          if ( lConexionPerdida )             	  //Comprobamos si es una reconexion ( por perdida anterior )
-	          {						  //Si lo es
-		       lConexionPerdida = 0;                     //Reseteamos flag de reconexion
-		       digitalWrite(PinSalida, !lEstado);        //Ponemos el dispositivo en el estado anterior a la perdida de conexion
+	          {					  //Si lo es
+		       lConexionPerdida = 0;              //Reseteamos flag de reconexion
+		       digitalWrite(PinSalida, !lEstado); //Ponemos el dispositivo en el estado anterior a la perdida de conexion
 		       lEstado = 0;    			  //Reseteamos el Flag lEstado
 	           }	
             }	
