@@ -13,20 +13,21 @@ Sin duda, la funcionalidad fundamental es **mensaje** que permite, enviar mensaj
 Se puede decir que Serverpic se creo unicamente para esa funcionalidad pero, con el tiempo, surgieron nuevas necesidades y se fueron creando nuevas funcionalidades que se realcionan a continuación:
  
 ```
-	hora.-      Responde la hora
-	mensaje.- Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el 		      remitente
+hora.-    Responde la hora
+mensaje.- Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el 		   
+	  remitente
 			Julian manda      mensaje-:-Pepe-:-Hola
 			Pepe recibe       Julian-:-Hola
-	sms.-       manda un sms. Esto utilizaba una cuenta de freedompop, ya no sepuede utilizar
-		    			sms-:-Destinatario-:-Texto
-	mail.-      Envia un mail
-		    			mail-:-Destinatario-:-Asunto-:-Texto
-		    			Esta funcionalidad precisa configurar el correo en el codigo fuente del servidor por	    			tanto
-	push.-      Envia un push a un usuarios concreto, esta función no se puede configurar
-	save.-    	Guarada una variable para el usuario actual en el servidor
-						Julian manda 		save-:-estado-:-1 
+sms.-     Manda un sms. Esto utilizaba una cuenta de freedompop, ya no sepuede utilizar
+		    	sms-:-Destinatario-:-Texto
+mail.-    Envia un mail
+			mail-:-Destinatario-:-Asunto-:-Texto
+			Esta funcionalidad precisa configurar el correo en el codigo fuente del servidor por	    			tanto
+push.-    Envia un push a un usuarios concreto, esta función no se puede configurar
+save.-    Guarada una variable para el usuario actual en el servidor
+			Julian manda 		save-:-estado-:-1 
 				En el servidor se guarda la varable estado con el valor 1 para el usuario Julian
-	load.- 		Recupera una variable almacenada en el servidor
+load.-    Recupera una variable almacenada en el servidor
 						Julian manda 		load-:-estado 
 				el servidor responde  '1'				  
 ```
