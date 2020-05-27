@@ -450,7 +450,7 @@ void loop() {
 
 }
 ```
-| <img src="D:\Repositorios\Domo\Documentacion\Doxygen\html\Documentacion\Imagenes\Dsipositivo_USB_3.JPG" style="zoom: 50%;" /> |  <img src="D:\Repositorios\Domo\Documentacion\Doxygen\html\Documentacion\Imagenes\Dsipositivo_USB_4.JPG" style="zoom: 50%;" />     |      |
+| <img src="D:\Repositorios\Domo\Documentacion\Doxygen\html\Documentacion\Imagenes\Dsipositivo_USB_3.JPG" style="zoom: 50%;" /> |  <img src="D:\Repositorios\Domo\Documentacion\Doxygen\html\Documentacion\Imagenes\Dsipositivo_USB_4.JPG" style="zoom: 25%;" />     |      |
 | ------------------------------------------------------------ | ---- | ---- |
 |                                                              |      | 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_3.JPG)
