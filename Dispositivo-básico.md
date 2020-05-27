@@ -313,3 +313,4 @@ El segundo de los ficheros, **IO.ino** contiene la asignación de pins's que se 
 #endif
 ```
 Bien pues todo lo aquí expuesto, es la base de los dispositivos que se crearán para operar en Serverpic, es psible que todo esto resulte algo confuso y espeso pero,  en cuanto se detalle el hardware software del módulo específico [Alimentador USB](https://github.com/Jusaba/Domo-Serverpic/wiki/Alimentador-USB) quedará todo mucho más claro.  
+
