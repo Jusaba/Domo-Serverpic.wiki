@@ -14,22 +14,23 @@ Se puede decir que Serverpic se creo unicamente para esa funcionalidad pero, con
  
 ```
 hora.-    Responde la hora
-mensaje.- Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el 		   
-	  remitente
+mensaje.- Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido 
+	  por el remitente
 			Julian manda      mensaje-:-Pepe-:-Hola
 			Pepe recibe       Julian-:-Hola
 sms.-     Manda un sms. Esto utilizaba una cuenta de freedompop, ya no sepuede utilizar
 		    	sms-:-Destinatario-:-Texto
 mail.-    Envia un mail
 			mail-:-Destinatario-:-Asunto-:-Texto
-			Esta funcionalidad precisa configurar el correo en el codigo fuente del servidor por	    			tanto
+			Esta funcionalidad precisa configurar el correo en el codigo fuente del 
+			servidor por tanto, no ofrece flexibilidad
 push.-    Envia un push a un usuarios concreto, esta función no se puede configurar
 save.-    Guarada una variable para el usuario actual en el servidor
 			Julian manda 		save-:-estado-:-1 
-				En el servidor se guarda la varable estado con el valor 1 para el usuario Julian
+	  En el servidor se guarda la varable estado con el valor 1 para el usuario Julian
 load.-    Recupera una variable almacenada en el servidor
-						Julian manda 		load-:-estado 
-				el servidor responde  '1'				  
+			Julian manda 		load-:-estado 
+	  el servidor responde  '1'				  
 ```
 
 ## Instalación de Serverpic V0 🛠️ <a name="id3"></a>
