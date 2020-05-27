@@ -460,5 +460,31 @@ void loop() {
 }
 ```
 ## Compilación ⚙️
-Para compilar AlimentadorUSB.ino se procede como de costumbre.
-Las conexiones
+Para compilar AlimentadorUSB.ino se procede como de costumbre, en nuestro caso se ha utilizado Stino pero puede utilizarse el IDE de arduino.
+Las conexiones se pueden ver en la siguente imagen
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_5.jpg)
+
+Las parametros para la compilación son los siguientes
+
+```
+Placa: 				Generic ESP8266 Module
+CPU Frecuency:			80 MHZ
+CRYSTAL Frecuency:		26 MHZ
+Debug Level:			none
+Debug Port:			Disabled
+Esase Flash:			Only sketch
+Expressid FW:			nonos-sdk 2.2.1 (legacy)
+Exceptiosn:			Disabled	
+Flash Frecuency:		40 MHZ
+Flash Mode:			DOUT ( compatible )
+Flash Size:			1M(no SPIFFS)
+IwIP Variant:			v2 Lower Memory
+Reset Method:    	        ck
+SSL SUport:            		ALL SSL chiphers (most compatible)
+Upload Speed:			115200
+VTables:			Flash
+
+```
+Una vez compilado y cargado, la primera vez que se enciende, se crea la red Wifi Jusaba con password 24081960, nos conectamos a esa red y accedemos a la pagina de configuración 192.168.4.1, rellenamos los datos de configuración y enviamos el formulario, desconectamos y conectamos el dispositivo y si todo se ha realizado correctamente el dispositivo se conectará a Serverpic.
+Lo primero que hará será chaquear si hay una versión de firmware publicada distinta a la que se le ha grabado y si es así, el dispositivo cargará la nueva versión.
+  
