@@ -367,9 +367,8 @@ void loop() {
 		DispositivoOn();
 		cSalida = "On";					
 	    }
-	    oMensaje.Mensaje = cSalida;	       //Confeccionamos el mensaje a enviar 
-                                               //hacia el servidor	
-	    oMensaje.Destinatario = oMensaje.Remitente;
+	    oMensaje.Mensaje = cSalida;	       //Confeccionamos el mensaje para el servidor 
+ 	    oMensaje.Destinatario = oMensaje.Remitente;
 	    EnviaMensaje(oMensaje);           //Y lo enviamos
 	}			
 	if (oMensaje.Mensaje == "Get")        //Si se recibe 'Get', 
@@ -380,7 +379,7 @@ void loop() {
 	    }else{
 		cSalida = "Off";
 	    }
-	    oMensaje.Mensaje = cSalida;       //Confeccionamos el mensaje a enviar hacia el servidor 
+	    oMensaje.Mensaje = cSalida;       //Confeccionamos el mensaje a para el servidor 
 	    oMensaje.Destinatario = oMensaje.Remitente;
 	    EnviaMensaje(oMensaje);	
 	    cSalida = String(' ');	      //No ha habido cambio de estado, 
@@ -388,52 +387,58 @@ void loop() {
                                               //a WebSocket y a HomeKit 
 	}	
 
-	 		/*----------------
- 			Actualizacion ultimo valor
- 			------------------*/
+	//--------------------------------------------------------------------
+ 	//                    Actualizacion ultimo valor
+ 	//--------------------------------------------------------------------
+        //Si hay cambio de estado, se lo indicamos al servidor para actualizar
+        //ultimo valor, daro que se usara para restablecer el dispositivo
+        //tras una desconexion no deseada ( fallo red electrica )
+	if ( cSalida != String(' ') )	      
+	{	                              
+	    EnviaValor (cSalida);	      
+	}
+	//--------------------------------------------------------------------
+ 	//                    Actualizacion WebSocket
+ 	//--------------------------------------------------------------------
+        //Si hay cambio de estado y está habilitado WebSocket se envia el 
+        //nuevo estado a WebSocket
+	#ifdef WebSocket
+	    if ( cSalida != String(' ') && lWebSocket )	
+	    {	
+	         EnviaMensajeWebSocket(cSalida);
+	    }
+	#endif
 
-			if ( cSalida != String(' ') )				//Si hay cambio de estado
-			{	
-				EnviaValor (cSalida);					//Actualizamos ultimo valor
-			}
-	 		/*----------------
- 			Actualizacion WebSocket
- 			------------------*/
-			#ifdef WebSocket
-				if ( cSalida != String(' ') && lWebSocket )				//Si está habililtado WebSocket y hay cambio de estado en el dispositivo, se notifica a WebSocket
-				{	
-					EnviaMensajeWebSocket(cSalida);						//Actualizamos las páginas html conectadas
-				}
-	 		#endif
+	//--------------------------------------------------------------------
+ 	//                    Actualizacion HomeKit
+ 	//--------------------------------------------------------------------
+        //Si hay cambio de estado y está habilitado HomeKit se envia el 
+        //nuevo estado a HpmeKit
+	#ifdef HomeKit
+	    if ( cSalida != String(' ') && oMensaje.Remitente != ( cDispositivo + String("_") ) && lHomeKit ) 
+	    {
+		oMensaje.Destinatario = cDispositivo + String("_");
+		oMensaje.Mensaje = cSalida;
+		EnviaMensaje(oMensaje);
+	    }
+	#endif		
 
-	 		/*----------------
- 			Notificacion HomeKit
- 			------------------*/
-			#ifdef HomeKit
-				if ( cSalida != String(' ') && oMensaje.Remitente != ( cDispositivo + String("_") ) && lHomeKit ) //Si está habililtadoHomeKit y hay cambio de estado en el dispositivo, se notifica a HomeKit
-				{
-					oMensaje.Destinatario = cDispositivo + String("_");
-					oMensaje.Mensaje = cSalida;
-					EnviaMensaje(oMensaje);
-				}
-			#endif		
+	cSalida = String(' ');                   //Limpiamos cSalida para iniciar
+                                                 //un nuevo analisis
 
-			cSalida = String(' ');
-
-			if ( lEstadisticas )									 	//Si están habilitadas las estadisticas, actualizamos el numero de comandos recibidos
-			{
-				GrabaVariable ("comandos", 1 + LeeVariable("comandos") );
-			}	
+	if ( lEstadisticas )	                 //Si están habilitadas estadísticas
+	{                                        //Actualizamos numero comandos ejecutados
+	    GrabaVariable ("comandos", 1 + LeeVariable("comandos") );
+	}	
 
 
-			nMiliSegundosTest = millis();			//Refrescamos nMiliSegundosTest para no hacer test de conexión por que si se ha recibido mensaje es que hay conexion	
+	nMiliSegundosTest = millis();		//Refrescamos nMiliSegundosTest para no 
+                                                //hacer test de conexión por que si se 
+                                                //ha recibido mensaje es que hay conexion	
 	
 	
-		}
-
-
-	    wdt_reset(); 													//Refrescamos WDT
-
+  }
+  wdt_reset(); 					//Refrescamos WDT
 
 }
 ```
