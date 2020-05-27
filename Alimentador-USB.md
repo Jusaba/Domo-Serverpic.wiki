@@ -459,3 +459,6 @@ void loop() {
 
 }
 ```
+## Compilación ⚙️
+Para compilar AlimentadorUSB.ino se procede como de costumbre.
+Las conexiones
