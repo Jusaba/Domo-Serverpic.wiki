@@ -12,11 +12,11 @@ Sin duda, la funcionalidad fundamental es **mensaje** que permite, enviar mensaj
 
 Se puede decir que Serverpic se creo unicamente para esa funcionalidad pero, con el tiempo, surgieron nuevas necesidades y se fueron creando nuevas funcionalidades que se realcionan a continuación:
  
-
+```
 	hora.-      Responde la hora
-	mensaje.- 	Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el 		      remitente
-		    			Julian manda      mensaje-:-Pepe-:-Hola
-		    			Pepe recibe       Julian-:-Hola
+	mensaje.- Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el 		      remitente
+			Julian manda      mensaje-:-Pepe-:-Hola
+			Pepe recibe       Julian-:-Hola
 	sms.-       manda un sms. Esto utilizaba una cuenta de freedompop, ya no sepuede utilizar
 		    			sms-:-Destinatario-:-Texto
 	mail.-      Envia un mail
@@ -29,7 +29,7 @@ Se puede decir que Serverpic se creo unicamente para esa funcionalidad pero, con
 	load.- 		Recupera una variable almacenada en el servidor
 						Julian manda 		load-:-estado 
 				el servidor responde  '1'				  
-
+```
 
 ## Instalación de Serverpic V0 🛠️ <a name="id3"></a>
 
