@@ -37,9 +37,9 @@ load.-    Recupera una variable almacenada en el servidor
 
 La primera instalación de Serverpic, fué totalmente manual, instalando paquete a paquete, abriendo puerto ssh, asignanodo Ip estatica a Raspberry, configurando el Wifi e instalando software que, sin ser necesario para Serverpic, ayudará a la administración y mantenimiento del sistema y por último, la instalación de Java y el propio Serverpic. La descripción de esta instalación, sin duda es una joya para todo aquel que se quiera introducir en Linux y Raspberry.
 
-La instalación manual, cuando se tiene que repetir unas cuants veces, se hace muy pesada y engorrosa por lo que, para facilitar la instalaión, se genero un **bash** que instalaba todos los paquetes personalizándolos con los datos registrados en fichero de configuración. Este sistema, mucho más práctico que el manual pero no aporta contenido formativo.
+La instalación manual, cuando se tiene que repetir unas cuantas veces, se hace muy pesada y engorrosa por lo que, para facilitar la instalaión, se genero un **bash** que instalaba todos los paquetes personalizándolos con los datos registrados en fichero de configuración. Este sistema, mucho más práctico que el manual pero no aporta contenido formativo.
 
-Segun lo dicho, disponemos de dos opciones de instalación. 
+Según lo dicho, disponemos de dos opciones de instalación. 
 
 [[Instalación manual|Serverpic/InstalacionManual]]
 [[Instalación automática|Serverpic/InstalacionAutomatica]]
@@ -64,6 +64,6 @@ Ahora, supongamos que la raspberry tiene asignada la IP 192.168.1.12 y el puerto
   
 El servidor nos respondera **CONECTADO**, ahora le ponemos el nombre con el que queremos operar en el sistema, por ejemplo **Julian**, despues de pulsar **Intro**, recibiremos del servidor el texto **Registrado**, desde ese momento, el cliente **Julian** forma parte del sistema y esta en disposición de mandar/recibir mensajes.
 
-Si se pretende conectar desde **putty** tendremos que seleccionar una conexión **Raw** e introducir los datos de conexió.
+Si se pretende conectar desde **putty** tendremos que seleccionar una conexión **Raw** e introducir los datos de conexión.
 
 <img class="center" src="https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/xOiaZ2RcQZecSMqtXgb9_Putty_1.JPG">
