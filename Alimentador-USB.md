@@ -144,12 +144,16 @@ Este fichero establece los pin a utilizar, aunque puede utilizar otros modelos d
 	#define TiempoTest	14000												
 
 
-	//Variables donde se almacenan los datos definidos anteriormente para pasarlos a Serverpic.h
-	//para mandar la información del Hardware y Software utilizados
-	//En la libreria ServerPic.h estan definidos como datos externos y se utilizan en la funcion
-	//Mensaje () para responder al comando generico #Info.
-	//Con ese comando, el dispositivo mandara toda esta información al cliente que se lo pida
-	// ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
+	//--------------------------------------------------------------------------
+	//Variables donde se almacenan los datos definidos anteriormente para 
+	//pasarlos a Serverpic.h para mandar la información del Hardware 
+	//y Software utilizados. 
+	//En la libreria ServerPic.h estan definidos como datos externos y se 
+	//utilizan en la funcion Mensaje () para responder al comando generico #Info.
+	//Con ese comando, el dispositivo mandara toda esta información al cliente 
+	//que se lo pida
+	//ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
+	//--------------------------------------------------------------------------
 	//----------------------------
 	//Datos del programa principal
 	//----------------------------
