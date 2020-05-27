@@ -367,7 +367,8 @@ void loop() {
 		DispositivoOn();
 		cSalida = "On";					
 	    }
-	    oMensaje.Mensaje = cSalida;	       //Confeccionamos el mensaje a enviar hacia el servidor	
+	    oMensaje.Mensaje = cSalida;	       //Confeccionamos el mensaje a enviar 
+                                               //hacia el servidor	
 	    oMensaje.Destinatario = oMensaje.Remitente;
 	    EnviaMensaje(oMensaje);           //Y lo enviamos
 	}			
