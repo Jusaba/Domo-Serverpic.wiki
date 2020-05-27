@@ -3,7 +3,7 @@
 * [Un poco de historia][historia]
 * [Serverpic][Serverpic]
 	* [V0][V0]
-	*[V0 Instalación Manual][V0InstalacionManual]
+	* [V0 Instalación Manual][V0InstalacionManual]
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
