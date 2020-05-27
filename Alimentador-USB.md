@@ -32,7 +32,8 @@ Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las
 
 Para elaborar el software de este módulo, tal como hemos repitido en muchas ocasiones, partimos de la estructura del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico), tan solo debermos incorporar el GPIO2 como pin de control, diseñar las fucniones de On y Off y diseñar el bloque **Interactua con Serverpic**
 
-A continuación se detallan los distintos bloques de código
+A continuación se detallan los distintos bloques de código.
+Se hace una exposición  detallada del software, se incluyen comentarios para complementar la explicación de la entrada anterior, en los próximos módulos, la descripción no será tan extensa, se expondrá unicamente las particularidades del dispositivo.
 
 **IO.h**
 
