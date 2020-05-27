@@ -5,6 +5,15 @@ Este dispositivo se trata de un conmutador controlado desde Serverpcic que inter
 
 El código y el hardware de este dispositivo se puede descargar desde en este [repositorio](https://github.com/oscarsm91/AlimentadorUSB), se ha incluido también el fichero que contiene el diseño 3D de la caja que se ha empleado
 
+En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
+ 
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_3.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_4.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_1.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_2.JPG)
+
+
+
 ## Hardware 🔧
 
 En el siguiente gráfico se puede ver el esqema del circuito, se ha excluido el tema de alimentación y conectores, el hardware real está incluido en el [repositorio](https://github.com/oscarsm91/AlimentadorUSB).
@@ -450,11 +459,3 @@ void loop() {
 
 }
 ```
-<img src="D:\Repositorios\Domo\Documentacion\Doxygen\html\Documentacion\Imagenes\Dsipositivo_USB_3.JPG" style="zoom: 50%;" />
-                                     
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_3.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_4.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_1.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_2.JPG)
-
-
