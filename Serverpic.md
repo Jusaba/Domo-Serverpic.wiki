@@ -3,9 +3,9 @@ ServerPic
 
 ServerPic es un servidor realizado en Java que permite la conexión de clientes usando sockets. Como se describió en el [[capítulo anterior|Serverpic/Historia]], Serverpic es un chat de modulos/clientes conectados a el mediante sockets, Serverpic hace de intermediario y serán los dispositivos a el conectados los que deben decidir que hacer con la información que reciben de otros módulos a traves de Serverpic. 
 
-El servidor lo desarrolló Oscar hace ya unos cuantos años. La versión inicial, aunque resultó ser muy estable y cumplió sobradamente con los objetivos para los que fue diseñado, tenía ciertas limitaciones, su ampliación era dificultosa y era un servidor único para la instalación a la que debía dar servicio. Aunque el servidor podía ubicarse fuera de la instalación que se deseaba domotizar, al ser único, la fiabilidad del sistema quedaba condicionada por la fiabilidad del servidor. En la práctica, para instalar Serverpic, utilizamos una Raspberry en cada instalación que queriamos domotizar.
+El servidor lo desarrolló Oscar hace ya unos cuantos años. La versión inicial, **V0**, aunque resultó ser muy estable y cumplió sobradamente con los objetivos para los que fue diseñado, tenía ciertas limitaciones, su ampliación era dificultosa y era un servidor único para la instalación a la que debía dar servicio. Aunque el servidor podía ubicarse fuera de la instalación que se deseaba domotizar, al ser único, la fiabilidad del sistema quedaba condicionada por la fiabilidad del servidor. En la práctica, para instalar Serverpic, utilizamos una Raspberry en cada instalación que queriamos domotizar.
 
-Actualmente se esta utilizando una nueva versión mucho mas flexible que la anterior. Además de poder funcionar como su antecesor, puede funcionar como parte de una red de servidores en trabajo compartido aportando de esta forma seguridad frente al uso de un solo servidor.  
+Actualmente se esta utilizando una nueva versión, la **V1**, que es mucho mas flexible que la anterior. Además de poder funcionar como su antecesor, puede funcionar como parte de una red de servidores en trabajo compartido aportando de esta forma seguridad frente al uso de un solo servidor.  
 
 Cualquier dispositivo capaz de abrir un socket se puede conectar al servidor e interactuar con el
 
