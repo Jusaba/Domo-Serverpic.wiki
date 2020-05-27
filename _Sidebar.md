@@ -2,7 +2,7 @@
 * [Home][home]
 * [Un poco de historia][historia]
 * [Serverpic][Serverpic]
-	* [V0]
+	* [V0][V0]
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
@@ -13,3 +13,4 @@
 [Dispositivos]: https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivos
 [DispositivoBasico]: https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico
 [AlimentadorUSB]: https://github.com/Jusaba/Domo-Serverpic/wiki/Alimentador-USB
+[V0]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V0
