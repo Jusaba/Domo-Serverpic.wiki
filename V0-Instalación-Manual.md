@@ -405,17 +405,17 @@ Instalamos phpmyadmin
 
 Se instalara el programa y nos preguntara que servidor tenemos instalado, seleccionaremos **apache2** ( con un espacio ) y con tabulador vamosa **Ok** y pulsamos **intro**
 
-![phpmyadmin_1.JPG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/I3ZR3K0ZS1y06FZN8Zs2_phpmyadmin_1.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/phpmyadmin_1.JPG)
 
 
 Luego nos presentara la siguiente pantalla a la que debemos responder **Yes**
 
-![phpmyadmin_2.JPG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/Vj2vvRhJTF2JxowgJPWL_phpmyadmin_2.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/phpmyadmin_2.JPG)
 
 
 Por último, nos preguntara el password utilizado para mysql y lo dejaremos en blanco pulsando <intro>
 
-![phpmyadmin_3.JPG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/WTArV7B4TGOKjgNZQIq7_phpmyadmin_3.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/phpmyadmin_3.JPG)
 
 Una vez instalado todo el paquete editaremos el fichero **/etc/apache2/apache2.conf**
 
