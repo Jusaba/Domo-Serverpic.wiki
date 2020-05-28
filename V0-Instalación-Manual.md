@@ -69,15 +69,17 @@ Nos aparece una ventana con varias opciones.
 
 Seleccionamos la opción 5.-Interfacing Options 
 
-![HabilitarSSH_1.JPG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/SdrWiqtMTO2z8QTmghx1_HabilitarSSH_1.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/HabilitarSSH_1.JPG)
 
 Seleccionamos la opción P2.-SSH 
 
-![HabilitarSSH_2.JPG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/v5xEb18Slquy3donxRtj_HabilitarSSH_2.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/HabilitarSSH_2.JPG)
+
 
 Y pulsamos Yes
 
-![HabilitarSSH_3.JPG](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/Jiejv8FnQUmDU1EKwOLq_HabilitarSSH_3.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/HabilitarSSH_3.JPG)
+
 
 Desde esta pantalla de configuración también es posible cambiar el password y otros parámetros de nuestra raspberry.
 
