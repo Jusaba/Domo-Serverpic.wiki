@@ -3,7 +3,7 @@
 * [Un poco de historia][historia]
 * [Serverpic][Serverpic]
 	* [V0][V0]
-		* [Instalación]
+		* Instalación
 			* [Manual][V0InstalacionManual]
 			* [Automática][V0InstalacionAutomatica]
 * [Dispositivos][Dispositivos]
