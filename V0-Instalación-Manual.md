@@ -308,12 +308,11 @@ Para analizar smb.conf
 Lo primero que haremos será crear y dar permisos al grupo que usa apache por defecto.
 
 	sudo addgroup www-data
-  sudo usermod -a -G www-data www-data
+	sudo usermod -a -G www-data www-data
     
 Hacemos un update de los repositorios
 
 	sudo apt-get update
-  sudo apt-get upgrade
 
 Instalamos Apache
 
@@ -327,7 +326,7 @@ Por defecto, Apache escuchará en el puerto 80, si queremos cambiar el puerto te
 
 	sudo nano /etc/apache2/ports.conf
 
-y modificamos la línea Listen 80 con el puerto deseado ( Listen 8080 por ejemplo )
+y modificamos la línea **Listen 80** con el puerto deseado ( Listen 8080 por ejemplo )
 
 Guardamos los cambios pulsando **Ctrl + O** y salimos con **Ctrl + X**
 
@@ -335,7 +334,7 @@ Realizamos lo mismo con el fichero **/etc/apache2/sites-enabled/ooo-default.conf
 
     sudo nano /etc/apache2/sites-enabled/000-default.conf
     
-y modificamos la línea <VirtualHost *:80> con el puerto deseado ( VirtualHost *:8080 por ejemplo )
+y modificamos la línea **<VirtualHost *:80>** con el puerto deseado ( VirtualHost *:8080 por ejemplo )
 
 Guardamos los cambios pulsando **Ctrl + O** y salimos con **Ctrl + X**
 
