@@ -20,6 +20,11 @@ El fichero **configuracion** se debe editar con los datos con los que precisamos
 Ese fichero contiene todos los parámetros utilizados en la instalación manual, tan solo hay que cambiarlos para personalizar nuestra instalación. 
 El fichero contiene descripción de los distintos apartados de configuración.
 Una vez realizados todos los cambios deseados los guardamos  pulsando **Ctrl + O** y salimos con **Ctrl + X**
+Una vez realizada la modificación del fichero **configuración** ejecutaremos el bash que se encargará de la instalación.
+
+```
+sh Instalacion.sh
+``` 
 
 A continuación se muestra el contenido del fichero **configuración** con los parametros por defecto.
 Las líneas que empiezan con **#** son comentarios que explican brevemente cada uno de los parámetros. Los parámetros a modificar se encuentran en las líneas que no empiezan por **#** 
