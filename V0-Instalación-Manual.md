@@ -88,7 +88,7 @@ Como se ha dicho, el puerto por defecto para ssh es el 22, si se quiere cambiar,
 
 	sudo nano /etc/ssh/sshd_config
   
-modificamos la linea port 22, generalmente aparece comentada con una almohadilla #, borramos dicho carácter, ponemos el nuevo puerto y guardamos los cambios pulsando **Ctrl + O** y salimos con **Ctrl + X**
+modificamos la linea **port 22**, generalmente aparece comentada con una almohadilla #, borramos dicho carácter, ponemos el nuevo puerto y guardamos los cambios pulsando **Ctrl + O** y salimos con **Ctrl + X**
 
 ### 1.2.3 Configuración WIFI<a name="id8"></a>
 Para configurar el wifi de la raspberry se debe diferenciar entre Raspberri Pi 3 y Raspberry Pi Zero
@@ -287,12 +287,11 @@ Nos pedirá teclear el password y luego volverlo a teclear para confirmar, una v
 Para finalizar, reiniciamos el servicio
 
     sudo systemctl restart smbd
-    sudo systemctl restart nmbd
     
 Si se quiere dar acceso a internet, en el router se deberán redireccionar los siguientes puertos a la raspberry
 
 	Puertos tcp (135,139 y 445)
-  Puertos udp (137 y 138)
+	Puertos udp (137 y 138)
             
 Otros comandos samba 
 
