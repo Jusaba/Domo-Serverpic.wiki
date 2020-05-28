@@ -6,7 +6,7 @@ Antes de tratar la instalación, relacionamos las funcionalidades que ofrece est
 
 ## Funcionalidades de Serverpic V0 📋 <a name="id2"></a>
 
-Como se adelantaba en el apartado [[Serverpic|Serverpic/Serverpic]], el servidor ofrece una serie de funcionalidades a los clientes conectados.
+Como se adelantaba en el apartado [Serverpic](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic), el servidor ofrece una serie de funcionalidades a los clientes conectados.
 
 Sin duda, la funcionalidad fundamental es **mensaje** que permite, enviar mensajes de un cliente a otro, entendiendo como clientes dispositivos y terminales, de esta dorma, un terminal le puede mandar un mensaje a un dispositivo y este, se encargara de actuar en consecuencia.
 
