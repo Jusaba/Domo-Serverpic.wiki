@@ -6,7 +6,7 @@
 		* Instalación
 			* [Manual][V0InstalacionManual]
 			* [Automática][V0InstalacionAutomatica]
-	* [V0][V1]
+	* [V1][V1]
 
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
