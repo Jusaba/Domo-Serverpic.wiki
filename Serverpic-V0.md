@@ -42,8 +42,7 @@ La instalación manual, cuando se tiene que repetir unas cuantas veces, se hace 
 Según lo dicho, disponemos de dos opciones de instalación. 
 
 [Instalacion Manual](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual)
-[[Instalación manual|Serverpic/InstalacionManual]]
-[[Instalación automática|Serverpic/InstalacionAutomatica]]
+[Instalación automática](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica)
 
 Lo que se detalla en esos enlaces no tiene por que ser lo más correcto, es más, soy consciente de que cometo errores, mis conocimientos de Linux y Raspberry siguen siendo realmente escasos, prácticamente nulos y toda la preparación la he realizado por consejos y aportaciones de terceros y, sobre todo, por horas de dedicación y ganas de sacar esto adelante.
 
