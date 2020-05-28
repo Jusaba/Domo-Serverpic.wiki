@@ -4,25 +4,25 @@
     Usuario: pi
     Password: raspberry
 
-Ahora,  en /home/pi descargaremos los dicheros **Instalacion.sh** y **configuracion**
+Ahora,  en /home/pi descargaremos los ficheros **Instalacion.sh** y **configuracion**
 
 	cd /home/pi
 	wget https://www.dropbox.com/s/sog6r6qw7rmg53f/Instalacion.sh
 	wget https://www.dropbox.com/s/k78qy95ja3nnt2q/configuracion
 
   
-**Instalación.sh** es el fichero bash que se encarga de todo el proceso de instalación personalizado según los datos contenidos en **configuracion**. Es aconsejable echar un vistazo al fichero, es posible que con nuevas versiones delos paquetes software, este instalado podría falla pero, con un poco de esfuerzo se podría modificar parar solucionar esos problemas de instalación 
+**Instalación.sh** es el fichero bash que se encarga de todo el proceso, personalizado la instalación según los datos contenidos en **configuracion**. Es aconsejable echar un vistazo al fichero, es posible que con nuevas versiones delos paquetes software, este instalador podría falla pero, con un poco de esfuerzo se podría modificar parar solucionar esos problemas de instalación 
 
 El fichero **configuracion** se debe editar con los datos con los que precisamos para nuestra instalación 
 
 	nano configuracion
   
-Ese fichero contiene todos los parametros utilizados en la instalación manual, tan solo hay que cambiarlos para personalizar nuestra instalación. 
+Ese fichero contiene todos los parámetros utilizados en la instalación manual, tan solo hay que cambiarlos para personalizar nuestra instalación. 
 El fichero contiene descripción de los distintos apartados de configuración.
 Una vez realizados todos los cambios deseados los guardamos  pulsando **Ctrl + O** y salimos con **Ctrl + X**
 
 A continuación se muestra el contenido del fichero **configuración** con los parametros por defecto.
-Las líneas que empiezan con **#** son comentarios que explican brevemente cada uno de los parametros. Los parametros a modificar se encuentran en las líneas que no empiezan por **#** 
+Las líneas que empiezan con **#** son comentarios que explican brevemente cada uno de los parámetros. Los parámetros a modificar se encuentran en las líneas que no empiezan por **#** 
 ```  
 #----------------------------------------------------------
 #Raspberry
