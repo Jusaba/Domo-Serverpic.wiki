@@ -41,6 +41,7 @@ La instalación manual, cuando se tiene que repetir unas cuantas veces, se hace 
 
 Según lo dicho, disponemos de dos opciones de instalación. 
 
+
 [Instalacion Manual](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual)
 [Instalación automática](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica)
 
