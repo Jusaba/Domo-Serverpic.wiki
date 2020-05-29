@@ -43,11 +43,10 @@ Como en V0. la funcionalidad más importante es  **mensaje** pero hay otras que 
 En la siguiente tabla se describen las distintas funcionalidades de V1, algunas son evidentes y otras no se pueden entender sin conocer como funcionan los dispositivos. Cuando se trate el tema de los dispositivos se explicarán y se entenderán esas funcionalidades.
 
 ```
-	broadcast.- Envia un texto a todos los clientes
-  
-									broadcast-:-Hola
+broadcast.- Envia un texto a todos los clientes
+		broadcast-:-Hola
                   
-	firmwares.- Devuelve un listado de los ultimos firmwares instalados en los dipositivos 
+firmwares.- Devuelve un listado de los ultimos firmwares instalados en los dipositivos 
 	
   								firmwares
  
