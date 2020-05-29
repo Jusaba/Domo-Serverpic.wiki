@@ -213,7 +213,7 @@ Ya esta creado el servicio para gestionar Serverpic. Los comamdos disponibles de
 
 	sudo service serverpic start
 	sudo service serverpic stop
-	sudo service serverpic restar
+	sudo service serverpic restart
 
 Así mismo, el paquete, crea un alias de forma que para ver la actividad del servidor se debe teclear
 
@@ -225,7 +225,7 @@ Cuando se desee salir del monitoreo del servidor se debe pulsar ** Ctrl + Z **
 ### Instalación manual de Serverpic V1 con Docker <a name="id6"></a>
 
 Antes de describir esta instalación es necesario justificar el uso de **Docker**.
-Como se decía anteriormente, no se va a hacer ningún tutoria ( por lo menos de momento ) de **Docker** en esta documentación pero si que se van a enumerar las ventajas de usar esta tecnología.
+Como se decía anteriormente, no se va a hacer ningún tutorial ( por lo menos de momento ) de **Docker** en esta documentación pero si que se van a enumerar las ventajas de usar esta tecnología.
 
 	- Con Docker, Serverpic es multiplataforma
 	- Se simplifica la instalación y es independiente de la plataforma
@@ -234,7 +234,7 @@ Como se decía anteriormente, no se va a hacer ningún tutoria ( por lo menos de
   
 Una vez enumeradas las bondades de utilizar **Docker** vamos a proceder a la instalación manual.
 
-En primer lugar, al igual que en el apartado anterior, se procederá según se describe en el bloque **Puesta en marcha** de la [[Instalación manual V0|Serverpic/InstalacionManual]].
+En primer lugar, al igual que en el apartado anterior, se procederá según se describe en el bloque **Puesta en marcha** de la[Instalación V0 Manual](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual).
 
 Una vez preparado el equipo, se intalará **Docker**
 
@@ -262,7 +262,7 @@ Ya tenmos instaldo **Docker compose**, ahora es necesario reiniciar el equipo
 
 	sudo reboot -h now
   
-Ahora que tenemos Docker, instalar Serverpic es muy sencillo. Aunque las opciones de arranque se describen en  [Ejecución de Serverpic V1](#id1), un ejemplo de instalación/arranque de un servidor en su forma más básica sería:
+Ahora que tenemos Docker, instalar Serverpic es muy sencillo. Aunque las opciones de arranque se describen en [Ejecución se Serverpic V1](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#ejecuci%C3%B3n-de-serverpic-v1-%EF%B8%8F-), un ejemplo de instalación/arranque de un servidor en su forma más básica sería:
 
 	docker run --name serverpic -p 1301:7000 -p 1302:7001 -d  --log-driver json-file --log-opt max-size=10m  jusaba/serverpic:latest -d
 
