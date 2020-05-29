@@ -49,22 +49,9 @@ No se recomienda instalar la V0 por que no va a evolucionar más, se considera o
 
 > La versión 0 no va a seguir evolucionando. Se desaconseja su instalación
 
-Pasamos pues al proceso de instalación de Serverpic diferenciando entre la V0 y la V1 según el siguiente índice:
+Pasamos pues al proceso de instalación de Serverpic diferenciando entre la V0 y la V1 insistiendo una vez más en utilizar la V1 exclusivamante. 
 
-- [[Serverpic V0|Serverpic/ServerpicV0#id1]]
-	- [[Funcionalidades de Serverpic V0|Serverpic/ServerpicV0#id2]]
-	- [[Instalación de Serverpic V0|Serverpic/ServerpicV0#id3]]
-  		- [[Instalación Manual de Serverpic V0|Serverpic/InstalacionManual]]
-  		- [[Instalación Automática de Serverpic V0|Serverpic/InstalacionAutomatica]]
-	- [[Ejecución de Serverpic V0|Serverpic/ServerpicV0#id4]]
+En la guía de instalación de la V0 se explica como instalar el SO, modificar passwors, cambiar el puerto SSH y asignar IP's estaticas a la Raspberry, en la V1 todas estas cuestiones se dán por conocidas. 
 
-- [[Serverpic V1|Serverpic/ServerpicV1#id2]]
-	- [[Principio de funcionamiento de Serverpic V1 en modo multiservidor|Serverpic/ServerpicV1#id2]]
-	- [[Funcionalidades de Serverpic V1|Serverpic/ServerpicV1#id3]]
-	- [[Instalación de Serverpic V1|Serverpic/ServerpicV1#id4]]
-  		- [[Instalación manual de Serverpic V1 sin Docker|Serverpic/ServerpicV1#id5]]
-  		- [[Instalación manual de Serverpic V1 con Docker|Serverpic/ServerpicV1#id6]]    
-  		- [[Instalación automática de Serverpic V1|Serverpic/ServerpicV1#id7]]        
-	- [[Ejecución de Serverpic V1|Serverpic/ServerpicV1#id8]]
-  		- [[Ejecución de Serverpic V1 sin Docker|Serverpic/ServerpicV1#id9]]        
-  		- [[Ejecución de Serverpic V1 con Docker|Serverpic/ServerpicV1#id10]]         
+Si quieres puedes visitar la [Versión 0](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V0) para los primeros pasos con las Raspberry y si tienes prisa puedes ir directamente a la [Versión 1](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1)
+
