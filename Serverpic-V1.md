@@ -151,9 +151,11 @@ Las facilidades disponibles son las siguientes:
 
 ``` 
 picserver.jusaba.es:1302/upload.html.- Formulario para subir un firmware de dispositivo. 
-		El firmware debe denominarse con el formato NombreIno_VersionIno, por ejemplo SonOffS20_92.bin.
+
+		El firmware debe denominarse con el formato NombreIno_VersionIno.bin,
+                por ejemplo SonOffS20_92.bin.
 		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware con el nombre del
-		nuevo frimware y todos lo sdispositivos con ese software se actualizarán a la nueva versión.
+		nuevo firmware y todos lo dispositivos con ese software se actualizarán a la nueva versión.
     
 picserver.jusaba.es:1302/estado.- Dibuja un grafico con la red de servidores y los dispositiovs conectados
 
@@ -167,7 +169,7 @@ picserver.jusaba.es:1302/dispositivos/.- Se recibe un JSON con información de l
 						"lastCommand": "Latido",
 						"version": "92"
 				}
-		Como alternativa, si se el solicita un solo cliente, se obtendran los datos solo de ese cliente
+		Como alternativa, si se el solicita un solo cliente, se obtendrán los datos solo de ese cliente
 						http://picserver.jusaba.es:1302/dispositivos/sonoff2   
 
 picservertest.jusaba.es:2001/usuario/<Destinatario>?mensaje=Orden.- Manda el mensaje <orden> al <Destinatario>
