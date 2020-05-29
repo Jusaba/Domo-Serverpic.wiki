@@ -44,6 +44,7 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 
 ```
 broadcast.- Envia un texto a todos los clientes
+
 		  	broadcast-:-Hola
                   
 firmwares.- Devuelve un listado de los ultimos firmwares instalados en los dipositivos 
@@ -60,13 +61,13 @@ info.- Envia un broadcast de #Info.
   	  	Los dispositivos, cuando reciben la orden #info, responden con información particular 
   	  	del mismo
               
-	Latido.-   	El Servidor devuelve Ok cuando un dispositivo le manda Latido
+Latido.- El Servidor devuelve Ok cuando un dispositivo le manda Latido
   
-	               Opciones
-    	              Latido
-    	              Latido-:-vFirmware.- Manda al servidor la versión de firmware instalada
+  	  	Opciones
+  	  	   Latido
+    	   	   Latido-:-vFirmware.- Manda al servidor la versión de firmware instalada
 
-	lista.- 	Crea lista de broadcast de dispositivos
+lista.- 	Crea lista de broadcast de dispositivos
 
 	            Opciones
     	              lista-:-anadir-:-Nombre Lista-:-Nombre Usuario.- Añade un usuario a la lista
