@@ -51,15 +51,15 @@ firmwares.- Devuelve un listado de los ultimos firmwares instalados en los dipos
 	
   		  	firmwares
  
-  	  	Esta funcionalidad aprovecha la información que proporcionan los dispositivos sobre el 
-  	  	firmware que tienen instalado
+  	  	Esta funcionalidad aprovecha la información que proporcionan los dispositivos  
+  	  	sobre el firmware que tienen instalado
               
 info.- Envia un broadcast de #Info. 
   
 			info
                
-  	  	Los dispositivos, cuando reciben la orden #info, responden con información particular 
-  	  	del mismo
+  	  	Los dispositivos, cuando reciben la orden #info, responden con información  
+  	  	particular del mismo
               
 Latido.- El Servidor devuelve Ok cuando un dispositivo le manda Latido
   
@@ -67,15 +67,17 @@ Latido.- El Servidor devuelve Ok cuando un dispositivo le manda Latido
   	  	   Latido
     	   	   Latido-:-vFirmware.- Manda al servidor la versión de firmware instalada
 
-lista.- 	Crea lista de broadcast de dispositivos
+lista.- Crea lista de broadcast de dispositivos
 
-	            Opciones
-    	              lista-:-anadir-:-Nombre Lista-:-Nombre Usuario.- Añade un usuario a la lista
-    	              lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario.- Borra un usuario de la lista
-    	              lista-:-info	.- Devuleve relación de listas creadas
-                    lista-:-eliminar-:-Nombre Lista.- Elimina una lista
+  	  	Opciones
+  	  	   lista-:-anadir-:-Nombre Lista-:-Nombre Usuario.- Añade un usuario a la 
+                                                                    lista
+    	           lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario.- Borra un usuario de la 
+                                                                      lista
+    	           lista-:-info	.- Devuleve relación de listas creadas
+                   lista-:-eliminar-:-Nombre Lista.- Elimina una lista
                     
-	mensaje.-	Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el
+mensaje.-Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el
 	            remitente
               
 					Julian manda      mensaje-:-Pepe-:-Hola
