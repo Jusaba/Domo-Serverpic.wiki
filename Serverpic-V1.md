@@ -353,10 +353,10 @@ Para ejecutar el **jar** de Serverpic directamente
 Los parametros utilizados son los siguiente
 
 	--server.port.- Puerto donde escucha el servidor html. Si se omite su valor es 7001
-	--serverpic.puero.- Puerto donde escucha serverpic. Si se omite, su valor es 7000
+	--serverpic.puerto.- Puerto donde escucha serverpic. Si se omite, su valor es 7000
 	--spring.profiles.active
   
-Como que en la instalación se tuvo en cuenta asignarle un servicio para su arranque automático, si se quieren variar los parametros se debe editar el fichero **/usr/local/bin/serverpic**
+Como que en la instalación se tuvo en cuenta asignarle un servicio para su arranque automático, si se quieren variar los parámetros se debe editar el fichero **/usr/local/bin/serverpic**
 
 	nano /usr/local/bin/serverpic
   
@@ -366,15 +366,15 @@ Una vez modificado, salvar los cambios con **Ctrl + O** y salimos con **Ctrl + X
 ### Ejecución de Serverpic V1 con Docker <a name="id10"></a>
 
 Para la ejecución con Docker, se debe arrancar el contenedor de Serverpic.
-El contenedro necesita algún parametro más de los descritos en el apartado anterior. El arranque sería de la siguiente forma
+El contenedor necesita algún parámetro más de los descritos en el apartado anterior. El arranque sería de la siguiente forma
 
 	docker run --name serverpic_test -p 2000:7000 -p 2001:7001 -d -e "SPRING_PROFILES_ACTIVE=mq,dns" -e "MUNDO=picservertest" --hostname salmeo_com --log-driver json-file --log-opt max-size=10m  jusaba/serverpic:latest -d
 
-La descripción de los parámtros es la siguiente
+La descripción de los parámetros es la siguiente
 
 	--server.port.- Puerto donde escucha el servidor html. Si se omite su valor es 7001
 	--serverpic.puero.- Puerto donde escucha serverpic. Si se omite, su valor es 7000
-	--MUNDO.- MUNDO en el que se quiere el servidor, podria ser uno por usuario o por instalacion
+	--MUNDO.- MUNDO en el que se quiere el servidor, podría ser uno por usuario o por instalación
 	--spring.profiles.active.- Variable para habilitar Serverpic como multiservidor
 	--log-driver.- Utiliza un controlador de registro diferente al predeterminado de Docker (json)
 	--log-opt max-size.- Longitud máxima del fichero de registro
