@@ -44,21 +44,21 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 
 ```
 broadcast.- Envia un texto a todos los clientes
-		broadcast-:-Hola
+		  	broadcast-:-Hola
                   
 firmwares.- Devuelve un listado de los ultimos firmwares instalados en los dipositivos 
 	
-  								firmwares
+  		  	firmwares
  
-	            Esta funcionalidad aprovecha la información que proporcionan los dispositivos sobre el
-	            firmware que tienen instalado
+  	  	Esta funcionalidad aprovecha la información que proporcionan los dispositivos sobre el 
+  	  	firmware que tienen instalado
               
-	info.-     	Envia un broadcast de #Info. 
+info.- Envia un broadcast de #Info. 
   
-									info
-                  
-	            Los dispositivos, cuando reciben la orden #info, responden con información particular
-	            del mismo
+			info
+               
+  	  	Los dispositivos, cuando reciben la orden #info, responden con información particular 
+  	  	del mismo
               
 	Latido.-   	El Servidor devuelve Ok cuando un dispositivo le manda Latido
   
