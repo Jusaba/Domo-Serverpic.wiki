@@ -185,7 +185,7 @@ Esta versión tiene más opciones de instalación que la V0. Como que puede func
 
 ### Instalación manual de Serverpic V1 sin Docker <a name="id5"></a>
 
-Para la instalación manual, se debe proceder tal como se describe en el bloque **Puesta en marcha** de la [[Instalación manual V0|Serverpic/InstalacionManual]].
+Para la instalación manual, se debe proceder tal como se describe en el bloque **Puesta en marcha** de la [Instalación V0 Manual](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual).
 
 Una vez preparada la Raspberry ( o cualquier otro Hardware ), para instalar Serverpic V1, primero instalaremos Java
 
@@ -195,21 +195,21 @@ Comprobaremos que se ha instalado identificando la versión
 
 	java -version
 
-Una vez instalado Java, vamos  a descarhgar el fichero **jar** de Serverpic V1 
+Una vez instalado Java, vamos  a descargar el fichero **jar** de Serverpic V1 
 
 	cd /home/pi
 	mkdir Serverpic
 	cd Serverpic
 	curl -O -J -L 'https://julian60:Jusaba2408!@bitbucket.org/oscarsm91/serverpic/downloads/serverpic-0.0.1-SNAPSHOT.jar'
   
-Ahora será necesario crearle un servicio para que arranque de forma automática cuando se ponga en marcha el equipo pero, como que hay varias opciones de arranque, se deja el detalle para el apartado  [Ejecución de Serverpic V1](#id1), no obstante, para arrancarlo de forma inmediata y empezar a utilizar, existe un paquete **deb** que crea un servicio para el servidor de forma que arranca de forma automatica cuando se inica el equipo.
+Ahora será necesario crearle un servicio para que arranque de forma automática cuando se ponga en marcha el equipo pero, como que hay varias opciones de arranque, se deja el detalle para el apartado  [Ejecución de Serverpic V1](#id1), no obstante, para arrancarlo de forma inmediata y empezar a utilizar Serverpic, existe un paquete **deb** que crea un servicio para el servidor de forma que arranca de forma automática cuando se inica el equipo.
 Para bajar y descomprimir el paquete teclear
 
 	cd /home/pi		
 	wget https://www.dropbox.com/s/s4dasjbtphrmzuu/ServerpicV1.deb
 	sudo dpkg -i ServerpicV1.deb
   
-Ya esta creado el servicio para gestionar Serverpic. Los coamndo disponibles del servicio son
+Ya esta creado el servicio para gestionar Serverpic. Los comamdos disponibles del servicio son
 
 	sudo service serverpic start
 	sudo service serverpic stop
