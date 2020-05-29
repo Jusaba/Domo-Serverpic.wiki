@@ -99,50 +99,51 @@ servidores.-Devuelve una lista de los servidores en red con el numero de cliente
               
 			servidores
 							
-	    El formato de la información recibida esel siguiente
+	    El formato de la información recibida es el siguiente
               
-              	nombre_servidor-:-IP-:-clientes_conectados-:-fecha-hora-:-version_seervidor
+              nombre_servidor-:-IP-:-clientes_conectados-:-fecha-hora-:-version_seervidor
                   
-	usuarios.- 	Devuelve una lista de todos los clientes conectados indicando a que servidor esta
-	            conectado cada uno de ellos  
+usuarios.- Devuelve una lista de todos los clientes conectados indicando a que servidor 
+	   esta conectado cada uno de ellos  
 
-									usuarios
+			usuarios
 
-							El formato de la información recibida esel siguiente
+	   El formato de la información recibida esel siguiente
               
-              	cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor
+              cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor
                 
 save.- Guarda una variable en el servidor para el uso del dispositivo
 
-							save-:-temperatura-:-22
+			save-:-temperatura-:-22
         
-				Para el usuario que lo manda, el servidor crea una variable llamada
-				temperatura y le asigna el valor 22
+       Para el usuario que lo manda, el servidor crea una variable llamada
+       temperatura y le asigna el valor 22
         
 load.- Recupera una variable almacenada en el servidor
 
-							load-:-temepratura
+			load-:-temepratura
               
-				El servidor recupera el contenido de temperatura almacenada para
-				este dispositivo y se lo envia
+	El servidor recupera el contenido de temperatura almacenada para este
+	dispositivo y se lo envia
         
-delete.- Borra una variable crada por el dispositivo
+delete.- Borra una variable creada por el dispositivo
 
-							delete-:-temperatura
+			delete-:-temperatura
               
 show.- El servidor devuelve un listado con todas las variables almacenadas para
-			 este usuario
+este usuario
 
-				Opciones
-					show.- Visualiza variables almacenadas para el dispositivo que lo pide
-					show-:-Dispositivo.- Visualiza variable almacenadas para el cliente
-										registrado con el nombre Dispositivo 
-                    
-showall.- El servidor devuelve un JSON con todos los ususarios que tienen variables almacenaas
+  	  	Opciones
+		   show.- Visualiza variables almacenadas para el dispositivo que lo pide
+  	  	   show-:-Dispositivo.- Visualiza variable almacenadas para el cliente
+					registrado con el nombre Dispositivo    
+  	  	   showall.- El servidor devuelve un JSON con todos los ususarios que tienen 
+                             variables almacenaas
 
 exit.- El servidor cierra el socket del dispositivo y lo quita de la lista de usuarios
 
-buzon.- El servidor remite al dispositivo el ultimo mensaje que se le envio cuando estaba desconectado  			 del servidor
+buzon.- El servidor remite al dispositivo el ultimo mensaje que se le envió cuando estaba desconectado  			 
+        del servidor
 ```
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
 
