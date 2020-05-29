@@ -2,19 +2,19 @@ En este apartado  seva a tratar la última versión de Serverpic.
 
 La versión V1, respecto a la V0, lo único que conserva en el objetivo del servidor, internamente es totalmente distinto y la filosofía de funcionamiento no tiene nada que ver.
 
-Como se explico en la página [[<font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Serverpic</font></font>|Serverpic/Serverpic]], el hardware para la V0 se dedicaba en exclusiva a una instalación y, aunque no era necesario que físicamente estuvera ubicado en la misma  instalación, la fiabilidad del sistema depende mucho de la fiabilidad del equipo donde este instalado el Servidor.
+Como se explico en la página [Serverpic](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic), el hardware para la V0 se dedicaba en exclusiva a una instalación y, aunque no era necesario que físicamente estuviera ubicado en la misma  instalación, la fiabilidad del sistema depende mucho de la fiabilidad del equipo donde este instalado el Servidor.
 
-La versíon V1 está diseñada para intalarse en cualquier equipo en la nube y pude funcionar de forma exclusiva para una instalación o para varias instalaciones, además, puede funcionar como servidor único  de forma independiente o en modo **multiservidor** formando  parte de una red de servidores funcionando con memoria compartida y con reparto de carga.
+La versión V1 está diseñada para instalarse en cualquier equipo en la nube y pude funcionar de forma exclusiva para una instalación o para varias instalaciones, además, puede funcionar como servidor único  de forma independiente o en modo **multiservidor** formando  parte de una red de servidores funcionando con memoria compartida y con reparto de carga.
 
 En esta versión ya no se utiliza base de datos externa, no es necesario instalar **Mysql** ni **Apache** ni otras muchas cosas, en realidad, para que funcione el servidor, solo se necesita **Java** y el  fichero **.jar** con el código del servidor.
 
-Inicialmente, la instalación se hizo de esa forma, más tarde, utilizamos **Docker** para ejecutar el servidor. No es este un sitio donde vaya a explicar las bondades de **Docker** pero lo único que puedo decir es que no se como he podido vivir tantos años sin utilizar **Docker**.
+Inicialmente, la instalación se hizo de esa forma, más tarde, utilizamos **Docker** para ejecutar el servidor. No es este un sitio donde se vaya a explicar las bondades de **Docker** pero lo único que puedo decir es que no se como he podido vivir tantos años sin utilizar **Docker**.
 
-Al igual que en la descripción de la V0,  se deben describir las funcionalidades de la V1, las distintas instalaciones y como arrancar el servidor, pero antes, haremos una breve descripción del funcionamiento en modo **multiservidor**
+Al igual que en la descripción de la V0,  se deben describir las funcionalidades de la V1, como se instala y como arrancar el servidor, pero antes, haremos una breve descripción del funcionamiento en modo **multiservidor**
 
 ## Principio de funcionamiento de Serverpic V1 en modo multiservidor <a name="id2"></a>
 
-La fiabilidad en este modo de funcionamiento es muy superior a la de la versión V0. Disponer de una red de servidores hace posible que la 'caida' de uno de ellos no afecte al servici pero, ¿ como funciona el modo **multiservidor** ?
+La fiabilidad en este modo de funcionamiento es muy superior a la de la versión V0. Disponer de una red de servidores hace posible que la 'caída' de uno de ellos no afecte al servicio pero, ¿ como funciona el modo **multiservidor** ?
 
 En la siguiente figura se puede ver un sistema de este tipo
 
@@ -24,13 +24,13 @@ En la siguiente figura se puede ver un sistema de este tipo
 
 El funcionamiento es el siguiente.
 
-Los dispositivos de una instalación se conectan a un **mundo** de serverpic a traves del router de la instalación. El **mundo** se utiliza para separar instalaciones de distintos usuarios, en este caso, el mundo sería **micasa.jusaba.es**, cuando la red de servidores se pone en fucnionamiento, uno de ellos lidera el arranque ( arranque memoria compartida, dns, ... ), imaginemos que en nuestra instalación el lider es  Serverpic_1.com. En el arranque, Serverpic_1.com le dice al servidor DNS que dirija el tráfico de **micasa.jusaba.es** hacia el. Cada cierto tiempo, el sistema va cambiando el servidor que atiende a  **micasa.jusaba.es** indicandoselo al servidor DNS, el siguiente será Serverpipc_2.com, luego Serverpic_3.com y así sucesivamante hasta llegar a Serverpic_N.com, una vez alcanzado el último servidor, vuelve a repetirse el ciclo empezando por Serverpic_1.com de forma que, los dispositivos,  cuando vayan arrancando se irán conectando al servidor al que en ese momento el servidor de DNS está apuntando sin importar a cual se ha conectado por que, al compartir la memoria, de cara a los dispositivos simepre se conectan a un servidor **micasa.jusaba.es**.
+Los dispositivos de una instalación se conectan a un **mundo** de Serverpic a través del router de la instalación. El **mundo** se utiliza para separar instalaciones de distintos usuarios, en este caso, el mundo sería **micasa.jusaba.es**, cuando la red de servidores se pone en fucnionamiento, uno de ellos lidera el arranque ( arranque memoria compartida, dns, ... ), imaginemos que en nuestra instalación el lider es  Serverpic_1.com. En el arranque, Serverpic_1.com le dice al servidor DNS que dirija el tráfico de **micasa.jusaba.es** hacia el. Cada cierto tiempo, el sistema va cambiando el servidor que atiende a  **micasa.jusaba.es** indicandoselo al servidor DNS, el siguiente será Serverpipc_2.com, luego Serverpic_3.com y así sucesivamante hasta llegar a Serverpic_N.com, una vez alcanzado el último servidor, vuelve a repetirse el ciclo empezando por Serverpic_1.com de forma que, los dispositivos,  cuando vayan arrancando se irán conectando al servidor al que en ese momento el servidor de DNS está apuntando sin importar a cual se ha conectado por que, al compartir la memoria, de cara a los dispositivos simepre se conectan a un servidor **micasa.jusaba.es**.
 
 Si un servidor cayera, el sistema se entera y excluye su dirección de la rotación de servidores en las DNS, todos los dispositivos conectados a ese servidor, perderán la conexión y pasado unos segundos intentarán reconectar a  **micasa.jusaba.es** y el Servidor DNS los conducirá hacia el servidor que en ese momento este esperando conexiones.
 
 Como se dijo este sistema ofrece una alta fiabilidad si bien, se complica bastante el funcionamiento interno y relentiza ligeramente las comunicaciones.
 
-Este sistema, además de ser multiservidor tambien puede ser multiusuario. Puede atender más e una isntalación como si furan isntalaciones independientes que no tuvieran nada que ver entre ellas, otra ventaja respecto a la V0.
+Este sistema, además de ser multiservidor también puede ser multiusuario. Puede atender más e una isntalación como si furan isntalaciones independientes que no tuvieran nada que ver entre ellas, otra ventaja respecto a la V0.
 
 En la siguiente figura se presenta un sistema multiservidor con atendiendo a varias instalaciones.
 
