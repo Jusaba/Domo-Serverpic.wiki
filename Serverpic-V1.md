@@ -78,28 +78,28 @@ lista.- Crea lista de broadcast de dispositivos
                    lista-:-eliminar-:-Nombre Lista.- Elimina una lista
                     
 mensaje.-Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el
-	            remitente
+	 remitente
               
-					Julian manda      mensaje-:-Pepe-:-Hola
-					Pepe recibe       Julian-:-Hola
+			Julian manda      mensaje-:-Pepe-:-Hola
+			Pepe recibe       Julian-:-Hola
           
-	nombre.- 	Devuelve el nombre del servidor al que esta conectado el dispositivo         
+nombre.- Devuelve el nombre del servidor al que esta conectado el dispositivo         
   
-	push.-     	Manda un pushover
+push.- Manda un pushover
   
-							push-:-Token-:-Usuario-:-Dispositivo-:-Titulo-:-Mensaje-:-Sonido
+		push-:-Token-:-Usuario-:-Dispositivo-:-Titulo-:-Mensaje-:-Sonido
               
-	            Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
-	            a teléfonos, tablets, ....
-	            Token y Usuario son parametros que te proporciona la aplicación cuando te
-	            suscribes              
+  	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
+  	  	a teléfonos, tablets, ....
+  	  	Token y Usuario son parametros que te proporciona la aplicación cuando te
+  	  	suscribes              
 
-	servidores.-Devuelve una lista de los servidores en red con el numero de clientes conectados a cada
-	            uno de ellos y la versión del servidor
+servidores.-Devuelve una lista de los servidores en red con el numero de clientes conectados 
+	    a cada uno de ellos y la versión del servidor
               
-									servidores
+			servidores
 							
-							El formato de la información recibida esel siguiente
+	    El formato de la información recibida esel siguiente
               
               	nombre_servidor-:-IP-:-clientes_conectados-:-fecha-hora-:-version_seervidor
                   
