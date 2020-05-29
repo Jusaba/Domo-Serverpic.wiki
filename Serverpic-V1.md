@@ -154,25 +154,30 @@ picserver.jusaba.es:1302/upload.html.- Formulario para subir un firmware de disp
 
 		El firmware debe denominarse con el formato NombreIno_VersionIno.bin,
                 por ejemplo SonOffS20_92.bin.
-		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware con el nombre del
-		nuevo firmware y todos lo dispositivos con ese software se actualizarán a la nueva versión.
+		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware 
+                con el nombre del nuevo firmware y todos lo dispositivos con ese software se 
+                actualizarán a la nueva versión.
     
-picserver.jusaba.es:1302/estado.- Dibuja un grafico con la red de servidores y los dispositiovs conectados
+picserver.jusaba.es:1302/estado.- Dibuja un grafico con la red de servidores y los dispositivos 
+                                  conectados.
 
-picserver.jusaba.es:1302/dispositivos/.- Se recibe un JSON con información de los dispositivos conectados
+picserver.jusaba.es:1302/dispositivos/.- Se recibe un JSON con información de los dispositivos 
+                                         conectados.
 		La estructura de la información de cada usuario es la siguiente
 				{
-						"dateTime": "2020-03-17T19:59:16.223+0000",
-						"user": "sonoff2",
-						"hostname": "salmeo_com",
-						"ultimoValor": "Off",
-						"lastCommand": "Latido",
-						"version": "92"
+					"dateTime": "2020-03-17T19:59:16.223+0000",
+					"user": "sonoff2",
+					"hostname": "salmeo_com",
+					"ultimoValor": "Off",
+					"lastCommand": "Latido",
+					"version": "92"
 				}
-		Como alternativa, si se el solicita un solo cliente, se obtendrán los datos solo de ese cliente
-						http://picserver.jusaba.es:1302/dispositivos/sonoff2   
+		Como alternativa, si se el solicita un solo cliente, se obtendrán los datos 
+                solo de ese cliente.
+				http://picserver.jusaba.es:1302/dispositivos/sonoff2   
 
-picservertest.jusaba.es:2001/usuario/<Destinatario>?mensaje=Orden.- Manda el mensaje <orden> al <Destinatario>
+picservertest.jusaba.es:2001/usuario/<Destinatario>?mensaje=Orden.- Manda el mensaje <orden> 
+                                                                    al <Destinatario>
 ```
 ## Instalación de Serverpic V1 🛠️ <a name="id4"></a>
 
