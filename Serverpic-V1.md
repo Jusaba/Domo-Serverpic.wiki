@@ -202,7 +202,7 @@ Una vez instalado Java, vamos  a descargar el fichero **jar** de Serverpic V1
 	cd Serverpic
 	curl -O -J -L 'https://julian60:Jusaba2408!@bitbucket.org/oscarsm91/serverpic/downloads/serverpic-0.0.1-SNAPSHOT.jar'
   
-Ahora será necesario crearle un servicio para que arranque de forma automática cuando se ponga en marcha el equipo pero, como que hay varias opciones de arranque, se deja el detalle para el apartado  [Ejecución de Serverpic V1](#id1), no obstante, para arrancarlo de forma inmediata y empezar a utilizar Serverpic, existe un paquete **deb** que crea un servicio para el servidor de forma que arranca de forma automática cuando se inica el equipo.
+Ahora será necesario crearle un servicio para que arranque de forma automática cuando se ponga en marcha el equipo pero, como que hay varias opciones de arranque, se deja el detalle para el apartado [Ejecucion de Serverpic V1](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#ejecuci%C3%B3n-de-serverpic-v1-%EF%B8%8F-), no obstante, para arrancarlo de forma inmediata y empezar a utilizar Serverpic, existe un paquete **deb** que crea un servicio para el servidor de forma que arranca de forma automática cuando se inica el equipo.
 Para bajar y descomprimir el paquete teclear
 
 	cd /home/pi		
