@@ -228,7 +228,7 @@ Este fichero establece los pin a utilizar, aunque puede utilizar otros modelos d
 ````
 Este fichero es muy similar al expuesto en el [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico).
 
-No utiliza VARIABLES PARTICULARES, Las características del dispositivo  son las propias de este dispositivo y por últinmo las funciones particulares, utiliza trres funciones muy sencillas, DispositivoOn, DispositivoOff y GetDispositivo que por su sencillez no se van a comentar, tan solo, observar el empleo de lógica negativa para encender/apagar la carga.
+No utiliza VARIABLES PARTICULARES, Las características del dispositivo  son las propias de este dispositivo y por últinmo las funciones particulares, utiliza tres funciones muy sencillas, DispositivoOn, DispositivoOff y GetDispositivo que por su sencillez no se van a comentar, tan solo, observar el empleo de lógica negativa para encender/apagar la carga.
 
 **AlimentadorUSB.ino**
 
