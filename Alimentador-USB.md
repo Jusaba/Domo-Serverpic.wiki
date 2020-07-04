@@ -232,7 +232,7 @@ No utiliza VARIABLES PARTICULARES, Las características del dispositivo  son las
 
 **AlimentadorUSB.ino**
 
-El programa principal, a diferencia del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico) desarrolla los bloques que se análsiis de mensaje, y conexión desconexión de la carga, empezamos por el bloque **setup()**
+El programa principal, a diferencia del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico) desarrolla los bloques encargados del análisis de mensaje recibido para la conexión/desconexión de la carga, empezamos por el bloque **setup()**
 
 ```C++
 
