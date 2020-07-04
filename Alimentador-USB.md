@@ -70,7 +70,7 @@ Se hace una exposición  detallada del software, se incluyen comentarios para co
 #endif
 ```
 Este fichero establece los pin a utilizar, aunque puede utilizar otros modelos de ESP, en el diseño hemos utilizado el ESP01 y, como se puede ver, como pin de salida utilizadmos GPIO2
-**Serverpic.h
+**Serverpic.h**
 
 ```C++
 #ifndef SERVERPIC_H
