@@ -97,8 +97,10 @@ createpush.- Crea un cliente push en el servidor
 
 		createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
 
-                Nombre cliente es el nombre con el que se registrara el cliente push, Token y Key son parametros que proporciona la aplicación push, 
-                dispositivo es el nombre con el que el telefono o tablet se ha dado de alta en pushover y sonido es el sonido de aviso que se desea.
+                Nombre cliente es el nombre con el que se registrara el cliente push, Token y Key son 
+                parametros que proporciona la aplicación push, dispositivo es el nombre con el que el 
+                telefono o tablet se ha dado de alta en pushover y sonido es el sonido de aviso que se desea.
+
 pushall.- Lista todos los clientes push creados en el servidor
 delpush.- Borra un cliente push del servidor
 
