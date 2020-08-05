@@ -93,6 +93,20 @@ push.- Manda un pushover
   	  	a teléfonos, tablets, ....
   	  	Token y Usuario son parametros que te proporciona la aplicación cuando te
   	  	suscribes              
+createpush.- Crea un cliente push en el servidor
+
+		createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
+
+                Nombre cliente es el nombre con el que se registrara el cliente push, Token y Key son parametros que proporciona la aplicación push, 
+                dispositivo es el nombre con el que el telefono o tablet se ha dado de alta en pushover y sonido es el sonido de aviso que se desea.
+pushall.- Lista todos los clientes push creados en el servidor
+delpush.- Borra un cliente push del servidor
+
+		delpush-:-<Nombre cliente>
+
+sendpush.- Manda una alerta push a un cliente
+
+		createpush-:-<Nombre cliente>-:-<Titulo Mensaje>-:-<Cuerpo Mensaje>
 
 servidores.-Devuelve una lista de los servidores en red con el numero de clientes conectados 
 	    a cada uno de ellos y la versión del servidor
