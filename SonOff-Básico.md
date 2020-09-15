@@ -9,3 +9,5 @@ En la siguiente imagen se puede observar el dispositivo
 Lo primero que debemos hacer es abrirlo y acceder a los pines para su programación según la siguiente imagen
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Sonoff_PINOUT.jpg)
+
+En esta imagen también se observa los pines asignados al relé. al led y al pulsador, información indispensable crear el firmware para Serverpic
