@@ -1,4 +1,6 @@
-El dispositivo Sensor es un dispositivo más de los que se pueden conectar a Serverpic y que tiene como objetivo medir ciortos parametros físicos ( temperatura, viento, luz, .. ) y mandar los datos leidos al servidor, al mismo tiempo, vigilar que el valor esta entre ciertos limites y mandar un pushover u ordenes a una lista de clientes avisando de la circunstancia .
+# Introducción 📖
+
+El dispositivo Sensor es otro de los dispositivos más de los que se pueden conectar a Serverpic y que tiene como objetivo medir ciertos parámetros físicos ( temperatura, viento, luz, .. ) y mandar los datos leídos al servidor, al mismo tiempo, vigilar que los parámetros medidos están entre ciertos límites y mandar un pushover u ordenes a una lista de clientes cuando una de las medidas excede los umbrales mencionados.
 
 Como el resto de modulos específicos utiliza las librerías de Serverpcic. El programa del dispositivo,  **ino*,* tiene los bloques de cualquier otro módulo.
 
