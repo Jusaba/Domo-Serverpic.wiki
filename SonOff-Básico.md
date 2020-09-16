@@ -12,4 +12,4 @@ Lo primero que debemos hacer es abrirlo y acceder a los pines para su programaci
 
 En esta imagen también se observa los pines asignados al relé al led y al pulsador, información indispensable crear el firmware para Serverpic.
 
-El firmware que vamos a utilizar es exactamente igual al [Alimentador USB]([Dispositivos](https://github.com/Jusaba/Domo-Serverpic/wiki/Alimentador-USB)
+El firmware que vamos a utilizar es exactamente igual al [Alimentador USB](https://github.com/Jusaba/Domo-Serverpic/wiki/Alimentador-USB), tan solo deberemos cambiar los pines utilizados y la lógica para activar/desactivar el relé
