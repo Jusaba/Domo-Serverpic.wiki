@@ -10,4 +10,6 @@ Lo primero que debemos hacer es abrirlo y acceder a los pines para su programaci
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Sonoff_PINOUT.jpg)
 
-En esta imagen también se observa los pines asignados al relé. al led y al pulsador, información indispensable crear el firmware para Serverpic
+En esta imagen también se observa los pines asignados al relé al led y al pulsador, información indispensable crear el firmware para Serverpic.
+
+El firmware que vamos a utilizar es exactamente igual al [Alimentador USB]([Dispositivos](https://github.com/Jusaba/Domo-Serverpic/wiki/Alimentador-USB)
