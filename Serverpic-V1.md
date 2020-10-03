@@ -108,7 +108,7 @@ delpush.- Borra un cliente push del servidor
 
 sendpush.- Manda una alerta push a un cliente
 
-		createpush-:-<Nombre cliente>-:-<Titulo Mensaje>-:-<Cuerpo Mensaje>
+		sendpush-:-<Nombre cliente>-:-<Titulo Mensaje>-:-<Cuerpo Mensaje>
 
 servidores.-Devuelve una lista de los servidores en red con el numero de clientes conectados 
 	    a cada uno de ellos y la versión del servidor
