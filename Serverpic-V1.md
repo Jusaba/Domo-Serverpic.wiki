@@ -127,7 +127,11 @@ usuarios.- Devuelve una lista de todos los clientes conectados indicando a que s
 
 	   El formato de la información recibida esel siguiente
               
-              cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor-:-aviso desconexion-:-tipo dispositivo
+              cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor-:-
+              aviso desconexion-:-tipo dispositivo
+
+                         aviso desconexion.- Cliente push al que se le envia aviso de desconexion/reconexion
+                         tipo dispositivo.- Tipo de dispositivo dentro de HomeKit  
                 
 save.- Guarda una variable en el servidor para el uso del dispositivo
 
