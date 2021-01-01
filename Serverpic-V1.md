@@ -165,6 +165,18 @@ exit.- El servidor cierra el socket del dispositivo y lo quita de la lista de us
 
 buzon.- El servidor remite al dispositivo el ultimo mensaje que se le envió cuando estaba desconectado  			 
         del servidor
+
+avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al servidor de un dispositivo 
+
+                   avisodesconexion-:-<Dispositivo>-:-<on/off>-:-<Cliente Push>
+
+                   Con on, Cuando el servidor detecta que <Dispositivo> se ha desconectado ( a los 4 m mas o menos ), envía un aviso Push
+                   a <Cliente Push> para advertir de la desconexión, igualmente, cuando el dispositivo se reconecta manda aviso de reconexión.
+                   Con off, se anula el aviso
+
+                   con el comando usuarios se obsesrve a que Cliente Push envía el aviso cada usuario. 
+
+
 ```
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
 
