@@ -80,18 +80,18 @@ lista.- Crea lista de broadcast de dispositivos
 mensaje.-Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el
 	 remitente
               
-			Julian manda      mensaje-:-Pepe-:-Hola
-			Pepe recibe       Julian-:-Hola
+		   Julian manda      mensaje-:-Pepe-:-Hola
+		   Pepe recibe       Julian-:-Hola
           
 nombre.- Devuelve el nombre del servidor al que esta conectado el dispositivo         
   
 push.- Manda un pushover
   
-		push-:-Token-:-Usuario-:-Dispositivo-:-Titulo-:-Mensaje-:-Sonido
+		push-:-<Token>-:-<KEY>-:-<Dispositivo>-:-Titulo-:-Mensaje-:-<Sonido>
               
   	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
   	  	a teléfonos, tablets, ....
-  	  	Token y Usuario son parametros que te proporciona la aplicación cuando te
+  	  	TOKEN y KEY son parametros que te proporciona la aplicación cuando te
   	  	suscribes              
 createpush.- Crea un cliente push en el servidor
 
