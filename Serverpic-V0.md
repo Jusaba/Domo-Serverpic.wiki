@@ -18,14 +18,14 @@ mensaje.- Envia un mensaje a un cliente. El cliente recibe el texto del mensaje 
 	  por el remitente
 			Julian manda      mensaje-:-Pepe-:-Hola
 			Pepe recibe       Julian-:-Hola
-sms.-     Manda un sms. Esto utilizaba una cuenta de freedompop, ya no sepuede utilizar
+sms.-     Manda un sms. Esto utilizaba una cuenta de freedompop, ya no se puede utilizar
 		    	sms-:-Destinatario-:-Texto
 mail.-    Envia un mail
 			mail-:-Destinatario-:-Asunto-:-Texto
-			Esta funcionalidad precisa configurar el correo en el codigo fuente del 
+			Esta funcionalidad precisa configurar el correo en el código fuente del 
 			servidor por tanto, no ofrece flexibilidad
-push.-    Envia un push a un usuarios concreto, esta función no se puede configurar
-save.-    Guarada una variable para el usuario actual en el servidor
+push.-    Envía un push a un usuarios concreto, esta función no se puede configurar
+save.-    Guarda una variable para el usuario actual en el servidor
 			Julian manda 		save-:-estado-:-1 
 	  En el servidor se guarda la varable estado con el valor 1 para el usuario Julian
 load.-    Recupera una variable almacenada en el servidor
