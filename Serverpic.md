@@ -51,7 +51,7 @@ No se recomienda instalar la V0 por que no va a evolucionar más, se considera o
 
 Pasamos pues al proceso de instalación de Serverpic diferenciando entre la V0 y la V1 insistiendo una vez más en utilizar la V1 exclusivamante. 
 
-En la guía de instalación de la V0 se explica como instalar el SO, modificar passwors, cambiar el puerto SSH y asignar IP's estaticas a la Raspberry, en la V1 todas estas cuestiones se dán por conocidas. 
+En la guía de instalación de la V0 se explica como instalar el SO, modificar password, cambiar el puerto SSH y asignar IP's estaticas a la Raspberry, en la V1 todas estas cuestiones se dán por conocidas. 
 
 Si quieres puedes visitar la [Versión 0](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V0) para los primeros pasos con las Raspberry y si tienes prisa puedes ir directamente a la [Versión 1](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1)
 
