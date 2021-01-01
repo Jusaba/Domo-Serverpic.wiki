@@ -127,7 +127,7 @@ usuarios.- Devuelve una lista de todos los clientes conectados indicando a que s
 
 	   El formato de la información recibida esel siguiente
               
-              cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor
+              cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor-:-aviso desconexion-:-tipo dispositivo
                 
 save.- Guarda una variable en el servidor para el uso del dispositivo
 
