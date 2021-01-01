@@ -92,7 +92,8 @@ push.- Manda un pushover
   	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
   	  	a teléfonos, tablets, ....
   	  	TOKEN y KEY son parametros que te proporciona la aplicación cuando te
-  	  	suscribes              
+  	  	suscribes  
+            
 createpush.- Crea un cliente push en el servidor
 
 		createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
