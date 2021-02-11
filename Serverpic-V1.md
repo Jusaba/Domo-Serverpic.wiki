@@ -1,4 +1,4 @@
-https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura.JPG
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura.JPG)
 
 En este apartado  seva a tratar la última versión de Serverpic.
 
