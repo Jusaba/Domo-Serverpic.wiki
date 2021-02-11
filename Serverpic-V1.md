@@ -1,5 +1,7 @@
 En este apartado  seva a tratar la última versión de Serverpic.
 
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura.JPG)
+
 La versión V1, respecto a la V0, lo único que conserva en el objetivo del servidor, internamente es totalmente distinto y la filosofía de funcionamiento no tiene nada que ver.
 
 Como se explico en la página [Serverpic](https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic), el hardware para la V0 se dedicaba en exclusiva a una instalación y, aunque no era necesario que físicamente estuviera ubicado en la misma  instalación, la fiabilidad del sistema depende mucho de la fiabilidad del equipo donde este instalado el Servidor.
