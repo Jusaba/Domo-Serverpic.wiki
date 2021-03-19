@@ -179,6 +179,7 @@ avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al
 
 ```
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Lista.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Comando.JPG)
 
 
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
