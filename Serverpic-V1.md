@@ -1,3 +1,224 @@
+<blockquote>lista
+
+Crea una lista de dispositivos y la trata como si fuera uno solo<br />
+Opciones:<br />
+lista-:-anadir-:-&lt;Nombre Lista&gt;-:-&lt;Nombre Usuario&gt;
+
+Añade el dispositivo &lt;Nombre Usuario&gt; a la lista &lt;Nombre Lista&gt;, si la lista no existe, la crea
+</blockquote>
+{|
+!
+<blockquote>lista-:-eliminar-:-&lt;Nombre Lista&gt;-:-&lt;Nombre Usuario&gt;
+</blockquote>
+!
+|-
+|
+|
+<blockquote>Borra de la lista &lt;Nombre Lista&gt; el dispositivo &lt;Nombre Usuario&gt;
+</blockquote>
+|}
+
+<blockquote>lista-:-eliminar-:-&lt;Nombre Lista&gt;
+
+Elimina la lista &lt;Nombre Lista&gt;
+
+lista-:-info
+
+Devuelve una relación de listas creadas
+
+comando
+
+Crea listas de comandos para que se ejecuten de forma secuencial<br />
+Opciones:<br />
+comando-:-add-:-&lt;Nombre Lista&gt;-:-&lt;comando1&gt;&amp;&lt; comando2&gt;&amp;…&lt; comandon&gt;
+
+Crea una lista de comandos &lt;Nombre Lista&gt; con los comandos 1, 2, …n
+</blockquote>
+{|
+!
+<blockquote>comando-:-delete-:-&lt;Nombre Lista&gt;
+</blockquote>
+!
+|-
+|
+|
+<blockquote>Borra de la lista de comandos &lt;Nombre Lista&gt;
+</blockquote>
+|}
+
+<blockquote>comando-:-exec-:-&lt;Nombre Lista&gt;
+
+Ejecuta la lista de comandos &lt;Nombre Lista&gt;
+
+comando-:-show
+
+visualiza las listas de comandos
+
+variables
+
+Gestión de variables que los dispositivos pueden crear en el servidor<br />
+Opciones:<br />
+save-:-&lt;Nombre Variable&gt;-:-&lt;Valor&gt;
+
+Crea en el servidor una variable con nombre ‘Nombre Variable’ y con el valor ‘Valor’ Esta variable es exclusiva para el dispositivo que la crea
+
+load-:-&lt;Nombre Variable&gt;
+
+El dispositivo recupera una variable de nombre ‘Nombre Variable’ almacenada en el servidor
+
+delete-:-&lt;Nombre Variable&gt;
+
+Se borra la variable ‘Nombre Variable’ alamcenada en el servidor para este dispositivo.
+
+show
+
+El servidor manda un listado con las variables almacenadas para el dispositivo que lo solicita
+
+Para poder gestionar desde un terminal las variables de los dispositivos se han creado los siguientes comandos:<br />
+<br />
+delete-:-&lt;Dispositivo&gt;-:-&lt;Nombre Variable&gt;
+
+Se borra la variable ‘Nombre Variable’ almacenada en el servidor para el dispositivo ‘Dispositivo’
+
+deleteall-:-&lt;Dispositivo&gt;
+
+Borra todas las variables almacenadas en el servidor del dispositivo ‘Dispositivo’
+
+show-:-&lt;Dispositivo&gt;
+
+El servidor manda un listado con las variables almacenadas para el dispositivo ‘Dispositivo’
+
+showall
+
+El servidor manda un JSON con todas las variables almacenadas en el servidor
+
+push
+
+Gestión de los mensajes push que se pueden enviar desde el servidor<br />
+Serverpic utiliza pushover para mandar mensajes de alerta a los teléfonos o tablets<br />
+<br />
+Opciones:<br />
+<br />
+push-:-&lt;Token&gt;-:-&lt;KEY&gt;-:-&lt;Dispositivo&gt;-:-Titulo-:-Mensaje-:-&lt;Sonido&gt;
+
+Manda un mensaje a un cliente pushover. ‘Titulo’ es el titulo del mensaje, ‘Mensaje’ es el cuerpo del mensaje. ‘Token’, ‘KEY’ don datos de la aplicación pushover, ‘Dispositivo’ es el dispositivo de destino definido en la aplicación pushover y ‘Sonido’ es el sonido de alerta del dispositivo.
+
+createpush-:-&lt;Nombre cliente&gt;-:-&lt;Token&gt;-:-&lt;KEY&gt;-:-&lt;Dispositivo&gt;-:-&lt;Sonido&gt;
+
+Crea un cliente push en el servidor. ‘Nombre cliente’ es el nombre que servirá como identificador del cliente push al que se enviaran mensajes. Token’, ‘KEY’ don datos de la aplicación pushover, ‘Dispositivo’ es el dispositivo de destino definido en la aplicación pushover y ‘Sonido’ es el sonido de alerta del dispositivo.
+
+sendpush-:-&lt;Nombre cliente&gt;-:-&lt;Titulo Mensaje&gt;-:-&lt;Mensaje&gt;
+
+Manda un mensaje push a un dispositivo. ‘Nombre cliente’ es el nombre del cliente creado con createpush, . ‘Titulo’ es el titulo del mensaje, ‘Mensaje’ es el cuerpo del mensaje.
+
+delpush-:-&lt;Nombre cliente&gt;
+
+Elimina el cliente push ‘Nombre cliente’ del servidor
+
+pushall
+
+El servidor manda una lista con todos los clientes push creados en el servidor
+
+Comandos genéricos usuarios
+
+Relación de comandos genéricos para los usuarios/dispositivos<br />
+Los dispositivos, cuando se conectan se comportan como un usuario más del sistema por lo que, cuando en estos comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los ususarios se encuentran los dispositivos<br />
+<br />
+mensaje-:-&lt;Usuario&gt;-:-&lt;Texto Mensaje&gt;
+
+Manda al usuario &lt;Usuario&gt; el texto &lt;Texto Mnesaje&gt;<br />
+Ejemplo:
+</blockquote>
+{|
+|
+|
+<blockquote>Usuario Julian manda mensaje-:-Pepe-:-Hola
+
+Usuario Pepe recibe Julian-:-Hola
+</blockquote>
+|}
+
+<blockquote>broadcast-:&lt;Texto Mensaje&gt;
+
+Manda a todos os usuarios conectados al servidor el texto &lt;Texto Mnesaje&gt;
+
+Info
+
+Manda un broadcast con el texto #Info<br />
+Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del dispositivo. La información que transmite el dispositivo se detalla en la librería Serverpi
+
+Latido
+</blockquote>
+{|
+!
+<blockquote>El Servidor devuelve Ok al dispositivo que le manda el texto Latido<br />
+Sirve m para mantener la conexión con el servidor pues, tras 4 minutos sin actividad de un dispositivo, el servidor cierra el socket y lo elimina de la lista activa<br />
+Existe la opcion de enviar
+</blockquote>
+!
+|-
+|
+|
+<blockquote>Latido-:-&lt;Version firmware&gt;
+</blockquote>
+|}
+
+<blockquote>El servidor memorizará la versión de firmware &lt;Version firmware&gt; para ese dispositivo
+
+exit
+
+El servidor cierra el socket del cliente que lo envia y lo elimina de la lista de usuarios activos
+
+buzon
+
+El servidor remite al dispositivo que lo solicita el ultimo mensaje que se le envio cuando estaba desconectado
+
+Comandos genéricos servidor
+
+firmwares
+</blockquote>
+Manda un listado con el firmware registrado para cada uno de los dispositivos
+
+<blockquote>usuarios
+
+El Servidor devuelve un listado con todos los dispositivos conectados a el. El formato de la información es el siguiente:
+
+cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version frimware del cliente-:- ultimo_valor-:-aviso desconexion-:-tipo dispositivo
+</blockquote>
+{|
+!
+!
+<blockquote>Siendo
+</blockquote>
+!
+<blockquote>Aviso desconexion el cliente push al que se envia aviso de desconexión
+</blockquote>
+|-
+|
+|
+|
+|-
+|
+|
+|
+<blockquote>Tipo dispositivo el tipo de dispositivo dentro de HomeKit
+</blockquote>
+|}
+
+<blockquote>servidores
+
+El Servidor devuelve un listado con los servidores conectados al ‘mundo’ al que pertenece el usuario que lo solicita.<br />
+El formato de la información es el siguiente:
+
+nombre_servidor-:-IP-:-clientes_conectados-:-fecha-hora-:-version_seervidor
+
+avisodesconexion
+
+Manda un aviso de desconexion/conexión de un usuario a un cliente pus
+
+avisodesconexion-:-&lt;Dispositivo&gt;-:-&lt;on/off&gt;-:-&lt;Cliente Push&gt;
+</blockquote>
+
 * 1. > * En este apartado  seva a tratar la última versión de Serverpic.
 
 La versión V1, respecto a la V0, lo único que conserva en el objetivo del servidor, internamente es totalmente distinto y la filosofía de funcionamiento no tiene nada que ver.
