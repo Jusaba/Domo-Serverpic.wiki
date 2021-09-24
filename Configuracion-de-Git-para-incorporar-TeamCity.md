@@ -10,5 +10,7 @@ Ahora se debe seleccionar **Developer settings**
 Clikamos ahora en **OAut Apps** y pulsamos **New OAut App**
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityOAutApps.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityNewOAutApps.JPG)
 
+Registramos la nueva aplicación con los siguiente datos
+
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps.JPG)
