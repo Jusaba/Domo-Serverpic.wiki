@@ -13,7 +13,7 @@
 	* [Alimentador USB][AlimentadorUSB]
 * [Infraestrucutra][Infraestructura]
 	* [TeamCity][TeamCity]
-		* Configuracion git
+		* [Configuracion git][ConfiguracionGit]
 
 
 
@@ -29,3 +29,4 @@
 [v1]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
+[ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
