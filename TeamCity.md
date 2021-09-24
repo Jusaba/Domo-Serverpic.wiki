@@ -41,7 +41,7 @@ chmod 777 docker.sock
 
 Comproebar que el fichero **/data/teamcity_agent/conf** tiene actualizados todos los permisos 
 
-Salir del contenedor con ** '<Ctrl>' + D**
+Salir del contenedor con **Ctrl + D**
 
 
 
