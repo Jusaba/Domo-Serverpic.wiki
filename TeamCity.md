@@ -15,3 +15,14 @@ para la instalación del servidor se ha utilizado un contenedor docker y se ha i
     jetbrains/teamcity-server
 ```
 
+Aunque es posible utilizar tres agentes, de entrada utilizaremos uno solo en la misma máquina, para inicializar el contenedor se ha utilizado lo siguiente
+```
+  docker run -d --name teamcity-agent-instance \
+   -e SERVER_URL="http://server:8111" --link server  \
+   -v /var/run/docker.sock:/var/run/docker.sock  \
+   -v /opt/docker/teamCity/teamcity_agent/conf:/data/teamcity_agent/conf  \
+   -v /opt/docker/teamCity/teamcity_agent/serverpic:/opt/buildagent/work  \
+   jetbrains/teamcity-agent
+
+```
+
