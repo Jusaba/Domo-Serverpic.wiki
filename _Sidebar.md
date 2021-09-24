@@ -29,4 +29,4 @@
 [v1]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
-[ConfiguracionGit]:hhttps://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
+[ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
