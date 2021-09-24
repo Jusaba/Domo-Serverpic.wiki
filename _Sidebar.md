@@ -11,7 +11,7 @@
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
-
+* [Infraestrucutra][Infraestructura]
 [home]: https://github.com/Jusaba/Domo-Serverpic.wiki.git
 [historia]: https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-Historia
 [Serverpic]:  https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic
@@ -22,3 +22,4 @@
 [V0InstalacionManual]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual
 [V0InstalacionAutomatica]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica
 [v1]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1
+[Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
