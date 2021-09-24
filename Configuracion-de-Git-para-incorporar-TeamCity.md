@@ -7,6 +7,8 @@ Ahora se debe seleccionar **Developer settings**
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityDeveloper.JPG)
 
-Clikamos ahora en **OAut Apps**
+Clikamos ahora en **OAut Apps** y pulsamos **New OAut App**
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityOAutApps.JPG)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityNewOAutApps.JPG)
+
