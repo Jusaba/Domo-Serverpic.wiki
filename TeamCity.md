@@ -26,3 +26,24 @@ Aunque es posible utilizar tres agentes, de entrada utilizaremos uno solo en la 
 
 ```
 
+Antes de arrancar TeamCity es necesario conceder permisos en el contenedor del agente.
+Entrar en el contenedor de la siguiente forma
+
+```
+   docker exec -it --user root teamcity-agent-instance bash
+```
+Dar permisos con los siguientes comandos
+
+```
+cd /var/run
+chmod 777 docker.sock
+```
+
+Comproebar que el fichero /data/teamcity_agent/conf tien actualizados todos los permisos 
+
+Salir del contenedor con <Ctrl> + D
+
+
+
+
+
