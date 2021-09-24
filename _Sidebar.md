@@ -13,7 +13,7 @@
 	* [Alimentador USB][AlimentadorUSB]
 * [Infraestrucutra][Infraestructura]
 	* [TeamCity][TeamCity]
-		* [Configuracion git][ConfiguracionGit]
+		* [Configuracion git][TeamCity]
 
 
 
