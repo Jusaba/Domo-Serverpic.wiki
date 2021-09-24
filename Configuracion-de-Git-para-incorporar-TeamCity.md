@@ -16,4 +16,6 @@ Registramos la nueva aplicación con los siguiente datos
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps.JPG)
 
 Una vez pulsado el botón de registro aparece una nueva pantalla con un **id**, entonces pulsamos el botón **Generate a new client secret**. Los datos de **id** y **Client secret** son dos datos que necesitaremos incorporar en **Team City**
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps_1.JPG)
+
 
