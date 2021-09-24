@@ -43,5 +43,9 @@ Comproebar que el fichero **/data/teamcity_agent/conf** tiene actualizados todos
 
 Salir del contenedor con **Ctrl + D**
 
-Ahora ya podemos acceder a TeamCity via web en http://lleida.jusaba.es:8111
+Ahora ya podemos acceder a TeamCity via web en http://lleida.jusaba.es:8111 con el usuario **admin** y el password de costumbre.
+
+Comprobar que el Agente esta disponible, en la barra superior de la pagina aparecera un **1** en la opcion **Agents**
+
+
 
