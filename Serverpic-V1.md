@@ -19,8 +19,7 @@ La fiabilidad en este modo de funcionamiento es muy superior a la de la versión
 En la siguiente figura se puede ver un sistema de este tipo
 
 
-![RedServidores_1.png](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/oBVVenZ9S4eO0ka5rGmd_RedServidores_1.png)
-
+https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
 
 El funcionamiento es el siguiente.
 
