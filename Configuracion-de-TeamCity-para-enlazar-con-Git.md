@@ -13,6 +13,10 @@ En el nuevo menú de la izquierda vamos a **Connections** y pulsamos el botón *
 
 Se nos abre una ventana donde en primer lugar seleccionaremos **GitHub.com** como tipo de conexión y luego rellenaremos los campos  **Client Id** y **Client Secret** con los datos que proporcionó GitHub en el momento de su configuración.
 
-El siguiente paso es añadir el token de acceso de GitHub como un parametro denominado **GH_TOKEN**, para ello, vamos a **Parameters** y pulsamos l boton **Add new parameter**, nos aparece una ventana donde ponemos el nombre de la variable **GH_TOKEN**, en el desplegable seleccionamos la opción **Configuration parameter** y por último en **value** ponemos el valor del token de GitHub y pulsamos el botón de **Save**
+El siguiente paso es añadir el token de acceso de GitHub como un parametro denominado **GH_TOKEN**, para ello, vamos a **Parameters** y pulsamos l boton **Add new parameter**
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitParameters.JPG)
+
+nos aparece una ventana donde ponemos el nombre de la variable **GH_TOKEN**, en el desplegable seleccionamos la opción **Configuration parameter** y por último en **value** ponemos el valor del token de GitHub y pulsamos el botón de **Save**
+
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitParameters_1.JPG)
