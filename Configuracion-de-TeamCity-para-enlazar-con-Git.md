@@ -43,3 +43,45 @@ Este fichero llama al fichero **TeamCity.sh** que es el que verdaderamente ejecu
 ```
 
 Llamamos a **TeamCity.sh** y le pasamos tres parámetros: Número de compilación, Token de acceso a Git y el directorio de trabajo que utilizará TeamCity para el proceso de compilación
+
+El contenido de un **TeamCity.sh** básico podría ser el utilizado en el proyecto **pir** y cuyo contenido es el siguiente
+
+```
+#---------------------------------------------------------------
+#Parametros pasados
+#$1.- Numero de compilación ( version )
+#$2.- Token GitHub
+#S3.- Directorio de trabajo de TeamCity
+#----------------------------------------------------------------
+
+#Ponemos en Serverpic.h la nueva versión de compilacion ( 1)en la linea donde se define VBuild
+nLinea=$(grep "#define VBuild" -n ServerPic.h | cut -d ":" -f 1 )
+sed -i "${nLinea} d" ServerPic.h
+sed -i "${nLinea} s|^|\t#define VBuild  \"$1\"\n|" ServerPic.h
+#Usuario de Git para TeamCity
+git config --global "user.name" "Teamcity"
+git config --global "user.email" "oscarsm91@gmail.com"
+# Subimos al repositorio el fichero Serverpic.h modificado con la nueva versión y hacemos commit con [skip]  para que no se dispare otra compilacion con este cambio
+# y hacemos el push con el token de usuario de git ( $2 )
+git add ServerPic.h
+git commit -m "[skip] Compilacion version "$1
+git push "https://"$2"@github.com/oscarsm91/pir" HEAD:master
+#Creamos la carpeta librerias donde copiamos las librerias de Serverpic que están en el repositorio LibreriasServerpic
+#Clonamos desde ese repositorio las librerias y para ello necesitamos el token de git ($2)
+mkdir librerias
+git clone "https://"$2"@github.com/oscarsm91/LibreriasServerpic" librerias
+#Llamamos al compilador los parametros de compilacion se encuentran en el fichero parametros.env localizado en el repositorio
+#los directorios en la maquina local se encuentran en el directorio de trabajo de teamCity ($3)
+docker run --rm -v /opt/docker/teamCity/teamcity_agent/serverpic/$3/librerias:/root/Arduino/libraries/serverpic -v /opt/docker/teamCity/teamcity_agent/serverpic/$3:/home/bin/esp8266 --env-file parametros.env -i jusaba/esp8266-cli:latest
+#componemos el nombre del ino compilado con la version de compiacion ($1) 
+cIno=$(grep "_ino" parametros.env | cut -d "=" -f 2 )
+cInoVersion=$cIno"_$1.bin"
+cIno=$cIno".bin"
+mv $cIno $cInoVersion
+#mandamos la version compilada al servidor
+curl  http://picservertest.jusaba.es:2001/firmware -F "file=@$cInoVersion"
+#Borramos el contenido del directorio de trabajo
+rm -rf librerias
+rm -f *
+
+```
