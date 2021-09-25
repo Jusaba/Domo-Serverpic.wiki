@@ -30,6 +30,16 @@ El proceso es el siguiente, En la barra de menu de la pagina principal de TeamCi
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitBuild.JPG)
 
-seleccionamos el repositorio sobre el que queremos hacer el **build** y cogemos las opciones por defecto, si en el repositorio existe el fichero **TeamCity.sh** seleccionaremos este para la compilación
- 
- 
+seleccionamos el repositorio sobre el que queremos hacer el **build** y se abre una nueva ventana y pulsando **Proceed** cogemos las opciones por defecto.
+
+Nos aparecerá una ventana con todos los ficheros **sh**,  si en el repositorio existe el fichero **TeamCity.sh** ( fichero que habremos elaborado previamente ) seleccionaremos este para la compilación y ahora, en la opción **Build step: command line** podremos editar el fichero de comandos que se ha creado.
+
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitBuild_1.JPG)
+
+Este fichero llama al fichero **TeamCity.sh** que es el que verdaderamente ejecutará la compilación y distribución a los dispositivos existentes. **TeamCity.sh** necesita unos parametros que se le deben pasar desde TeamCity,  por eso, vamos a modificar el fichero creado por TeamCity. 
+ En realidad, solo habrá una línea de codigo con el siguiente texto
+```
+           sh TeamCity.sh %build.number% %GH_TOKEN% %teamcity.build.default.checkoutDir%
+```
+
+Llamamos a **TeamCity.sh** y le pasamos tres parámetros: Número de compilación, Token de acceso a Git y el directorio de trabajo que utilizará TeamCity para el proceso de compilación
