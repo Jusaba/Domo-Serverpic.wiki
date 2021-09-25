@@ -1,6 +1,8 @@
 TeamCity es una solución de integración continua de uso general.
 
-Puede accederse a la wewb del desarrollador en https://www.jetbrains.com/es-es/teamcity/
+Vamos a utilizar TeamCity para compilar y distribuir las nuevas versiones del software de los dispositivos. Para conseguirlo, es imprescindible enlazar TeamCity con GitHub de forma que cuando subamos una nueva versión de software a GitHub, este avise a TeamCity para que compile esta nueva versión y la mande al servidor que será quien realmente la distribuirá entre los dispositivos. 
+
+Puede accederse a la web del desarrollador en https://www.jetbrains.com/es-es/teamcity/
 
 Existen tres suscripciones para su uso, en nuestro caso nos decantamos por la opción gratuita, TeamCity Profesional. Para esta opción, el hospedaje corresponde al usuario, es decir, el equipo para soportar TeamCity Profesional es gestionado por el cliente. 
 
@@ -39,13 +41,16 @@ cd /var/run
 chmod 777 docker.sock
 ```
 
-Comproebar que el fichero **/data/teamcity_agent/conf** tiene actualizados todos los permisos 
+Comprobar que el fichero **/data/teamcity_agent/conf** tiene actualizados todos los permisos 
 
 Salir del contenedor con **Ctrl + D**
 
 Ahora ya podemos acceder a TeamCity via web en http://lleida.jusaba.es:8111 con el usuario **admin** y el password de costumbre.
 
 Comprobar que el Agente esta disponible, en la barra superior de la pagina aparecera un **1** en la opcion **Agents**
+
+Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con GitHub, para conseguirlo se han de realizar las configuraciones en ambas aplicaciones según el detalle de los siguientes capitulos
+
 
 
 
