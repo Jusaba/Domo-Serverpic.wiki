@@ -10,3 +10,5 @@ y desde ahí, en el menú de la izquierda vamos a **Projects** y seleccionamos *
 En el nuevo menú de la izquierda vamos a **Connections** y pulsamos el botón **Add Connection**
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitConnection.JPG)
+
+Se nos abre una ventana donde en primer lugar seleccionaremos *GitHub.com* como tipo de conexión y luego rellenaremos los campos  **Client Id** y **Client Secret** con los datos que proporcionó GitHub en el momento de su configuración
