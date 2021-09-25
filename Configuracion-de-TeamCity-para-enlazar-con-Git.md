@@ -1,5 +1,6 @@
 En la pantalla principal de **TeamCity**, accedemos a **Administration** 
 
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitAdministration.JPG)
 
 y desde ahí, en el menú de la izquierda vamos a **Projects** y seleccionamos **Root Project**
 
