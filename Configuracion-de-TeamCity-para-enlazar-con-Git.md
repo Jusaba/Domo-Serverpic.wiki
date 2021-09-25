@@ -20,3 +20,8 @@ El siguiente paso es añadir el token de acceso de GitHub como un parametro deno
 nos aparece una ventana donde ponemos el nombre de la variable **GH_TOKEN**, en el desplegable seleccionamos la opción **Configuration parameter** y por último en **value** ponemos el valor del token de GitHub y pulsamos el botón de **Save**
 
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitParameters_1.JPG)
+
+Ahora ya esta TeamCity sincronizado con GitHub, podemos empezar a incluir repositorios, para ello en la opción **General Settings* pulsamos el botón **Create subproject** y si todo es correcto nos apareceraántodos los repositorios que tenemos en GitHub y podremos seleccionar cualquiera de ellos.
+
+El siguiente y último paso consiste en desarrollar un scritp con el código necesario para compilar y distribuir entre los dispositivos una nueva versión del repositorio.
+ 
