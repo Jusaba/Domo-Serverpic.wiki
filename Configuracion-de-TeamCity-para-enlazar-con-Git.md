@@ -26,6 +26,10 @@ Ahora ya esta TeamCity sincronizado con GitHub, podemos empezar a incluir reposi
 
 El siguiente y último paso consiste en desarrollar un scritp con el código necesario para compilar y distribuir entre los dispositivos una nueva versión del repositorio. Inicialmente hemos optado por crear una llamada a un **sh** incluido en el propio repositorio pero se podia heber puesto el contenido del **sh** directamente en TeamCity.
 
-El proceso es el siguiente, En la barra de menu de la pagina principal de TeamCity, vamos a Projects, seleccionamos el proyecto deseado y pulsamos el botón **Edit project** situado a la derecha de la ventana. En el proyecto **Pir** camos a **Build Configurations** y pulsamo el boton **Create build configuration**, seleccionamos el repositorio sobre el que queremos hacer el **build** y cogemos las opciones por defecto, si en el repositorio existe el fichero **TeamCity.sh** seleccionaremos este para la compilación
+El proceso es el siguiente, En la barra de menu de la pagina principal de TeamCity, vamos a **Projects**, seleccionamos el proyecto deseado y pulsamos el botón **Edit project** situado a la derecha de la ventana. Vamos a **Build Configurations** y pulsamos el boton **Create build configuration**, 
+
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/TaeamCityGitBuild.JPG)
+
+seleccionamos el repositorio sobre el que queremos hacer el **build** y cogemos las opciones por defecto, si en el repositorio existe el fichero **TeamCity.sh** seleccionaremos este para la compilación
  
  
