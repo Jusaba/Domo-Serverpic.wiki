@@ -58,7 +58,7 @@ El contenido de un **TeamCity.sh** básico podría ser el utilizado en el proyec
 nLinea=$(grep "#define VBuild" -n ServerPic.h | cut -d ":" -f 1 )
 sed -i "${nLinea} d" ServerPic.h
 sed -i "${nLinea} s|^|\t#define VBuild  \"$1\"\n|" ServerPic.h
-#Usuario de Git para TeamCity
+#Usuario que constara en las actualizaciones del repositorio 
 git config --global "user.name" "Teamcity"
 git config --global "user.email" "oscarsm91@gmail.com"
 # Subimos al repositorio el fichero Serverpic.h modificado con la nueva versión y hacemos commit con [skip]  para que no se dispare otra compilacion con este cambio
