@@ -1,4 +1,4 @@
-1. > * En este apartado  seva a tratar la última versión de Serverpic.
+## En este apartado  seva a tratar la última versión de Serverpic.
 
 La versión V1, respecto a la V0, lo único que conserva en el objetivo del servidor, internamente es totalmente distinto y la filosofía de funcionamiento no tiene nada que ver.
 
@@ -177,8 +177,6 @@ avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al
 
 
 ```
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/0001_1.jpg)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/0004_2.jpg)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Lista.jpg)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoServidor.JPG)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoUsuarios_1.JPG)
