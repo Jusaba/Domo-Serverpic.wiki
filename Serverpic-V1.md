@@ -177,6 +177,8 @@ avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al
 
 
 ```
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/001_1.jpg)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/004_2.jpg)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Lista.jpg)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoServidor.JPG)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoUsuarios_1.JPG)
