@@ -1,5 +1,5 @@
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura_1.jpg)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/0004_2.jpg)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura_2.jpg)
 
 ## En este apartado  seva a tratar la última versión de Serverpic.
 
