@@ -1,4 +1,5 @@
-{{color|rojo|texto de color rojo}} Hola
+{{color|rojo|texto de color rojo}}
+
 ## En este apartado  seva a tratar la última versión de Serverpic.
 
 La versión V1, respecto a la V0, lo único que conserva en el objetivo del servidor, internamente es totalmente distinto y la filosofía de funcionamiento no tiene nada que ver.
