@@ -1,3 +1,5 @@
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura_1.jpg)
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/0004_2.jpg)
 
 ## En este apartado  seva a tratar la última versión de Serverpic.
 
@@ -178,8 +180,6 @@ avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al
 
 
 ```
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/0001_1.jpg)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/0004_2.jpg)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Lista.jpg)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoServidor.JPG)
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoUsuarios_1.JPG)
