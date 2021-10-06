@@ -1,9 +1,7 @@
 # Introducción 📖
-Se va a describir en este apartado uno de los módulos más sencillos que nos ayudará a consolidar lo expuesto en el apartado de [Dispositivos](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivos)
+El dispositivo SonOffS20 es otro dispositivo que se puede conectar a Serverpic y que tiene como objetivo poder conectar/desconectar cargas conectadas a la red eléctrica.
 
-Este dispositivo se trata de un conmutador controlado desde Serverpcic que intercalado entre un alimentador USB convencional ( con conector tipo A ) y su carga, permite la conexión/desconexión de la misma desde el entorno Serverpic, un ejemplo, podría ser una cámara que se alimente con un alimentados USB, podríamos apagarla y encenderla desde Serverpic.  
-
-El código y el hardware de este dispositivo se puede descargar desde en este [repositorio](https://github.com/oscarsm91/AlimentadorUSB), se ha incluido también el fichero que contiene el diseño 3D de la caja que se ha empleado
+El código [repositorio](https://github.com/oscarsm91/Outlet)
 
 En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
  
