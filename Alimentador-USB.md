@@ -3,7 +3,7 @@ Se va a describir en este apartado uno de los módulos más sencillos que nos ay
 
 Este dispositivo se trata de un conmutador controlado desde Serverpcic que intercalado entre un alimentador USB convencional ( con conector tipo A ) y su carga, permite la conexión/desconexión de la misma desde el entorno Serverpic, un ejemplo, podría ser una cámara que se alimente con un alimentados USB, podríamos apagarla y encenderla desde Serverpic.  
 
-El código de este dispositivo se puede descargar desde en este [repositorio](https://github.com/oscarsm91/Outlet). En el repositorio se ha incluido los ficheros de Proteus con el hardware así como los Skectchup correspondientes al  de la caja que se ha empleado.
+El código de este dispositivo se puede descargar desde en este [repositorio](https://github.com/oscarsm91/Outlet). En el repositorio se ha incluido los ficheros de Proteus con el hardware así como los Skectchup correspondientes al  [diseño 3D](https://github.com/oscarsm91/Outlet/tree/master/3D/Alimentador_USB) de la caja que se ha empleado.
 
 En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
  
