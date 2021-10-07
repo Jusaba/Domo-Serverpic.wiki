@@ -14,6 +14,14 @@ En la siguiente imagen se puede ver el dispositivo
 
 Por ser un producto comercial, para conocer el hardware es aconsejable acceder a los datos del fabricante no obstante, se puede ver el esquema en este [pdf](https://github.com/oscarsm91/Outlet/blob/master/Hard/SonOffS20/S20_EU.SCH.pdf) almacenado en el repositorio
 
+Los detalles del hardware que más nos interesan son:
+
+```
+El boton On/Off está conectado a GPIO 0
+El relé esta conectado a GPIO 12
+El led está conectadpo a GPIO 13
+```
+
 ## Comandos 🛠️
 
 Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las ordenes de servicio y, además, tiene las siguientes ordenes específicas de dispositivo
