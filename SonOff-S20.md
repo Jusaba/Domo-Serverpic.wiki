@@ -24,7 +24,7 @@ El led está conectadpo a GPIO 13
 
 ## Comandos 🛠️
 
-Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las ordenes de servicio y, además, tiene las siguientes ordenes específicas de dispositivo
+Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las [ordenes de servicio](https://github.com/oscarsm91/Outlet/wiki#comandos-gen%C3%A9ricos-%EF%B8%8F) y, además, tiene las siguientes ordenes específicas de dispositivo
 
 
 | Comando   | Descripcion                                                  |
@@ -37,7 +37,20 @@ Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las
 
 ## Software 💾
 
-Para elaborar el software de este módulo, tal como hemos repitido en muchas ocasiones, partimos de la estructura del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico), tan solo debermos incorporar el GPIO2 como pin de control, diseñar las fucniones de On y Off y diseñar el bloque **Interactua con Serverpic**
+Para elaborar el software de este módulo, como siempre, partimos de la estructura del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico), 
+
+En **IO.h** se definen los pines de trabajo
+
+```C++
+	#ifdef SONOFF_S20
+		int PinReset = 0;	//Pin empleado para pulsador reset
+		int PinSalida = 12;	//Pin salida para control dispositivo
+		int PinPulsador = 0;	//Pulsador
+		int PinLed = 13;
+	#endif	
+```
+
+tan solo debermos incorporar el GPIO2 como pin de control, diseñar las fucniones de On y Off y diseñar el bloque **Interactua con Serverpic**
 
 A continuación se detallan los distintos bloques de código.
 Se hace una exposición  detallada del software, se incluyen comentarios para complementar la explicación de la entrada anterior, en los próximos módulos, la descripción no será tan extensa, se expondrá unicamente las particularidades del dispositivo.
