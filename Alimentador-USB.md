@@ -16,7 +16,7 @@ En las siguientes fotografías se puede ver el módulo montado y preparado para 
 
 ## Hardware 🔧
 
-En el siguiente gráfico se puede ver el esqema del circuito, se ha excluido el tema de alimentación y conectores, el hardware real está incluido en el [repositorio](https://github.com/oscarsm91/AlimentadorUSB).
+En el siguiente gráfico se puede ver el esqema del circuito, se ha excluido el tema de alimentación y conectores, el hardware real está incluido en el [repositorio](https://github.com/oscarsm91/Outlet/tree/master/Hard/Alimentador_USB).
 
 ![Hardware](https://s3.amazonaws.com/bucket.jusaba.imagenes/Alimentador_USB.JPG)
 
@@ -26,7 +26,7 @@ Cuando en el pin GPIO2 haya un uno, la carga conectada al dispositivo USB estar�
 
 ## Comandos 🛠️
 
-Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las ordenes de servicio y, además, tiene las siguientes ordenes específicas de dispositivo
+Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las [ordenes de servicio](https://github.com/oscarsm91/Outlet/wiki#comandos-gen%C3%A9ricos-%EF%B8%8F)ordenes de servicio y, además, tiene las siguientes ordenes específicas de dispositivo
 
 
 | Comando   | Descripcion                                                  |
