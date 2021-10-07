@@ -50,170 +50,68 @@ En **IO.h** se definen los pines de trabajo
 	#endif	
 ```
 
-tan solo debermos incorporar el GPIO2 como pin de control, diseñar las fucniones de On y Off y diseñar el bloque **Interactua con Serverpic**
 
-A continuación se detallan los distintos bloques de código.
-Se hace una exposición  detallada del software, se incluyen comentarios para complementar la explicación de la entrada anterior, en los próximos módulos, la descripción no será tan extensa, se expondrá unicamente las particularidades del dispositivo.
 
-**IO.h**
+En **Serverpic.h**, para este dispositivo se introducen los siguientes parámetros
 
 ```C++
-#ifndef IO_H
-	#define IO_H
-
-
-	#ifdef ESP01
-		#define Modelo "ESP01"
-		int PinReset = 0;														
-		int PinSalida = 2;
-	#endif
-	#ifdef ESP11
-		#define Modelo "ESP11"
-		int PinReset = 0;														
-		int PinSalida = 2;
-	#endif		
-	#ifdef ESP12
+	#ifdef SONOFF_S20
+		#define Placa "SONOFF S20"
 		#define Modelo "ESP12"
-		int PinReset = 0;														
-		int PinSalida = 12;		
-	#endif	
-
-#endif
-```
-Este fichero establece los pin a utilizar, aunque puede utilizar otros modelos de ESP, en el diseño hemos utilizado el ESP01 y, como se puede ver, como pin de salida utilizadmos GPIO2
-
-**Serverpic.h**
+		#define Ino "OutletSonOffS20"					
+		//------------
+		//Pulsador-LED 
+		//------------	
+		#define PulsadorLed
+		//------------
+		//Logica
+		//------------	
+		#define Logica	1
+		//-----------------
+		//TiEmpo de rebotes
+		//-----------------
+ 		#define TempoRebotes 150
+	#endif
+````
+Se define PulsadorLed pora indicar al software que este dispositivo, a diferencia de otros de la familia **Outlet**, tiene pulsador para operación local y led indicador de estado.
+También se define un tiempo de rebotes para absorver los posibles rebotes del pulsador
+ 
+En el mismo **Serverpic.h** se declaran las funciones Globales de la familia y los específicos para los dispositivos que, como este, disponen de pulsador y led
 
 ```C++
-#ifndef SERVERPIC_H
-	#define SERVERPIC_H
+	boolean GetDispositivo (void);
+	void DispositivoOn (void);
+	void DispositivoOff (void);	
+	#ifdef PulsadorLed
+		void ICACHE_RAM_ATTR ISRAccionSC (void);
+		void ICACHE_RAM_ATTR ISRAccionNC (void);
+		void EnciendeLed (void);
+		void ApagaLed (void);
+		void FlashLed (void);	
+	#endif
+```
 
-	//----------------------------------------------
-	//Includes
-	//----------------------------------------------
-	#include <ESP8266WiFi.h>
-	#include <WiFiClient.h> 
-	#include <ESP8266WebServer.h>
-	#include <WiFiUdp.h>
-	#include <ArduinoOTA.h>
+Las funciones Globales detalladas 
 
-	#include "Global.h"
-	#include "Configuracion.h"
-	#include "Eprom.h"
-	#include "ModoAP.h"
-	#include "ModoSTA.h"
-	#include "Servidor.h"
-
-
-	//----------------------------
-	//Declaracion de variables UNIVERSALES
-	//----------------------------
-	ESP8266WebServer server(80);												 
-	WiFiClient Cliente;														
-	Telegrama oMensaje;									 					
-
-	String cSalida;															
-	String cDispositivo = String(' ');	
-	boolean lEstado = 0;													
-	boolean lConexionPerdida = 0;											
-
-	boolean lHomeKit;													    
-	boolean lWebSocket ;  													
-	boolean lEstadisticas;													
- 
-	long nMiliSegundosTest = 0;																					 
-
-	//----------------------------
-	//Declaracion de variables PARTICULARES
-	//----------------------------
-
-
-	//----------------------------
-	//CARACTERISTICAS DISPOSITIVO
-	//----------------------------
-	#define ESP01							
-	#define Ino "AlimentadorUSB" 			
-	#define VIno "1.1"						
-	#define Placa "ESP-01 POWER USB 1.0"	
-	#define VBuild  "6"	
-					
-	//---------------------------------
-	//CARACTERISTICAS DE LA COMPILACION
-	//---------------------------------
-	#define Compiler "Stino";				//Compilador
-	#define VCore "2.5.2";					//Versión del Core Arduino
-
-	#include "IO.h";
-
-
-
-	//----------------------------------------------
-	//DEBUG
-	//----------------------------------------------
-	//#define Debug
-	//----------------------------------------------
-	//HOME KIT
-	//----------------------------------------------
-	#define HomeKit
-	//----------------------------------------------
-	//Web Socket
-	//----------------------------------------------
-	#define WebSocket	
-
-	//----------------------------------------------
-	//Teimpo de Test de conexion
-	//----------------------------------------------
-	#define TiempoTest	14000												
-
-
-	//--------------------------------------------------------------------------
-	//Variables donde se almacenan los datos definidos anteriormente para 
-	//pasarlos a Serverpic.h para mandar la información del Hardware 
-	//y Software utilizados. 
-	//En la libreria ServerPic.h estan definidos como datos externos y se 
-	//utilizan en la funcion Mensaje () para responder al comando generico #Info.
-	//Con ese comando, el dispositivo mandara toda esta información al cliente 
-	//que se lo pida
-	//ESTOS DATOS NO SON PARA MODIFICAR POR USUARIO
-	//--------------------------------------------------------------------------
-	//----------------------------
-	//Datos del programa principal
-	//----------------------------
-	String VMain = VIno;
-	String Main = Ino; 
-	String VModulo = VBuild;	
-	//----------------------------
-	//Datos de compilación
-	//----------------------------	
-	String Compilador = Compiler;
-	String VersionCore = VCore;
-
-	//----------------------------
-	//Datos de Hardware
-	//----------------------------	
-	String ModeloESP = Modelo;
-	String Board = Placa;
-
-	//----------------------------
-	//Funciones particulares
-	//----------------------------	
-
+```C++
 	/**
 	******************************************************
-	* @brief Devuelve el estado en el que se encuentra el dispositivo
+	* @brief Devielve el estado del dispositivo
 	*
-	* @param Devuelve 1 si el dispositivo esta en On, 0 en caso contrario
+	* @return devuelve <b>1</b> si el dispositivo esta conectado o <b>0<\b> en caso de que no este conectado
 	*/
 	boolean GetDispositivo (void)
 	{
+		boolean lLogica = Logica;    				//En función de si es lógica positiva o negativa determinamos el estado
 		boolean lEstadoDispositivo;
-		if ( digitalRead(PinSalida) == 0 )
+		if ( digitalRead(PinSalida) == lLogica )
 		{
 			lEstadoDispositivo = 1;
 		}else{
 			lEstadoDispositivo = 0;
 		}
 		return ( lEstadoDispositivo );
+	
 	}
 	/**
 	******************************************************
@@ -222,7 +120,12 @@ Este fichero establece los pin a utilizar, aunque puede utilizar otros modelos d
 	*/
 	void DispositivoOn (void)
 	{
-		digitalWrite(PinSalida, LOW);
+		if ( Logica )
+		{	
+			digitalWrite(PinSalida, HIGH);
+		}else{
+			digitalWrite(PinSalida, LOW);			
+		}	
 	}
 	/**
 	******************************************************
@@ -231,12 +134,94 @@ Este fichero establece los pin a utilizar, aunque puede utilizar otros modelos d
 	*/
 	void DispositivoOff (void)
 	{
- 		digitalWrite(PinSalida, HIGH);
+		if ( Logica )
+		{	
+			digitalWrite(PinSalida, LOW);
+		}else{
+			digitalWrite(PinSalida, HIGH);			
+		}	
 	}
+```
+El detalle de las funciones particulares para dispositivos con pulsador y led
 
+```C++
+	#if defined PulsadorLed || defined PulsadorReset
+	/**
+	******************************************************
+	* @brief Rutina de interrupcion para el pulsador cuando hay conexion con el servidor
+	*
+	* Pone el flag de pulsacion a <b>1</b> ( lFlagInterrupcion ) eliminando los rebotes 
+	*/
+	void ICACHE_RAM_ATTR ISRAccionSC (void)
+	{
+  		if (millis() > nMilisegundosRebotes + TempoRebotes)
+   		{
+      		lFlagInterrupcion = 1;
+      		nMilisegundosRebotes = millis();
+   		}
 
-#endif
-````
+	}
+	#endif
+	#ifdef PulsadorLed
+	/**
+	******************************************************
+	* @brief Rutina de interrupcion para el pulsador cuando no hay conexion con el servidor
+	*
+	* Cambia el estado del dispositivo eliminando los rebotes del pulsador
+	*/
+	void ICACHE_RAM_ATTR ISRAccionNC (void)
+	{
+	  if (millis() > nMilisegundosRebotes + TempoRebotes)
+	   {
+	        if ( GetDispositivo() )
+	        {
+	          DispositivoOff();
+	        }else{
+	          DispositivoOn();
+	        }
+	        nMilisegundosRebotes = millis();
+	   }
+	
+	}
+	/**
+	******************************************************
+	* @brief Enciende el led
+	*
+	*/
+	void EnciendeLed (void)
+	{
+	  digitalWrite(PinLed, LOW);	
+	}
+	/**
+	******************************************************
+	* @brief Apaga el led
+	*
+	*/
+	void ApagaLed (void)
+	{
+	  digitalWrite(PinLed, HIGH);	
+	}
+	/**
+	******************************************************
+	* @brief Hace un flash en el led
+	*
+	*/
+	void FlashLed (void)
+	{
+	  EnciendeLed();
+	  delay(50);
+	  ApagaLed();
+	  delay(50);
+	  EnciendeLed();
+	  delay(50);
+	  ApagaLed();
+	  delay(50);
+	  EnciendeLed();
+	  delay(50);
+	  ApagaLed();
+	}
+	#endif
+```
 Este fichero es muy similar al expuesto en el [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico).
 
 No utiliza VARIABLES PARTICULARES, Las características del dispositivo  son las propias de este dispositivo y por últinmo las funciones particulares, utiliza tres funciones muy sencillas, DispositivoOn, DispositivoOff y GetDispositivo que por su sencillez no se van a comentar, tan solo, observar el empleo de lógica negativa para encender/apagar la carga.
