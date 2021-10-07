@@ -232,65 +232,93 @@ Como la familia **Outlet** es bastante amplia es necesario utilizar condicionale
 Eempezamos por el bloque **setup()**
 
 ```C++
-
-
 void setup() {
 
-  #ifdef Debug																 
-	Serial.begin(9600);												 
-	Serial.println("Iniciando........");
-  #endif
+  	#ifdef Debug		                            //Usamos el puereto serie solo para debugar	
+		Serial.begin(9600);    		            //Si no debugamos quedan libres los pines Tx, Rx para set urilizados
+		Serial.println("Iniciando........");
+	#endif
+	EEPROM.begin(128);				   //Reservamos zona de EEPROM
+	//BorraDatosEprom ( 0, 128 );			   //Borramos 64 bytes empezando en la posicion 0		
 
-  EEPROM.begin(128);														
-  pinMode(PinReset, INPUT_PULLUP);                       
-  pinMode(PinSalida, OUTPUT);       //Configuramos el pin del transistor como salida salida
-  DispositivoOff ();	            //Apagamos el dispositivo cuando arranca
+  	pinMode(PinReset, INPUT_PULLUP);                   //Configuramos el pin de reset como entrada
+  	pinMode(PinSalida, OUTPUT);                	   //Configuramos el pin del rele com salida
+	DispositivoOff();                                  //Ponemos el dispositivo en Off
+ 	
+ 	#ifdef Interruptor				   //Si el dispositivo tiene definido Interruptor ( Shelly )
+  		pinMode(PinPulsador, INPUT);		   //Configuramos el pin del pulsador como entrada sin resistencias de pull-up
+  	#endif	
+ 	#ifdef PulsadorLed	    			   //Si el dispositivo tiene definido PulsadorLed ( SonOffS20, SonOff, .. )
+  		pinMode(PinPulsador, INPUT_PULLUP);  	   //Configuramos el pin del pulsador como entrada con resistencias de pull-up
+  		pinMode(PinLed, OUTPUT);               	   //configuramos el pin del led como salida
+                attachInterrupt(digitalPinToInterrupt(PinPulsador), ISRAccionNC, FALLING); //Habilitamos el pulsador para operar aunque no se conecte al 
+                                                                                             servidor 
+  	#endif		
 
-  if ( LeeByteEprom ( FlagConfiguracion ) == 0 )
-  {																			 
-	ModoAP();														
-  }else{																 
-	if ( ClienteSTA() )
-	{																	        
-		if ( ClienteServerPic () )				   					    		 
-		{
-			CheckFirmware();    											    	 
-			#ifdef Debug
-        			Serial.println(" ");
-        			Serial.println("Conectado al servidor");
+	#ifdef PulsadorReset
+	       attachInterrupt(digitalPinToInterrupt(PinReset), ISRAccionSC, FALLING);	  //Habilitamos pulsador como si estuviera conectado para que 
+                                                                                            haya flag de interrupcion en loop y poder resetear
+	#endif 
+  	#ifdef  PulsadorLed	                           //Si el dispositivo tiene definido PulsadorLed ( SonOffS20, SonOff, .. )
+		EnciendeLed();                             //Encendemos el led
+	#endif	
+
+	if ( LeeByteEprom ( FlagConfiguracion ) == 0 )	   //Comprobamos si el Flag de configuracion esta a 0
+	{																	
+		ModoAP();				   //Si está, Lo ponemos en modo AP
+
+	}else{						   //Si no esta
+		if ( ClienteSTA() )	    		   //Lo poenmos en modo STA y nos conectamos a la SSID
+		{					   //Si ha conseguido conectarse a ls SSID en modo STA
+	            if ( ClienteServerPic () )		   //Intentamos conectar a ServerPic
+    		    {                                      //Si se consigue
+			CheckFirmware();  	           //Comprobamos si el firmware esta actualizado a la ultima version
+		    	#ifdef Debug
+        		    Serial.println(" ");
+        		    Serial.println("Conectado al servidor-------------");
       			#endif 
-			DataConfig aCfg = EpromToConfiguracion (); 
+    			#ifdef  PulsadorLed                 //Si se ha definido PulsadorLed, apagamos el Led para indicar que se ha conectado															
+	      		    ApagaLed();   
+			#endif
+			DataConfig aCfg = EpromToConfiguracion ();     		//Leemos la configuracin de la EEprom
 			char USUARIO[1+aCfg.Usuario.length()]; 
-			(aCfg.Usuario).toCharArray(USUARIO, 1+1+aCfg.Usuario.length()); 
+			(aCfg.Usuario).toCharArray(USUARIO, 1+1+aCfg.Usuario.length());          //Almacenamos en el array USUARIO el nombre de usuario 
 			cDispositivo = USUARIO;
 			lHomeKit = aCfg.lHomeKit;
 			lWebSocket = aCfg.lWebSocket;
 			lEstadisticas = aCfg.lEstadisticas;
-			if ( lEstadisticas )
-			{
-				delay(200);				
-				GrabaVariable ("inicios",1 + LeeVariable("inicios") );
-				delay(200);
-			}
-    			cSalida = LeeValor();													
-      			if ( cSalida == "ERROR")        //Si no tiene registrado ultimo valor												      			 
-      			{                               //por que es nuevo o por cualquier
-      				DispositivoOn();        //otra causa, conectamos la carga
-      			}else{				//Si si que se registro ultimo valor 													      				      				 
-      				if (cSalida == "On")    //ponemos la carga tal como quedó
-      				{                       //cuando se desconecto el dispositivo
-      					DispositivoOn();
-      				}
-      				if (cSalida == "Off")
-      				{
-      					DispositivoOff();
-      				}	
 
-      			}	
-    		}
-    	}	
+			if ( lEstadisticas )		    //Si están habilitadas las estadisticas, actualizamos el numero de inicios
+			{
+			    GrabaVariable ("inicios", 1 + LeeVariable("inicios") );
+			}
+    		   }
+    	      }	
 	}
+  	#ifdef  PulsadorLed	                           //Si el dispositivo tiene definido PulsadorLed ( SonOffS20, SonOff, .. )
+	    attachInterrupt(digitalPinToInterrupt(PinPulsador), ISRAccionSC, FALLING);	//Habilitamos pulsador con dsipositivo conectado a servidor
+	#endif    
+	#ifdef PulsadorReset
+	    attachInterrupt(digitalPinToInterrupt(PinReset), ISRAccionSC, FALLING);	//Habilitamos pulsador con dsipositivo conectado a servidor para 
+                                                                                          poder resetear el dispositivo
+	#endif 	
+       cSalida = LeeValor(); 				  //Arrancamos con el ultimo valor
+      if ( cSalida == "ERROR")                            //Si no habia ultimo valor, arrancamos con Off
+      {
+    	   DispositivoOff();
+      }else{						 //Si existia ultimo valor, arrancamos con el valor recuperado
+    	   if (cSalida == "On")
+    	   {
+    		DispositivoOn();
+    	   }
+    	   if (cSalida == "Off")
+    	   {
+    		DispositivoOff();
+    	   }	
+      }	
 }
+
+
 ```
 Se han comentado los bloques que se han añadido respecto al [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico)
 
