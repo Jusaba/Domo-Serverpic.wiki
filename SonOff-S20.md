@@ -222,13 +222,14 @@ El detalle de las funciones particulares para dispositivos con pulsador y led
 	}
 	#endif
 ```
-Este fichero es muy similar al expuesto en el [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico).
 
-No utiliza VARIABLES PARTICULARES, Las características del dispositivo  son las propias de este dispositivo y por últinmo las funciones particulares, utiliza tres funciones muy sencillas, DispositivoOn, DispositivoOff y GetDispositivo que por su sencillez no se van a comentar, tan solo, observar el empleo de lógica negativa para encender/apagar la carga.
 
-**AlimentadorUSB.ino**
+**Outlet.ino**
 
-El programa principal, a diferencia del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico) desarrolla los bloques encargados del análisis de mensaje recibido para la conexión/desconexión de la carga, empezamos por el bloque **setup()**
+El programa principal, a diferencia del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico) particulariza el comportamiento del dispositivo. 
+Como la familia **Outlet** es bastante amplia es necesario utilizar condicionales para particularizar cada uno de los sispositivos de la familia.
+
+Eempezamos por el bloque **setup()**
 
 ```C++
 
@@ -239,6 +240,7 @@ void setup() {
 	Serial.begin(9600);												 
 	Serial.println("Iniciando........");
   #endif
+
   EEPROM.begin(128);														
   pinMode(PinReset, INPUT_PULLUP);                       
   pinMode(PinSalida, OUTPUT);       //Configuramos el pin del transistor como salida salida
