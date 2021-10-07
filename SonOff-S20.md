@@ -1,7 +1,15 @@
 # Introducción 📖
 El dispositivo SonOffS20 es otro dispositivo que se puede conectar a Serverpic y que tiene como objetivo poder conectar/desconectar cargas conectadas a la red eléctrica.
 
-El código [repositorio](https://github.com/oscarsm91/Outlet)
+Es otro de los dispositivos de la familia Outlet y el código está almacenado en el [repositorio](https://github.com/oscarsm91/Outlet)
+
+Este módulo es un módulo comercial aunque, en el catalogo del fabricante ya no aparece como dispositivo comercializado, existen nuevas versiones que todavía no hemos tenido ocasión de analizar.
+
+En la siguiente imagen se puede ver el dispositivo
+
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SonOffS20_dispositivo.jpg)
+
+
 
 En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
  
@@ -459,9 +467,10 @@ void loop() {
 }
 ```
 ## Compilación ⚙️
-Para compilar AlimentadorUSB.ino se procede como de costumbre, en nuestro caso se ha utilizado Stino pero puede utilizarse el IDE de arduino.
-Las conexiones se pueden ver en la siguente imagen
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_5.jpg)
+Para compilar, se debe compilar Outlet.ino  como de costumbre, en nuestro caso se ha utilizado Stino pero puede utilizarse el IDE de arduino.
+Para poder cambiarle el firmware es necesario abrir el dispositivo y acceder a los Pins de grabación
+
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SonOffS20_pines.jpg)
 
 Las parametros para la compilación son los siguientes
 
