@@ -10,25 +10,9 @@ En la siguiente imagen se puede ver el dispositivo
 ![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SonOffS20_dispositivo.jpg)
 
 
-
-En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
- 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_3.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_4.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_1.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_2.JPG)
-
-
-
 ## Hardware 🔧
 
-En el siguiente gráfico se puede ver el esqema del circuito, se ha excluido el tema de alimentación y conectores, el hardware real está incluido en el [repositorio](https://github.com/oscarsm91/AlimentadorUSB).
-
-![Hardware](https://s3.amazonaws.com/bucket.jusaba.imagenes/Alimentador_USB.JPG)
-
-El circuito no tienen ningún secreto, se ha seleccioneado el módelo ESP-01 de la familia ESP8266 por que es el más sencillo y dispone de suficientes Pin`s de Entrada/salida, para este circuito tan solo se utiliza el pin GPIO2 como salida ( IO1 en el esquema ), ese pin controla un MOSFET como conmutador de carga. Como que GPIO2 en el arranque se pone por defecto a 1, para que no se conecte la carga del MOSFET será necesario invertir la loógica de control del MOSFET y para ello, intercalamos el transistor bipolar entre ESP-01 y MOSFET, ahora, deberemos tener en cuenta que para controlar la carga utilizaremos lógica negativa.
-
-Cuando en el pin GPIO2 haya un uno, la carga conectada al dispositivo USB estará alimentada y por el contrario, cuando en GPIO2 haya un 0, la carga se desconectará
+Por ser un producto comercial, para conocer el hardware es aconsejable acceder a los datos del fabricante no obstante, se puede ver el esquema en este [pdf](https://github.com/oscarsm91/Outlet/blob/master/Hard/SonOffS20/S20_EU.SCH.pdf) almacenado en el repositorio
 
 ## Comandos 🛠️
 
