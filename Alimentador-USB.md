@@ -26,7 +26,7 @@ Cuando en el pin GPIO2 haya un uno, la carga conectada al dispositivo USB estar�
 
 ## Comandos 🛠️
 
-Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las [ordenes de servicio](https://github.com/oscarsm91/Outlet/wiki#comandos-gen%C3%A9ricos-%EF%B8%8F)ordenes de servicio y, además, tiene las siguientes ordenes específicas de dispositivo
+Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las [ordenes de servicio](https://github.com/oscarsm91/Outlet/wiki#comandos-gen%C3%A9ricos-%EF%B8%8F) y, además, tiene las siguientes ordenes específicas de dispositivo
 
 
 | Comando   | Descripcion                                                  |
@@ -39,10 +39,14 @@ Por utilizar las librerías de Serverpcic el módulo tiene habilitadas todas las
 
 ## Software 💾
 
-Para elaborar el software de este módulo, tal como hemos repitido en muchas ocasiones, partimos de la estructura del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico), tan solo debermos incorporar el GPIO2 como pin de control, diseñar las fucniones de On y Off y diseñar el bloque **Interactua con Serverpic**
 
-A continuación se detallan los distintos bloques de código.
-Se hace una exposición  detallada del software, se incluyen comentarios para complementar la explicación de la entrada anterior, en los próximos módulos, la descripción no será tan extensa, se expondrá unicamente las particularidades del dispositivo.
+Antes de que este dispositivo formara parte de la familia **Outlet** tenía un software específico y seguia fielmente la estructura del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico), tan solo deberiamos incorporar el GPIO2 como pin de control, diseñar las fucniones de On y Off y desarrollar el bloque **Interactua con Serverpic**
+
+Al incluirlo en la familia **Outlet** el software, si bien sigue la estructura del [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico), tiene varios condicionales para poder compatibilizar el resto de dispositivos de la familia-
+
+De todas formas, a titulo ilustrativo, a continuación se detallan los distintos bloques de código del software especifico que ya no está en los repositorios.
+
+Se hace una exposición  detallada de ese software, se incluyen comentarios para complementar la explicación de la entrada anterior, en los próximos módulos, la descripción no será tan extensa, se expondrá unicamente las particularidades del dispositivo.
 
 **IO.h**
 
