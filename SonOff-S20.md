@@ -7,8 +7,6 @@ Este módulo es un módulo comercial aunque, en el catalogo del fabricante ya no
 
 En la siguiente imagen se puede ver el dispositivo
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SonOffS20_dispositivo.jpg)
-
 ![](Imagenes/SonOffS20_dispositivo.jpg)
 
 ## Hardware 🔧
@@ -491,7 +489,7 @@ void loop() {
 Para compilar, se debe compilar Outlet.ino  como de costumbre, en nuestro caso se ha utilizado Stino pero puede utilizarse el IDE de arduino.
 Para poder cambiarle el firmware es necesario abrir el dispositivo y acceder a los Pins de grabación
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SonOffS20_pines.jpg)
+![](Imagenes/SonOffS20_pines.jpg)
 
 Las parametros para la compilación son los siguientes
 
