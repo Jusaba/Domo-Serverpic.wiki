@@ -181,12 +181,12 @@ avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al
 
 ```
 ![](Imagenes/V1Lista.jpg)
-![](Imagenes/V1GenericoServidor.JPG)
-![](Imagenes/V1GenericoUsuarios_1.JPG)
-![](Imagenes/V1GenericoUsuarios_2.JPG)
-![](Imagenes/V1Comando.JPG)
-![](Imagenes/V1Variable.JPG)
-![](Imagenes/V1Push.JPG)
+![](Imagenes/V1GenericoServidor.jpg)
+![](Imagenes/V1GenericoUsuarios_1.jpg)
+![](Imagenes/V1GenericoUsuarios_2.jpg)
+![](Imagenes/V1Comando.jpg)
+![](Imagenes/V1Variable.jpg)
+![](Imagenes/V1Push.jpg)
 
 
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
