@@ -22,7 +22,7 @@ La fiabilidad en este modo de funcionamiento es muy superior a la de la versión
 En la siguiente figura se puede ver un sistema de este tipo
 
 
-https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
+![RedServidores_1.png](Imagenes/RedServidores_1.png)
 
 El funcionamiento es el siguiente.
 
@@ -36,7 +36,7 @@ Este sistema, además de ser multiservidor también puede ser multiusuario. Pued
 
 En la siguiente figura se presenta un sistema multiservidor con atendiendo a varias instalaciones.
 
-![RedServidores_2.png](https://s3-ap-northeast-1.amazonaws.com/torchpad-production/wikis/13242/z4SgBybKTlyJFPYojooo_RedServidores_2.png)
+![RedServidores_2.png](Imagenes/RedServidores_2.png)
 
 
 
