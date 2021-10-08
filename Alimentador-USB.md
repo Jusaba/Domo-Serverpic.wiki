@@ -7,10 +7,10 @@ El código de este dispositivo se puede descargar desde en este [repositorio](ht
 
 En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
  
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_3.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_4.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_1.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_2.JPG)
+![](Imagenes/Dsipositivo_USB_3.JPG)
+![](Imagenes/Dsipositivo_USB_4.JPG)
+![](Imagenes/Dsipositivo_USB_1.JPG)
+![](Imagenes/Dsipositivo_USB_2.JPG)
 
 
 
@@ -18,7 +18,7 @@ En las siguientes fotografías se puede ver el módulo montado y preparado para 
 
 En el siguiente gráfico se puede ver el esqema del circuito, se ha excluido el tema de alimentación y conectores, el hardware real está incluido en el [repositorio](https://github.com/oscarsm91/Outlet/tree/master/Hard/Alimentador_USB).
 
-![Hardware](https://s3.amazonaws.com/bucket.jusaba.imagenes/Alimentador_USB.JPG)
+![Hardware](Imagenes/Alimentador_USB.JPG)
 
 El circuito no tienen ningún secreto, se ha seleccioneado el módelo ESP-01 de la familia ESP8266 por que es el más sencillo y dispone de suficientes Pin`s de Entrada/salida, para este circuito tan solo se utiliza el pin GPIO2 como salida ( IO1 en el esquema ), ese pin controla un MOSFET como conmutador de carga. Como que GPIO2 en el arranque se pone por defecto a 1, para que no se conecte la carga del MOSFET será necesario invertir la loógica de control del MOSFET y para ello, intercalamos el transistor bipolar entre ESP-01 y MOSFET, ahora, deberemos tener en cuenta que para controlar la carga utilizaremos lógica negativa.
 
@@ -467,7 +467,7 @@ void loop() {
 ## Compilación ⚙️
 Para compilar AlimentadorUSB.ino se procede como de costumbre, en nuestro caso se ha utilizado Stino pero puede utilizarse el IDE de arduino.
 Las conexiones se pueden ver en la siguente imagen
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Dsipositivo_USB_5.jpg)
+![](Imagenes/Dsipositivo_USB_5.jpg)
 
 Las parametros para la compilación son los siguientes
 
