@@ -7,7 +7,7 @@ Este módulo es un módulo comercial aunque, en el catalogo del fabricante ya no
 
 En la siguiente imagen se puede ver el dispositivo
 
-
+![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SonOffS20_dispositivo.jpg)
 
 ![](Imagenes/SonOffS20_dispositivo.jpg)
 
