@@ -45,7 +45,7 @@ Para poder telecontrolar un sistema con varios módulos, Oscar creó ServerPic. 
 
 ServerPic, al igual que los módulos Wifi, se conectan a la SSID de la red doméstica, posteriormente, cada módulo Wifi, a través de esa SSID, se conecta a ServerPic con un nombre individualizado. Ese nombre será el que se utilizará cuando nos queramos dirigir a un módulo concreto o, cuando otro,  requiera su intervención.  Serverpic en definitiva, crea un 'chat' entre todos los módulos/clientes conectados a él sin necesidad de conocer las Ip's.
 
-<img class="center" src="Imagenes/Sistema+Serverpic.png">
+<img class="center" src="Imagenes/Sistema Serverpic.png">
 
 Como se decía, Serverpic crea un 'Chat' entre los distintos componentes del sistema, los dispositivos recibirán mensajes de otros elementos del sistema, una vez recibidos, serán analizados por el receptor y actuará en consecuencia.
 
