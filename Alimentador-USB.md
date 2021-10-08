@@ -7,7 +7,7 @@ El código de este dispositivo se puede descargar desde en este [repositorio](ht
 
 En las siguientes fotografías se puede ver el módulo montado y preparado para funcionar
  
-![](Imagenes/Dsipositivo_USB_3.jpg)
+![](Imagenes/Dsipositivo_USB_3.JPG)
 ![](Imagenes/Dsipositivo_USB_4.JPG)
 ![](Imagenes/Dsipositivo_USB_1.JPG)
 ![](Imagenes/Dsipositivo_USB_2.JPG)
