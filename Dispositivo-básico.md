@@ -3,7 +3,7 @@ Como se decía en [la introducción a los dispositivos](https://github.com/Jusab
  
 En la siguiente figura se describe el diagrama de flujo de esa estructura.
  
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/ModuloBasico.jpg)
+![](Imagenes/ModuloBasico.jpg)
 
 El diagrama de flujo se ha dividido en los dos bloques típicos utilizados en Arduino: Setup() y Loop()
 

@@ -7,7 +7,7 @@ En la etapa universitaria de Oscar, mi hijo, me vi en la necesidad de 'reenganch
 
 En esa época, todavía no se comercializaba el ESP8266, los primeros intentos los realizamos con el modulo RN-171, un buen dispositivo pero excesivamente caro para utilizarlo de forma masiva en un sistema.
 
-<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/RN-171.jpg">
+<img class="center" src="Imagenes/RN-171.jpg">
 
 El precio del RN-171 nos hizo buscar dispositivos que fueran mas económicos y, descubrimos y probamos con éxito el HLK-RM04 de Hi-Link: Este transceptor WIFI es relativamente pequeño  pero necesitaba un microcontrolador para poderlo gestionar.
 
@@ -15,11 +15,11 @@ Diseñamos una placa con el PIC 18F2550 y conseguimos unos resultados gratifican
 
 Es un modulo con muchas posibilidades, además de WIFI gestiona también puertos Ethernet, incluye una web de configuración sin embargo no conseguimos hacerlo lo suficientemente reducido para nuestras necesidades.
 
-<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/HLK-RM04.jpg" >
+<img class="center" src="Imagenes/HLK-RM04.jpg" >
 
 Nos pusimos a buscar soluciones que nos permitieran diseñar dispositivos de control domótico mas pequeños, nos encontramos entonces con el modulo Linkit 7681 de Meidatec Labs.
 
-<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/Linkit7681.jpg">
+<img class="center" src="Imagenes/Linkit7681.jpg">
 
 Un módulo de reducidas dimensiones y lo mas importante es que dentro del mismo se incluye un microcontrolador con varios pines de  Entradas/Salidas. Parecía la solución ideal
 
@@ -33,7 +33,7 @@ Al mismo tiempo que dedicaba esfuerzo al modulo Linkit 7681 circulaba ya de form
 
 El primer contacto que tuve con el ESP8266 modelo EP-01 fue utilizándolo con comandos AT, era un módulo pequeño pero volvia a necesitar un micro por lo que se descarté esa posibilidad ya que también existía la posibilidad de acceder al microcontrolador interno mediante lenguaje LUA. 
 
-<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/Esp8266.png">
+<img class="center" src="Imagenes/Esp8266.png">
 
 LUA parecía bastante asequible para utilizaciones básicas pero no dejaba de ser un nuevo lenguaje que necesitaba sus horas de aprendizaje. 
 
@@ -45,7 +45,7 @@ Para poder telecontrolar un sistema con varios módulos, Oscar creó ServerPic. 
 
 ServerPic, al igual que los módulos Wifi, se conectan a la SSID de la red doméstica, posteriormente, cada módulo Wifi, a través de esa SSID, se conecta a ServerPic con un nombre individualizado. Ese nombre será el que se utilizará cuando nos queramos dirigir a un módulo concreto o, cuando otro,  requiera su intervención.  Serverpic en definitiva, crea un 'chat' entre todos los módulos/clientes conectados a él sin necesidad de conocer las Ip's.
 
-<img class="center" src="https://s3.amazonaws.com/bucket.jusaba.imagenes/Sistema+Serverpic.png">
+<img class="center" src="Imagenes/Sistema+Serverpic.png">
 
 Como se decía, Serverpic crea un 'Chat' entre los distintos componentes del sistema, los dispositivos recibirán mensajes de otros elementos del sistema, una vez recibidos, serán analizados por el receptor y actuará en consecuencia.
 

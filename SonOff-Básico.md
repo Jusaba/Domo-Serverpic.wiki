@@ -4,11 +4,11 @@ El dispositivo SonOff básico es un interruptor wifi comercial muy popular a un 
 Afortunadamente, el dispositivo funciona en torno a un ESP8266 y es relativamente sencillo cambiar el firmware y adaptarlo para que funcione en Serverpic.
 En la siguiente imagen se puede observar el dispositivo
  
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/SOnOffBasico.jpg)
+![](Imagenes/SOnOffBasico.jpg)
 
 Lo primero que debemos hacer es abrirlo y acceder a los pines para su programación según la siguiente imagen
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Sonoff_PINOUT.jpg)
+![](Imagenes/Sonoff_PINOUT.jpg)
 
 En esta imagen también se observa los pines asignados al relé al led y al pulsador, información indispensable crear el firmware para Serverpic.
 

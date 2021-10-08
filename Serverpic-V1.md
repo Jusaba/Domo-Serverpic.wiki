@@ -1,5 +1,5 @@
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura_1.jpg)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/Captura_2.jpg)
+![](Imagenes/Captura_1.jpg)
+![](Imagenes/Captura_2.jpg)
 
 ## En este apartado  seva a tratar la última versión de Serverpic.
 
@@ -180,13 +180,13 @@ avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al
 
 
 ```
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Lista.jpg)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoServidor.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoUsuarios_1.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1GenericoUsuarios_2.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Comando.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Variable.JPG)
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/V1Push.JPG)
+![](Imagenes/V1Lista.jpg)
+![](Imagenes/V1GenericoServidor.JPG)
+![](Imagenes/V1GenericoUsuarios_1.JPG)
+![](Imagenes/V1GenericoUsuarios_2.JPG)
+![](Imagenes/V1Comando.JPG)
+![](Imagenes/V1Variable.JPG)
+![](Imagenes/V1Push.JPG)
 
 
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**

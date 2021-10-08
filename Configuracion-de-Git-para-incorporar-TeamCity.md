@@ -1,22 +1,22 @@
 Para enlazar TeamCity con GitHub es necesario configurar ambas aplicaciones.
 Para conficurar GitHub, vamos a la opción **Settings**
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCitySetting.JPG)
+![](Imagenes/TeamCityGit/GitTeamCitySetting.jpg)
 
 Ahora se debe seleccionar **Developer settings**
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityDeveloper.JPG)
+![](Imagenes/TeamCityGit/GitTeamCityDeveloper.jpg)
 
 Clikamos ahora en **OAut Apps** y pulsamos **New OAut App**
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityOAutApps.JPG)
+![](Imagenes/TeamCityGit/GitTeamCityOAutApps.jpg)
 
 Registramos la nueva aplicación con los siguiente datos
 
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps.JPG)
+![](Imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps.jpg)
 
 Una vez pulsado el botón de registro aparece una nueva pantalla con un **id**, entonces pulsamos el botón **Generate a new client secret**. Los datos de **id** y **Client secret** son dos datos que necesitaremos incorporar en **Team City**
-![](https://s3.amazonaws.com/bucket.jusaba.imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps_1.JPG)
+![](Imagenes/TeamCityGit/GitTeamCityRegisterNewOAutApps_1.jpg)
 
 Pulsamos **Update aplication** y con esto se finaliza la configuración de Git para enlazarlo con teamCity.
 
