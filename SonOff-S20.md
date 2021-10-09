@@ -319,6 +319,8 @@ void setup() {
 
 
 ```
+En el código se puede ver como, si se está definido **Pulsadorled**, los condicionales se encargan de configurar los pines afectaos como entradas/salidas y para el pin que tiene asignado el pulsador se definen funciones de interrupción para detectar la pulsación.
+ 
 Se han comentado los bloques que se han añadido respecto al [Módulo Básico](https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico)
 
 **loop()**
