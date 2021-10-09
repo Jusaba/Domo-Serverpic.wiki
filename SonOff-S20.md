@@ -155,8 +155,8 @@ El detalle de las funciones particulares para dispositivos con pulsador y led
 	{
   		if (millis() > nMilisegundosRebotes + TempoRebotes)
    		{
-      		lFlagInterrupcion = 1;
-      		nMilisegundosRebotes = millis();
+      		  lFlagInterrupcion = 1;
+      		  nMilisegundosRebotes = millis();
    		}
 
 	}
