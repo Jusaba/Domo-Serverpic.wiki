@@ -1,5 +1,5 @@
 # Introducción 📖
-El sistema **Serverpic** no deja de ser un servidor que se encarga de conectar dispostivos entre si pero para su funcionamento, desarrollo y mantenimiento es necesario disponer deeuna infraestructura sobre la que se soporta el  sistema.
+El sistema **Serverpic** no deja de ser un servidor que se encarga de conectar dispostivos entre si pero para su funcionamento, desarrollo y mantenimiento es necesario disponer de una infraestructura sobre la que se soporta el  sistema.
 
 En este apartado, se detalla toda esa infraestuctura.
 
