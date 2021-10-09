@@ -11,6 +11,7 @@
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
+	* [SonOff S20][SonOffS20]
 * [Infraestrucutra][Infraestructura]
 	* [TeamCity][TeamCity]
 		* [Configuracion git][ConfiguracionGit]
@@ -24,6 +25,7 @@
 [Dispositivos]: https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivos
 [DispositivoBasico]: https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivo-b%C3%A1sico
 [AlimentadorUSB]: https://github.com/Jusaba/Domo-Serverpic/wiki/Alimentador-USB
+[SonOffS20]: https://github.com/Jusaba/Domo-Serverpic/wiki/SonOff-S20
 [V0]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V0
 [V0InstalacionManual]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual
 [V0InstalacionAutomatica]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica
