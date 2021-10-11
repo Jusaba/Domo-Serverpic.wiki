@@ -98,6 +98,8 @@ Este **Trigger** de rellenarse conforme a lo que se detalla en la siguiente imag
 ![](Imagenes/TeamCityGit/TaeamCityGitTrigger_3.jpg)
 
 
-De esta forma, cuando el comentario de un **commit** contenga el texto **[skip]**, teamCity no ejecutara el proceso **Build**
+Pulsamos **Save** y de esta forma, cuando el comentario de un **commit** contenga el texto **[skip]**, teamCity no ejecutara el proceso **Build**
+
+Estas operaciones deben realizarse con cada nuevo proyecto de TeamCity
 
 
