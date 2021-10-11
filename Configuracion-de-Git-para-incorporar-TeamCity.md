@@ -32,7 +32,7 @@ Pulsamos el boton **Generate New Token** y nos aparece una ventana para generar 
 
 ![](Imagenes/TeamCityGit/GitTeamCityGenerateToken_1.jpg)
 
-Pulsamo el boton **Generate Tken**
+Pulsamos el boton **Generate Token**
 
 ![](Imagenes/TeamCityGit/GitTeamCityGenerateToken_2.jpg)
 
