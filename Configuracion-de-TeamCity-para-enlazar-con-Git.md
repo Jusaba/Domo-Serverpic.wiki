@@ -18,7 +18,7 @@ El siguiente paso es añadir el token de acceso de GitHub como un parametro deno
 
 ![](Imagenes/TeamCityGit/TaeamCityGitParameters.jpg)
 
-nos aparece una ventana donde ponemos el nombre de la variable **GH_TOKEN**, en el desplegable seleccionamos la opción **Configuration parameter** y por último en **value** ponemos el valor del token de GitHub y pulsamos el botón de **Save**
+nos aparece una ventana donde ponemos el nombre de la variable **GH_TOKEN**, en el desplegable seleccionamos la opción **Configuration parameter** y por último en **value** ponemos el valor del token de GitHub que obtuvimos en la configuración de Git y pulsamos el botón de **Save**
 
 ![](Imagenes/TeamCityGit/TaeamCityGitParameters_1.jpg)
 
@@ -54,7 +54,7 @@ El contenido de un **TeamCity.sh** básico podría ser el utilizado en el proyec
 #S3.- Directorio de trabajo de TeamCity
 #----------------------------------------------------------------
 
-#Ponemos en Serverpic.h la nueva versión de compilacion ( 1)en la linea donde se define VBuild
+#Ponemos en Serverpic.h la nueva versión de compilacion ($1)en la linea donde se define VBuild
 nLinea=$(grep "#define VBuild" -n ServerPic.h | cut -d ":" -f 1 )
 sed -i "${nLinea} d" ServerPic.h
 sed -i "${nLinea} s|^|\t#define VBuild  \"$1\"\n|" ServerPic.h
@@ -85,3 +85,19 @@ rm -rf librerias
 rm -f *
 
 ```
+Queda un último paso en la configuracion del proyecto, vamos al **Build** del proyecto y seleccionamos la opción **edit Configuration**
+
+![](Imagenes/TeamCityGit/TaeamCityGitTrigger_1.jpg)
+
+Desde el menu de configuración del **build**, accedemos a **Triggers** y añadimos un nuevo **Trigger**. 
+
+![](Imagenes/TeamCityGit/TaeamCityGitTrigger_2.jpg)
+
+Este **Trigger** de rellenarse conforme a lo que se detalla en la siguiente imagen
+
+![](Imagenes/TeamCityGit/TaeamCityGitTrigger_3.jpg)
+
+
+De esta forma, cuando el comentario de un **commit** contenga el texto **[skip]**, teamCity no ejecutara el proceso **Build**
+
+
