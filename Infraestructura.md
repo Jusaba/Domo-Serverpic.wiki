@@ -1,5 +1,5 @@
 # Introducción 📖
-El sistema **Serverpic** no deja de ser un servidor que se encarga de conectar dispostivos entre si pero para su funcionamento, desarrollo y mantenimiento es necesario disponer de una infraestructura sobre la que se soporta el  sistema.
+El sistema **Serverpic** no deja de ser un servidor que se encarga de conectar dispostivos entre si pero, para su funcionamento, desarrollo y mantenimiento es necesario disponer de una infraestructura sobre la que se soporta el  sistema.
 
 En este apartado, se detalla toda esa infraestuctura.
 
@@ -16,5 +16,5 @@ Para compilar el firmware de los dispositivos, **TeamCity** utiliza un contenedo
 
 En los siguientes enlaces se comentan de forma más detallada todos estos recursos.
 
-https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
+[TeamCity](https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity)
 
