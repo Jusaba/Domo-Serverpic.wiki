@@ -18,4 +18,12 @@ Accedemos a una pantalla para crear un nuevo repositorio , ponemos el nombre del
 
 ![](Imagenes/GitSourceTree/CreateNewRepository.jpg)
 
-Ya tenemos creado el repositorio en Githy, 
+Ya tenemos creado el repositorio en **Gitub**, el siguiente paso conectarlo con **SourceTree** pero para ello, debermeos guardar el acceso SSH que nos ha proporcionado Github al crear el repositorio
+
+![](Imagenes/GitSourceTree/OrigenGitHub.jpg)
+
+
+
+
+
+
