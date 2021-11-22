@@ -6,11 +6,12 @@ Para enlazarlo con **Github** procederemos de la siguiente forma.
 
 En primer lugar 'clickamos' en el signo **+** que está a la derecha de las pestañas de los distintos repositorios
 
-![](Imagenes/GitSourceTree/SourceTreeNew.jpg)
+![](Imagenes/GitSourcetree/SourceTreeNew.jpg)
+
 
 Nos aparece la ventana **Local repositories** y en ella, vamos al boton **Clone**
 
-![](Imagenes/GitSourceTree/SourceTreeClone_1.jpg)
+![](Imagenes/GitSourcetree/SourceTreeClone_1.jpg)
 
 
 Nos aparece la pantalla **Clone** y debemos rellenar los siguientes campos
@@ -23,11 +24,11 @@ Nos aparece la pantalla **Clone** y debemos rellenar los siguientes campos
 
 Para finalizar, clickamos el boton **Clone**
 
-![](Imagenes/GitSourceTree/SourceTreeClone_2.jpg)
+![](Imagenes/GitSourcetree/SourceTreeClone_2.jpg)
 
 Ya está **SourceTree** enlazado con el repositorio pruieba de **GitHub**
 
-![](Imagenes/GitSourceTree/SourcetreeRepositorio.jpg)
+![](Imagenes/GitSourcetree/SourcetreeRepositorio.jpg)
 
 
 En la imagen se puede ver que SourceTree tiene distintos repositorios sincronizados y para cada uno existe una pestaña.
