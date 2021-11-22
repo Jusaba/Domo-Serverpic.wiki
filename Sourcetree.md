@@ -6,7 +6,7 @@ Para enlazarlo con **Github** procederemos de la siguiente forma.
 
 En primer lugar 'clickamos' en el signo **+** que está a la derecha de las pestañas de los distintos repositorios
 
-![](Imagenes/GitSourceTree/SourceTreeNew.jpg)
+![](Imagenes/GitSourceTree/GitupNew.jpg)
 
 Nos aparece la ventana **Local repositories** y en ella, vamos al boton **Clone**
 
