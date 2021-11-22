@@ -12,10 +12,10 @@ Como deciamos, partimos de que tenemos una cuanta creada, en nuestro caso **jusa
 
 Para crear un nuevo repositorio, vamos a repositorios 'clickando' con el raton en el **gato** que se encuentra en la esquina superior izquierda y luego pulsamos en **new**
 
-![](Imagenes/SourceTreeGit/GitupNew.jpg)
+![](Imagenes/GitSourceTree/GitupNew.jpg)
 
 Accedemos a una pantalla para crear un nuevo repositorio , ponemos el nombre del repositorio que quereemos crear, los ficheros readme y .gitignore los pondremos posteriormente. Pulsamos el boton **Create repository**
 
-![](Imagenes/SourceTreeGit/CreateNewRepository.jpg)
+![](Imagenes/GitSourceTree/CreateNewRepository.jpg)
 
 Ya tenemos creado el repositorio en Githy, 
