@@ -10,15 +10,15 @@ En el Menú **Key** Seleccionamos **SSH-2 RSA key**, luego, pulsamos rl botón *
 
 ![](Imagenes/GitSourcetree/PuttyKeyGenerator_2.jpg)
 
-Salvamos la clave publica y privada dando a los botones correspondientes en **c:\Users\NuestroUsuario\.ssh**
+Salvamos la clave publica y privada dando a los botones correspondientes en **c:/Users/NuestroUsuario/.ssh**
 
 Ahora, debemos registrar la clave publica en **GitHub** para que **SourceTree** pueda acceder, para ello, en **Github** , accedemos a **Settings** en el menu de usuario 
 
-![](Imagenes/GitSourcetree/go-to-github-settings.png)
+![](Imagenes/GitSourcetree/go-to-github-settings.jpg)
 
 Vamos a **SSH and GPG keys** y añadimos una clave nueva con **New SSH key**
 
-![](Imagenes/GitSourcetree/ssh-and-gpg-keys.jpg)
+![](Imagenes/GitSourcetree/Github_ssh-and-gpg-keys.jpg)
 
 Le ponemos un titulo a la clave y copiamos la información relejada en la ventana **Public Key...**  de **PuTTY** en la ventana **Key** de **Gitub**
 
@@ -26,7 +26,7 @@ Le ponemos un titulo a la clave y copiamos la información relejada en la ventan
 
 Pulsamos **Add SSH key** y ya está incorporada la clave publica en **Github**
 
-Por último, tenemos que decir  a **SorcTree** que debe utilizar SSH para comunicarse con **Github** y hay que indicarle donde está la calve privada que debe de utilizar ( la generada y salvada con PuTTY en un  paso anterior). Para este paso, debemos ir a la opcion **Options** del menú **Tools**. En la pestaña  **General** en el apartado **SSH Client Configuration** indicaremos donde se encunetra la clave e indicaremos que es un cliente **Putty/Plink**
+Por último, tenemos que decir  a **SorcTree** que debe utilizar SSH para comunicarse con **Github** y hay que indicarle donde está la calve privada que debe  utilizar ( la generada y salvada con PuTTY en un  paso anterior). Para este paso, debemos ir a la opcion **Options** del menú **Tools**. En la pestaña  **General** en el apartado **SSH Client Configuration** indicaremos donde se encunetra la clave e indicaremos que es un cliente **Putty/Plink**
 
 ![](Imagenes/GitSourcetree/SourceTreeSSHClient.jpg)
 
