@@ -2,7 +2,7 @@ Como se ha comentado, github es la plataforma donde alojaremos los reporistorios
 
 Github es un portal creado para alojar código de aplicaciones. 
 
-El portal utiliza el control de versiones Git de froma que el desarrolador pueda subir nuevas versiones del código sin perder las anteriores y con la posibilidad de retroceder a versiones anteriores.
+El portal utiliza el control de versiones Git de froma que el desarrolLador pueda subir nuevas versiones del código sin perder las anteriores y con la posibilidad de retroceder a versiones antiguas.
 
 El sistema esta diseñado para ser una plataforma de desarrollo colaborativa.
 
