@@ -1,9 +1,6 @@
-SourceTree es una interfaz gráfica para manejar repositorios **Git*.
+**SourceTree** es una interfaz gráfica para manejar repositorios **Git**.
 
 Existe una versión para windows que puede descargarse desde  http://www.sourcetreeapp.com/
-
-*
-
 
 
 Para enlazarlo con **Github** procederemos de la siguiente forma.
@@ -30,7 +27,7 @@ Para finalizar, clickamos el boton **Clone**
 
 ![](Imagenes/GitSourcetree/SourceTreeClone_2.jpg)
 
-Ya está **SourceTree** enlazado con el repositorio pruieba de **GitHub**
+Ya está **SourceTree** enlazado con el repositorio prueba de **GitHub**
 
 ![](Imagenes/GitSourcetree/SourcetreeRepositorio.jpg)
 
@@ -51,7 +48,7 @@ Pulsamos **Commit** y se inicia el proceso de actualización de **Github**
 
 ![](Imagenes/GitSourcetree/ActualizaRepositorio_2.jpg)
 
-Ahora la ventana **File Status** qyeda en blanco puesto que no hay diferencias entre Github y el repositorio local.
+Ahora la ventana **File Status** queda en blanco puesto que no hay diferencias entre Github y el repositorio local.
 
 Si vamos a la ventana **History** veremos el historico de actualizaciones del repositorio con todos los cambios en los ficheros actualizados
 
@@ -78,3 +75,4 @@ build/esp8266.esp8266.nodemcuv2/Pir.ino.map
 
 Con este fichero se ignoran todos los ficheros con las extensiones detalladas y ademas los ficheros resultados de la compilación en unos directorios determinados
 
+El fichero readm contiene el texto que aparecera en  la pagina principal cuando accedamos al repositorio en **Github**.

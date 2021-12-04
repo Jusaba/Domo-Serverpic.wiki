@@ -36,5 +36,5 @@ Por último, tenemos que decir  a **SorcTree** que debe utilizar SSH para comuni
 
 ![](Imagenes/GitSourcetree/SourceTreeSSHClient.jpg)
 
-Con esto ya tenemso establecido la consxión SSH entre **SourceTree** y **Github**
-y pasamos a crtear y sincronizar nuestro primer repositorio.
+Con esto ya tenemos establecido la consxión SSH entre **SourceTree** y **Github**
+y pasamos a crear y sincronizar nuestro primer repositorio.
