@@ -44,6 +44,27 @@ En la siguiente figura se presenta un sistema multiservidor con atendiendo a var
 Como en V0. la funcionalidad más importante es  **mensaje** pero hay otras que son muy interesantes y muy prácticas.
 En la siguiente tabla se describen las distintas funcionalidades de V1, algunas son evidentes y otras no se pueden entender sin conocer como funcionan los dispositivos. Cuando se trate el tema de los dispositivos se explicarán y se entenderán esas funcionalidades.
 
+## Comandos Genericos del Servidor
+```
+- firmwares
+	Lista los firmwares registrados para cada uno de los dispositivos
+
+- usuarios
+	El Servidor devuelve un listado con todos los dispositivos conectados a el.
+	El formato de la información es el siguiente:
+			
+			cliente-:-servidor-:-fecha-:-UC-:-VF -:-UV-:-AD-:-TD
+
+			cliente.- Nombre del usuario
+			servidor.- Servidor dobnde está conectado este cliente 
+			fecha.- Fecha y hora a la que se proporciona la informacion
+			UC.- Ultimo comando tramitado por el cliente
+			VF.- Número de versión de firmware del cliente
+			UV.- Ultimo valor enviado/recibido por/del cliente
+			AD.- Nombre del cliente push/telegram al que notificar el aviso desconexión
+			TD.- Tipo de dispositivo para HomeKit
+
+```
 ```
 broadcast.- Envia un texto a todos los clientes
 
