@@ -44,7 +44,7 @@ En la siguiente figura se presenta un sistema multiservidor con atendiendo a var
 Como en V0. la funcionalidad más importante es  **mensaje** pero hay otras que son muy interesantes y muy prácticas.
 En la siguiente tabla se describen las distintas funcionalidades de V1, algunas son evidentes y otras no se pueden entender sin conocer como funcionan los dispositivos. Cuando se trate el tema de los dispositivos se explicarán y se entenderán esas funcionalidades.
 
-## Comandos Genericos del Servidor
+### Comandos Genericos del Servidor
 ```
 - firmwares
 	Lista los firmwares registrados para cada uno de los dispositivos
@@ -65,7 +65,8 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 			TD.- Tipo de dispositivo para HomeKit
 
 - servidores
-	El Servidor devuelve un listado con los servidores conectados al ‘mundo’ al que pertenece el usuario que lo solicita.
+	El Servidor devuelve un listado con los servidores conectados al ‘mundo’ al que pertenece el usuario 
+	que lo solicita.
 	El formato de la información es el siguiente:
 
 			servidor-:-IP-:CC -:-fecha-:-VF
@@ -78,8 +79,8 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 
 - avisodesconexion
 	Habilita a un dispositivo para enviar avisos push o telegram de desconexion/conexión del dispotivo
-	Cuando el dispositivo está habilitado, el servidor mandará un aviso Push/Telegram cuando se desconecte o reconcete 
-	al mundo que pertenece
+	Cuando el dispositivo está habilitado, el servidor mandará un aviso Push/Telegram cuando se desconecte 
+	o reconecte al 'mundo' que pertenece
 
 			avisodesconexion-:-<Dispositivo>-:-<on/off>-:-<CP/CT>
 
@@ -88,6 +89,55 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 			CP/CT.-	Cliente Push/Telegram al que notificar la conexión/desconexion 
 
 ```
+### Comandos Genericos del Servidor
+Relación de comandos genéricos para  los usuarios/dispositivos
+Los dispositivos, cuando se conectan se comportan como un usuario más del sistema por lo que, cuando en estos 
+comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usuarios se encuentran los dispositivos.
+
+```
+- mensaje
+
+	mensaje-:-<Usuario>-:-<Texto Mensaje>
+
+	Manda al usuario <Usuario> el texto <Texto Mnesaje>
+
+		Usuario Julian manda      mensaje-:-Pepe-:-Hola
+		Usuario Pepe recibe       Julian-:-Hola
+
+- broadcast
+
+	broadcast-:<Texto Mensaje>  
+
+	Manda a todos os usuarios conectados al servidor el texto <Texto Mnesaje>
+
+- Info	
+
+	Manda un broadcast con el texto #Info
+	Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del dispositivo
+	La información que transmite el dispositivo se detalla en la librería Serverpic
+
+- Latido
+
+	El Servidor devuelve Ok al dispositivo que le manda el texto Latido
+	Sirve m para mantener la conexión con el servidor pues, tras 4 minutos sin actividad de un dispositivo, el servidor 
+	cierra el socket y lo elimina de la lista activa
+	Existe la opcion de enviar 
+
+		Latido-:-<Version firmware>
+
+	El servidor memorizará la versión de firmware <Version firmware> para ese dispositivo
+
+- exit
+
+	El servidor cierra el socket del cliente que lo envia y lo elimina de la lista de usuarios activos
+
+- buzon
+
+	El servidor remite al dispositivo que lo solicita el ultimo mensaje que se le envio cuando estaba desconectado
+
+
+```
+
 ```
 broadcast.- Envia un texto a todos los clientes
 
