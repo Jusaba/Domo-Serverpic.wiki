@@ -64,6 +64,29 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 			AD.- Nombre del cliente push/telegram al que notificar el aviso desconexión
 			TD.- Tipo de dispositivo para HomeKit
 
+- servidores
+	El Servidor devuelve un listado con los servidores conectados al ‘mundo’ al que pertenece el usuario que lo solicita.
+	El formato de la información es el siguiente:
+
+			servidor-:-IP-:CC -:-fecha-:-VF
+
+			servidor.- Nombre del servidor
+			IP.- Dirección IP del servidor
+			CC.- Número de clientes conectados a ese servidor
+			fecha.- Fecha y hora a la que se proporciona la informacion
+			VF.- Versión de firmware del servidor 
+
+- avisodesconexion
+	Habilita a un dispositivo para enviar avisos push o telegram de desconexion/conexión del dispotivo
+	Cuando el dispositivo está habilitado, el servidor mandará un aviso Push/Telegram cuando se desconecte o reconcete 
+	al mundo que pertenece
+
+			avisodesconexion-:-<Dispositivo>-:-<on/off>-:-<CP/CT>
+
+			Dispositivo.- Nombre del cliente al que se le desea implementar el servicio
+			On/off.- Habilita/deshabilita el servicio para este cliente
+			CP/CT.-	Cliente Push/Telegram al que notificar la conexión/desconexion 
+
 ```
 ```
 broadcast.- Envia un texto a todos los clientes
