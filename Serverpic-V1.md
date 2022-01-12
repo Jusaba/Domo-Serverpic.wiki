@@ -46,7 +46,8 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 
 * 1. [Comandos Genericos del Servidor](#id1)
-* 2. [Comandos Genericos del Cliente](#id2)
+* 2. [Comandos Genericos del Cliente][v1Lista]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id3
+
 * 3. [Listas](#id3)
 * 4. [Push](#id4)
 * 5. [Variable](#id5)
@@ -99,7 +100,8 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 - info	
 
 	Manda un broadcast con el texto #Info
-	Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del dispositivo
+	Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del 
+	dispositivo
 	La información que transmite el dispositivo se detalla en la librería Serverpic
 
 
@@ -135,8 +137,8 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 - Latido
 
 	El Servidor devuelve Ok al dispositivo que le manda el texto Latido
-	Sirve m para mantener la conexión con el servidor pues, tras 4 minutos sin actividad de un dispositivo, el servidor 
-	cierra el socket y lo elimina de la lista activa
+	Sirve m para mantener la conexión con el servidor pues, tras 4 minutos sin actividad de un dispositivo, el 
+	servidor cierra el socket y lo elimina de la lista activa
 	Existe la opcion de enviar 
 
 		Latido-:-Version firmware
@@ -149,7 +151,8 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 
 - buzon
 
-	El servidor remite al dispositivo que lo solicita el ultimo mensaje que se le envio cuando estaba desconectado
+	El servidor remite al dispositivo que lo solicita el ultimo mensaje que se le envio cuando estaba 
+	desconectado
 
 - nombre
 
@@ -193,7 +196,7 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
 		Titulo.- Titulo de la notificación
 		Mensaje.- Cuerpo del mensaje de la notificación
-		Sonido.- Sonido que emitirá el aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
+		Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
 
 - createpush
 	
@@ -205,7 +208,7 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 		Token.-	Parametro proporcionado por Pushover en la suscripción
 		KEY.- Parametro proporcionado por Pushover al crear una aplicación
 		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
-		Sonido.- Sonido que emitirá el aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
+		Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
 
 - sendpush
 	
@@ -275,13 +278,7 @@ datos son propios de cada dispositivo
 
 	El servidor devuelve un listado con todas las variables almacenadas para este usuario
 
- 		   show .- Visualiza variables almacenadas para el dispositivo que lo pide
-  	  	   show-:-Dispositivo .- Visualiza variable almacenadas para el cliente
-								registrado con el nombre Dispositivo    
-  	  	   showall .- El servidor devuelve un JSON con todos los ususarios que tienen 
-                             variables almacenadas
-
-Para poder gestionar las variables de un dispositivo desde un cliente terminal se crean lso siguentes comandos
+Para poder gestionar las variables de un dispositivo desde un cliente terminal se crean los siguentes comandos
 
 - delete
 
@@ -295,6 +292,11 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 - deleteall
 
 	Borra todas las variables de un dispositivo
+
+		deleteall-:-Dispositivo
+
+			Dispositivo.- Nombre del dispositivo del que se quieren borrar todas las variable
+
 
 - show
 
@@ -346,34 +348,63 @@ Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidade
 Las facilidades disponibles son las siguientes:
 
 ``` 
-picserver.jusaba.es:1302/upload.html.- Formulario para subir un firmware de dispositivo. 
+- upload
 
-		El firmware debe denominarse con el formato NombreIno_VersionIno.bin,
-                por ejemplo SonOffS20_92.bin.
+	Cargar en el servidor un nuevo firmware de dispositivo. El servidor, ordenará a todos
+	los dispositivos que usen ese firmware la carga de la nueva versión
+
+				mundo.jusaba.es:puerto/upload.html 
+
+				mundo.jusaba.es .- Cualquier mundo de serverpic
+				puerto .- Puerto web del mundo elegido 
+						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+		Para que la telecarga funcione correctamente, el firmware debe denominarse con el formato 
+		NombreIno_VersionIno.bin, por ejemplo SonOffS20_92.bin.
+
 		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware 
-                con el nombre del nuevo firmware y todos lo dispositivos con ese software se 
-                actualizarán a la nueva versión.
-    
-picserver.jusaba.es:1302/estado.- Dibuja un grafico con la red de servidores y los dispositivos 
-                                  conectados.
+        con el nombre del nuevo firmware y todos lo dispositivos con ese software se 
+        actualizarán a la nueva versión.
+- dispositivos
 
-picserver.jusaba.es:1302/dispositivos/.- Se recibe un JSON con información de los dispositivos 
-                                         conectados.
-		La estructura de la información de cada usuario es la siguiente
+	El Servidor manda un JSON con información de los dispositivos conectados
+			
+			mundo.jusaba.es:puerto/dispositivos/
+
+				mundo.jusaba.es .- Cualquier mundo de serverpic
+				puerto .- Puerto web del mundo elegido 
+						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+
+	La estructura de la información de cada usuario es la siguiente
 				{
 					"dateTime": "2020-03-17T19:59:16.223+0000",
 					"user": "sonoff2",
-					"hostname": "salmeo_com",
+					"hostname": "jusaba_com",
 					"ultimoValor": "Off",
 					"lastCommand": "Latido",
 					"version": "92"
 				}
-		Como alternativa, si se el solicita un solo cliente, se obtendrán los datos 
-                solo de ese cliente.
-				http://picserver.jusaba.es:1302/dispositivos/sonoff2   
+	No es necesario describir cada uno de los campos por ser evidente
 
-picservertest.jusaba.es:2001/usuario/<Destinatario>?mensaje=Orden.- Manda el mensaje <orden> 
-                                                                    al <Destinatario>
+	Como alternativa, si se el solicita un solo cliente, se obtendrán los datos 
+    solo de ese cliente.
+	
+				mundo.jusaba.es:puerto/dispositivos/Nombre Dispositivo   
+
+			Nombre Dispositivo.- Nombre del dispositivo del que se quiere recibir el JSON
+
+- usuario
+
+	Manda un mensaje a un dispositivo, equivale a la orden tradicional de mensaje 
+	Se utiliza para enviar ordenes desde una pagina html
+
+		mundo.jusaba.es:puerto/usuario/<Destinatario>?mensaje=<Orden>
+
+				mundo.jusaba.es .- Cualquier mundo de serverpic
+				puerto .- Puerto web del mundo elegido 
+						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+				Destinatario .- Dispositivo/Cliente al que se le quiere enviar el mensaje
+				Orden .- COntenido del mensaje que se desea enviar
+
 ```
 ## Instalación de Serverpic V1 🛠️ <a name="id4"></a>
 
