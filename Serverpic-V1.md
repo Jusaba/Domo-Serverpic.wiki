@@ -47,9 +47,11 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 ### Comandos Genericos del Servidor
 ```
 - firmwares
+
 	Lista los firmwares registrados para cada uno de los dispositivos
 
 - usuarios
+
 	El Servidor devuelve un listado con todos los dispositivos conectados a el.
 	El formato de la información es el siguiente:
 			
@@ -65,6 +67,7 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 			TD.- Tipo de dispositivo para HomeKit
 
 - servidores
+
 	El Servidor devuelve un listado con los servidores conectados al ‘mundo’ al que pertenece el usuario 
 	que lo solicita.
 	El formato de la información es el siguiente:
@@ -77,19 +80,34 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 			fecha.- Fecha y hora a la que se proporciona la informacion
 			VF.- Versión de firmware del servidor 
 
+- broadcast
+
+	broadcast-:<Texto Mensaje>  
+
+	Manda a todos os usuarios conectados al servidor el texto <Texto Mnesaje>
+
+- info	
+
+	Manda un broadcast con el texto #Info
+	Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del dispositivo
+	La información que transmite el dispositivo se detalla en la librería Serverpic
+
+
 - avisodesconexion
+
 	Habilita a un dispositivo para enviar avisos push o telegram de desconexion/conexión del dispotivo
 	Cuando el dispositivo está habilitado, el servidor mandará un aviso Push/Telegram cuando se desconecte 
 	o reconecte al 'mundo' que pertenece
 
-			avisodesconexion-:-<Dispositivo>-:-<on/off>-:-<CP/CT>
+			avisodesconexion-:-Dispositivo-:-on/off-:-CP/CT
 
 			Dispositivo.- Nombre del cliente al que se le desea implementar el servicio
 			On/off.- Habilita/deshabilita el servicio para este cliente
 			CP/CT.-	Cliente Push/Telegram al que notificar la conexión/desconexion 
 
 ```
-### Comandos Genericos del Servidor
+
+### Comandos Genericos del Cliente
 Relación de comandos genéricos para  los usuarios/dispositivos
 Los dispositivos, cuando se conectan se comportan como un usuario más del sistema por lo que, cuando en estos 
 comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usuarios se encuentran los dispositivos.
@@ -97,24 +115,12 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 ```
 - mensaje
 
-	mensaje-:-<Usuario>-:-<Texto Mensaje>
+	mensaje-:-Usuario-:-Texto Mensaje
 
-	Manda al usuario <Usuario> el texto <Texto Mnesaje>
+	Manda al usuario 'Usuario' el texto 'Texto Mnesaje'
 
 		Usuario Julian manda      mensaje-:-Pepe-:-Hola
 		Usuario Pepe recibe       Julian-:-Hola
-
-- broadcast
-
-	broadcast-:<Texto Mensaje>  
-
-	Manda a todos os usuarios conectados al servidor el texto <Texto Mnesaje>
-
-- Info	
-
-	Manda un broadcast con el texto #Info
-	Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del dispositivo
-	La información que transmite el dispositivo se detalla en la librería Serverpic
 
 - Latido
 
@@ -123,9 +129,9 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 	cierra el socket y lo elimina de la lista activa
 	Existe la opcion de enviar 
 
-		Latido-:-<Version firmware>
+		Latido-:-Version firmware
 
-	El servidor memorizará la versión de firmware <Version firmware> para ese dispositivo
+	El servidor memorizará la versión de firmware 'Version firmware' para ese dispositivo
 
 - exit
 
@@ -135,77 +141,93 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 
 	El servidor remite al dispositivo que lo solicita el ultimo mensaje que se le envio cuando estaba desconectado
 
+- nombre
 
+	Devuelve el nombre del servidor al que esta conectado el dispositivo  
 ```
 
-```
-broadcast.- Envia un texto a todos los clientes
+### Listas
+Las listas se utilizan para agrupar varios clientes/dispositivos como un solo dispositivo
+A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquier comando mandado a la lista
+se envia a todos los componentes de la misma
 
-		  	broadcast-:-Hola
-                  
-firmwares.- Devuelve un listado de los ultimos firmwares instalados en los dipositivos 
+```
+- lista.
+
+	Crea lista de broadcast de dispositivos
+
+  	  	Opciones:
+
+  	  	    lista-:-anadir-:-Nombre Lista-:-Nombre Usuario .- Añade un usuario a la lista
+    	    lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario .- Borra un usuario de la lista
+    	    lista-:-info .- Devuleve relación de listas creadas
+            lista-:-eliminar-:-Nombre Lista .- Elimina una lista
+```
+
+### Push
+Comandos para el servicio de alertas Push.
+Para utilizar este servicio es necesario tener una cuanta Pushover, más información en la  [web oficial de Pushover](https://pushover.net/)
+
+```
+- push
 	
-  		  	firmwares
- 
-  	  	Esta funcionalidad aprovecha la información que proporcionan los dispositivos  
-  	  	sobre el firmware que tienen instalado
-              
-info.- Envia un broadcast de #Info. 
+	Manda un pushover
   
-			info
-               
-  	  	Los dispositivos, cuando reciben la orden #info, responden con información  
-  	  	particular del mismo
-              
-Latido.- El Servidor devuelve Ok cuando un dispositivo le manda Latido
-  
-  	  	Opciones
-  	  	   Latido
-    	   	   Latido-:-vFirmware.- Manda al servidor la versión de firmware instalada
-
-lista.- Crea lista de broadcast de dispositivos
-
-  	  	Opciones
-  	  	   lista-:-anadir-:-Nombre Lista-:-Nombre Usuario.- Añade un usuario a la 
-                                                                    lista
-    	           lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario.- Borra un usuario de la 
-                                                                      lista
-    	           lista-:-info	.- Devuleve relación de listas creadas
-                   lista-:-eliminar-:-Nombre Lista.- Elimina una lista
-                    
-mensaje.-Envia un mensaje a un cliente. El cliente recibe el texto del mensaje precedido por el
-	 remitente
-              
-		   Julian manda      mensaje-:-Pepe-:-Hola
-		   Pepe recibe       Julian-:-Hola
-          
-nombre.- Devuelve el nombre del servidor al que esta conectado el dispositivo         
-  
-push.- Manda un pushover
-  
-		push-:-<Token>-:-<KEY>-:-<Dispositivo>-:-Titulo-:-Mensaje-:-<Sonido>
+			push-:-Token-:-KEY-:-Dispositivo-:-Titulo-:-Mensaje-:-Sonido
               
   	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
   	  	a teléfonos, tablets, ....
-  	  	TOKEN y KEY son parametros que te proporciona la aplicación cuando te
-  	  	suscribes  
-            
-createpush.- Crea un cliente push en el servidor
+		
+		Token.-	Parametro proporcionado por Pushover en la suscripción
+		KEY.- Parametro proporcionado por Pushover al crear una aplicación
+		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
+		Titulo.- Titulo de la notificación
+		Mensaje.- Cuerpo del mensaje de la notificación
+		Sonido.- Sonido que emitirá el aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
 
-		createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
+- createpush
+	
+	Crea un cliente push en el servidor
 
-                Nombre cliente es el nombre con el que se registrara el cliente push, Token y Key son 
-                parametros que proporciona la aplicación push, dispositivo es el nombre con el que el 
-                telefono o tablet se ha dado de alta en pushover y sonido es el sonido de aviso que se desea.
+			createpush-:-Nombre cliente-:-Token-:-KEY-:-Dispositivo-:-Sonido
 
-pushall.- Lista todos los clientes push creados en el servidor
-delpush.- Borra un cliente push del servidor
+		Nombre cliente.- Nombre que se le quiere asignar en el servidor al cliente push
+		Token.-	Parametro proporcionado por Pushover en la suscripción
+		KEY.- Parametro proporcionado por Pushover al crear una aplicación
+		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
+		Sonido.- Sonido que emitirá el aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
+
+- sendpush
+	
+	Manda una alerta push a un cliente registrado en el servidor
+
+			sendpush-:-Nombre cliente-:-Titulo-:-Cuerpo Mensaje
+
+		Nombre cliente.- Nombre del cliete push registrado en el servidor
+		Titulo.- Titulo de la notificación
+		Mensaje.- Cuerpo del mensaje de la notificación
+
+- delpush
+
+	Borra un cliente push del servidor
 
 		delpush-:-<Nombre cliente>
 
-sendpush.- Manda una alerta push a un cliente
+	Nombre cliente.- Nombre del cliente push registrado en el servidor que se desea borrar
 
-		sendpush-:-<Nombre cliente>-:-<Titulo Mensaje>-:-<Cuerpo Mensaje>
+- pushall
+	
+	Lista todos los clientes push creados en el servidor
+
+```
+
+
+```
+          
+       
+  
+
+
 
 servidores.-Devuelve una lista de los servidores en red con el numero de clientes conectados 
 	    a cada uno de ellos y la versión del servidor
