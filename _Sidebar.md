@@ -14,6 +14,7 @@
 			* [Push][v1Push]
 			* [Variables][v1Variables]
 			* [Comando][v1Comando]
+			* [Html][v1html]
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
@@ -45,6 +46,7 @@
 [v1Push]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id4
 [v1Variables]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id5
 [v1Comando]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id6
+[v1html]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id7
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
 [ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity

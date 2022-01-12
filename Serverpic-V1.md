@@ -341,11 +341,12 @@ Comando se utiliza para crear una lista de comandos que se ejecutaran de forma s
 ```
 
 
-
+### Html<a name="id7"></a>
 
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
 
 Las facilidades disponibles son las siguientes:
+
 
 ``` 
 - upload
@@ -364,6 +365,7 @@ Las facilidades disponibles son las siguientes:
 		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware 
         con el nombre del nuevo firmware y todos lo dispositivos con ese software se 
         actualizarán a la nueva versión.
+
 - dispositivos
 
 	El Servidor manda un JSON con información de los dispositivos conectados
@@ -385,19 +387,19 @@ Las facilidades disponibles son las siguientes:
 				}
 	No es necesario describir cada uno de los campos por ser evidente
 
-	Como alternativa, si se el solicita un solo cliente, se obtendrán los datos 
-    solo de ese cliente.
+	Como alternativa, si se el solicita un solo cliente, se obtendrán los datos solo de ese 
+	cliente.
 	
-				mundo.jusaba.es:puerto/dispositivos/Nombre Dispositivo   
+			mundo.jusaba.es:puerto/dispositivos/Nombre Dispositivo   
 
-			Nombre Dispositivo.- Nombre del dispositivo del que se quiere recibir el JSON
+				Nombre Dispositivo.- Nombre del dispositivo del que se quiere recibir el JSON
 
 - usuario
 
 	Manda un mensaje a un dispositivo, equivale a la orden tradicional de mensaje 
 	Se utiliza para enviar ordenes desde una pagina html
 
-		mundo.jusaba.es:puerto/usuario/<Destinatario>?mensaje=<Orden>
+			mundo.jusaba.es:puerto/usuario/<Destinatario>?mensaje=<Orden>
 
 				mundo.jusaba.es .- Cualquier mundo de serverpic
 				puerto .- Puerto web del mundo elegido 
