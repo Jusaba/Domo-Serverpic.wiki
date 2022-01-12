@@ -7,7 +7,7 @@
 			* [Manual][V0InstalacionManual]
 			* [Automática][V0InstalacionAutomatica]
 	* [V1][V1]
-		*Facilidades
+		* Facilidades
 			* [Comandos Genericos Servidor][v1ComandosGenericosServidor]
 
 * [Dispositivos][Dispositivos]
