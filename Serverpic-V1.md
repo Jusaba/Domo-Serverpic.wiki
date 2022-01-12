@@ -354,17 +354,17 @@ Las facilidades disponibles son las siguientes:
 	Cargar en el servidor un nuevo firmware de dispositivo. El servidor, ordenará a todos
 	los dispositivos que usen ese firmware la carga de la nueva versión
 
-				mundo.jusaba.es:puerto/upload.html 
+			mundo.jusaba.es:puerto/upload.html 
 
 				mundo.jusaba.es .- Cualquier mundo de serverpic
 				puerto .- Puerto web del mundo elegido 
-						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+				( el Puerto web es el puerto de serverpic + 1 ) 	
+		
 		Para que la telecarga funcione correctamente, el firmware debe denominarse con el formato 
 		NombreIno_VersionIno.bin, por ejemplo SonOffS20_92.bin.
 
-		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware 
-        con el nombre del nuevo firmware y todos lo dispositivos con ese software se 
-        actualizarán a la nueva versión.
+		Cuando Serverpic recibe esto, manda un broadcast de actualización de firmware con el nombre
+		del nuevo firmware y todos lo dispositivos con ese software se actualizarán a la nueva versión.
 
 - dispositivos
 
@@ -374,7 +374,7 @@ Las facilidades disponibles son las siguientes:
 
 				mundo.jusaba.es .- Cualquier mundo de serverpic
 				puerto .- Puerto web del mundo elegido 
-						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+				( el Puerto web es el puerto de serverpic + 1 ) 	
 
 	La estructura de la información de cada usuario es la siguiente
 				{
@@ -390,7 +390,7 @@ Las facilidades disponibles son las siguientes:
 	Como alternativa, si se el solicita un solo cliente, se obtendrán los datos solo de ese 
 	cliente.
 	
-			mundo.jusaba.es:puerto/dispositivos/Nombre Dispositivo   
+			mundo.jusaba.es:puerto/dispositivos/<Nombre Dispositivo>   
 
 				Nombre Dispositivo.- Nombre del dispositivo del que se quiere recibir el JSON
 
