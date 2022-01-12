@@ -1,5 +1,3 @@
-![](Imagenes/Captura_1.jpg)
-![](Imagenes/Captura_2.jpg)
 
 ## En este apartado  seva a tratar la última versión de Serverpic.
 
@@ -40,11 +38,16 @@ En la siguiente figura se presenta un sistema multiservidor con atendiendo a var
 
 
 
-## Funcionalidades de Serverpic V1 📋 <a name="id3"></a>
+## Funcionalidades de Serverpic V1 📋 
 Como en V0. la funcionalidad más importante es  **mensaje** pero hay otras que son muy interesantes y muy prácticas.
 En la siguiente tabla se describen las distintas funcionalidades de V1, algunas son evidentes y otras no se pueden entender sin conocer como funcionan los dispositivos. Cuando se trate el tema de los dispositivos se explicarán y se entenderán esas funcionalidades.
 
-### Comandos Genericos del Servidor
+Como existen bastantes comandos, se distribuyen en los siguientes bloques:
+
+	* 1. [Comandos Genericos del Servidor](#id1)
+	
+
+### Comandos Genericos del Servidor<a name="id1"></a>
 ```
 - firmwares
 
@@ -107,7 +110,7 @@ En la siguiente tabla se describen las distintas funcionalidades de V1, algunas 
 
 ```
 
-### Comandos Genericos del Cliente
+### Comandos Genericos del Cliente<a name="id2"></a>
 Relación de comandos genéricos para  los usuarios/dispositivos
 Los dispositivos, cuando se conectan se comportan como un usuario más del sistema por lo que, cuando en estos 
 comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usuarios se encuentran los dispositivos.
@@ -146,25 +149,25 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 	Devuelve el nombre del servidor al que esta conectado el dispositivo  
 ```
 
-### Listas
+### Listas<a name="id3"></a>
 Las listas se utilizan para agrupar varios clientes/dispositivos como un solo dispositivo
 A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquier comando mandado a la lista
 se envia a todos los componentes de la misma
 
 ```
-- lista.
+- lista
 
 	Crea lista de broadcast de dispositivos
 
   	  	Opciones:
 
-  	  	    lista-:-anadir-:-Nombre Lista-:-Nombre Usuario .- Añade un usuario a la lista
-    	    lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario .- Borra un usuario de la lista
-    	    lista-:-info .- Devuleve relación de listas creadas
-            lista-:-eliminar-:-Nombre Lista .- Elimina una lista
+			lista-:-anadir-:-Nombre Lista-:-Nombre Usuario .- Añade un usuario a la lista
+			lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario .- Borra un usuario de la lista
+			lista-:-info .- Devuleve relación de listas creadas
+			lista-:-eliminar-:-Nombre Lista .- Elimina una lista
 ```
 
-### Push
+### Push<a name="id4"></a>
 Comandos para el servicio de alertas Push.
 Para utilizar este servicio es necesario tener una cuanta Pushover, más información en la  [web oficial de Pushover](https://pushover.net/)
 
@@ -221,88 +224,114 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 
 ```
 
+### Variables<a name="id5"></a>
+
+Los dispositivos tienen la posibilidad de almacenar datos en variables en el servidor
+Cada dispositivo tiene sus variables, aunque dos dispositivos usen el mismo nombre para una variable
+estas son exclusivas para cada dispositivo, como ejemplo, los dispositivos tienen la posibilidad de guardar
+estadisticas de funcionamiento en unas variables cuyos nombres se repiten en cada dispositivo pero los
+datos son propios de cada dispositivo
 
 ```
-          
-       
-  
 
+- save
 
+	Guarda una variable en el servidor para el uso del dispositivo
 
-servidores.-Devuelve una lista de los servidores en red con el numero de clientes conectados 
-	    a cada uno de ellos y la versión del servidor
-              
-			servidores
-							
-	    El formato de la información recibida es el siguiente
-              
-              nombre_servidor-:-IP-:-clientes_conectados-:-fecha-hora-:-version_seervidor
-                  
-usuarios.- Devuelve una lista de todos los clientes conectados indicando a que servidor 
-	   esta conectado cada uno de ellos  
-
-			usuarios
-
-	   El formato de la información recibida esel siguiente
-              
-              cliente-:-servidor-:-fecha hora-:-ultimo_comando-:-version_cliente-:-ultimo_valor-:-
-              aviso desconexion-:-tipo dispositivo
-
-                         aviso desconexion.- Cliente push al que se le envia aviso de desconexion/reconexion
-                         tipo dispositivo.- Tipo de dispositivo dentro de HomeKit  
-                
-save.- Guarda una variable en el servidor para el uso del dispositivo
+		Ejemplo:
 
 			save-:-temperatura-:-22
         
        Para el usuario que lo manda, el servidor crea una variable llamada
        temperatura y le asigna el valor 22
         
-load.- Recupera una variable almacenada en el servidor
+- load
+	
+	Recupera una variable almacenada en el servidor
+
+		Ejemplo:
 
 			load-:-temepratura
               
 	El servidor recupera el contenido de temperatura almacenada para este
 	dispositivo y se lo envia
         
-delete.- Borra una variable creada por el dispositivo
+- delete
+
+	Borra una variable creada por el dispositivo
+
+		Ejemplo:
 
 			delete-:-temperatura
               
-show.- El servidor devuelve un listado con todas las variables almacenadas para
-este usuario
+- show
 
-  	  	Opciones
-		   show.- Visualiza variables almacenadas para el dispositivo que lo pide
-  	  	   show-:-Dispositivo.- Visualiza variable almacenadas para el cliente
-					registrado con el nombre Dispositivo    
-  	  	   showall.- El servidor devuelve un JSON con todos los ususarios que tienen 
-                             variables almacenaas
+	El servidor devuelve un listado con todas las variables almacenadas para este usuario
 
-exit.- El servidor cierra el socket del dispositivo y lo quita de la lista de usuarios
+ 		   show .- Visualiza variables almacenadas para el dispositivo que lo pide
+  	  	   show-:-Dispositivo .- Visualiza variable almacenadas para el cliente
+								registrado con el nombre Dispositivo    
+  	  	   showall .- El servidor devuelve un JSON con todos los ususarios que tienen 
+                             variables almacenadas
 
-buzon.- El servidor remite al dispositivo el ultimo mensaje que se le envió cuando estaba desconectado  			 
-        del servidor
+Para poder gestionar las variables de un dispositivo desde un cliente terminal se crean lso siguentes comandos
 
-avisodesconexion.- Manda un aviso a un cliente push de desconexion/reconexion al servidor de un dispositivo 
+- delete
 
-                   avisodesconexion-:-<Dispositivo>-:-<on/off>-:-<Cliente Push>
+	Borra una variable de un dispositivo
 
-                   Con on, Cuando el servidor detecta que <Dispositivo> se ha desconectado ( a los 4 m mas o menos ), envía un aviso Push
-                   a <Cliente Push> para advertir de la desconexión, igualmente, cuando el dispositivo se reconecta manda aviso de reconexión.
-                   Con off, se anula el aviso
+		delete-:-Dispositivo-:-Nombre variable
 
-                   con el comando usuarios se obsesrve a que Cliente Push envía el aviso cada usuario. 
+			Dispositivo.- Nombre del dispositivo del que se quiere borrar la variable
+			Nombre Variable.- Nombre de la variable que se desea borrar
 
+- deleteall
+
+	Borra todas las variables de un dispositivo
+
+- show
+
+	Visualiza todas las variables de un dispositivo
+
+		show-:-Dispositivo
+
+			Dispositivo.- Nombre del dispositivo del que se quiere visualizar las variables
+
+- showall
+
+	Visualiza todas las variables de todos los dispositivos
 
 ```
-![](Imagenes/V1Lista.jpg)
-![](Imagenes/V1GenericoServidor.jpg)
-![](Imagenes/V1GenericoUsuarios_1.jpg)
-![](Imagenes/V1GenericoUsuarios_2.jpg)
-![](Imagenes/V1Comando.jpg)
-![](Imagenes/V1Variable.jpg)
-![](Imagenes/V1Push.jpg)
+
+### Comando<a name="id6"></a>
+Comando se utiliza para crear una lista de comandos que se ejecutaran de forma secuencial cuando se desee
+
+```
+	Comando
+
+		Opciones:
+			comando-:-add-:-Nombre Lista-:-comando1&comando2&..&comandoN .- Crea una lista de comandos 
+
+				Nombre Lista.- Nombre que se asigna a la lista de comandos
+				comando1.-  Comandos que integran la lista y que se ejecutarán en orden secuencial
+				comando2.-
+				    .
+					.
+				comandoN.-	
+
+			comando-:-delete-:-Nombre Lista .- Borra una lista de comandos
+
+				Nombre Lista.- Nombre de la lista de comandos que se desea borrar
+
+			comando-:-exec-:-Nombre Lista .- Ejecuta una lista de comandos
+
+				Nombre Lista.- Nombre de la lista de comandos que se desea borrar
+			
+			comando-:-show .- Visualiza la lista de comandos registrados en el servidor
+
+```
+
+
 
 
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
