@@ -7,6 +7,8 @@
 			* [Manual][V0InstalacionManual]
 			* [Automática][V0InstalacionAutomatica]
 	* [V1][V1]
+		*Facilidades
+			* [Comandos Genericos Servidor][v1ComandosGenericosServidor]
 
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
@@ -33,6 +35,7 @@
 [V0InstalacionManual]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual
 [V0InstalacionAutomatica]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica
 [v1]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1
+[v1ComandosGenericosServidor]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1.md#id1
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
 [ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
