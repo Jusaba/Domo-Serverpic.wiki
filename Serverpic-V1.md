@@ -46,11 +46,12 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 
 * 1. [Comandos Genericos del Servidor](#id1)
-* 2. [Comandos Genericos del Cliente][#id2]
+* 2. [Comandos Genericos del Cliente](#id2)
 * 3. [Listas](#id3)
 * 4. [Push](#id4)
 * 5. [Variable](#id5)
 * 6. [Comando](#id6)
+* 7. [HTML](#id7)
 
 
 

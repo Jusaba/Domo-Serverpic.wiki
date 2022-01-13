@@ -41,13 +41,6 @@
 [V0InstalacionAutomatica]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica
 [v1]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1
 [v1Facilidades]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id10
-[v1ComandosGenericosServidor]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id1
-[v1ComandosGenericosCliente]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id2
-[v1Lista]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id3
-[v1Push]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id4
-[v1Variables]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id5
-[v1Comando]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id6
-[v1html]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id7
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
 [ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
