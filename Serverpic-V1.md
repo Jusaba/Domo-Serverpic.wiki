@@ -38,7 +38,7 @@ En la siguiente figura se presenta un sistema multiservidor con atendiendo a var
 
 
 
-## Funcionalidades de Serverpic V1 📋 
+## Funcionalidades de Serverpic V1 📋<a name="id10"></a> 
 Como en V0. la funcionalidad más importante es  **mensaje** pero hay otras que son muy interesantes y muy prácticas.
 En la siguiente tabla se describen las distintas funcionalidades de V1, algunas son evidentes y otras no se pueden entender sin conocer como funcionan los dispositivos. Cuando se trate el tema de los dispositivos se explicarán y se entenderán esas funcionalidades.
 
@@ -46,8 +46,7 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 
 * 1. [Comandos Genericos del Servidor](#id1)
-* 2. [Comandos Genericos del Cliente][v1Lista]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id3
-
+* 2. [Comandos Genericos del Cliente][#id2]
 * 3. [Listas](#id3)
 * 4. [Push](#id4)
 * 5. [Variable](#id5)
@@ -111,7 +110,7 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 	Cuando el dispositivo está habilitado, el servidor mandará un aviso Push/Telegram cuando se desconecte 
 	o reconecte al 'mundo' que pertenece
 
-			avisodesconexion-:-Dispositivo-:-on/off-:-CP/CT
+			avisodesconexion-:-<Dispositivo>-:-<on/off>-:-<CP/CT>
 
 			Dispositivo.- Nombre del cliente al que se le desea implementar el servicio
 			On/off.- Habilita/deshabilita el servicio para este cliente
@@ -127,7 +126,7 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 ```
 - mensaje
 
-	mensaje-:-Usuario-:-Texto Mensaje
+	mensaje-:-<Usuario>-:-<Texto Mensaje>
 
 	Manda al usuario 'Usuario' el texto 'Texto Mnesaje'
 
@@ -141,7 +140,7 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 	servidor cierra el socket y lo elimina de la lista activa
 	Existe la opcion de enviar 
 
-		Latido-:-Version firmware
+		Latido-:-<Version firmware>
 
 	El servidor memorizará la versión de firmware 'Version firmware' para ese dispositivo
 
@@ -171,10 +170,10 @@ se envia a todos los componentes de la misma
 
   	  	Opciones:
 
-			lista-:-anadir-:-Nombre Lista-:-Nombre Usuario .- Añade un usuario a la lista
-			lista-:-eliminar-:-Nombre Lista-:-Nombre Usuario .- Borra un usuario de la lista
+			lista-:-anadir-:-<Nombre Lista>-:-<Nombre Usuario> .- Añade un usuario a la lista
+			lista-:-eliminar-:-<Nombre Lista>-:-<Nombre Usuario> .- Borra un usuario de la lista
 			lista-:-info .- Devuleve relación de listas creadas
-			lista-:-eliminar-:-Nombre Lista .- Elimina una lista
+			lista-:-eliminar-:-<Nombre Lista> .- Elimina una lista
 ```
 
 ### Push<a name="id4"></a>
@@ -186,7 +185,7 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 	
 	Manda un pushover
   
-			push-:-Token-:-KEY-:-Dispositivo-:-Titulo-:-Mensaje-:-Sonido
+			push-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Titulo>-:-<Mensaje>-:-<Sonido>
               
   	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
   	  	a teléfonos, tablets, ....
@@ -202,7 +201,7 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 	
 	Crea un cliente push en el servidor
 
-			createpush-:-Nombre cliente-:-Token-:-KEY-:-Dispositivo-:-Sonido
+			createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
 
 		Nombre cliente.- Nombre que se le quiere asignar en el servidor al cliente push
 		Token.-	Parametro proporcionado por Pushover en la suscripción
@@ -214,7 +213,7 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 	
 	Manda una alerta push a un cliente registrado en el servidor
 
-			sendpush-:-Nombre cliente-:-Titulo-:-Cuerpo Mensaje
+			sendpush-:-<Nombre cliente>-:-<Titulo>-:-<Cuerpo Mensaje>
 
 		Nombre cliente.- Nombre del cliete push registrado en el servidor
 		Titulo.- Titulo de la notificación
@@ -248,6 +247,11 @@ datos son propios de cada dispositivo
 
 	Guarda una variable en el servidor para el uso del dispositivo
 
+			save-:-<Nombre Variable>-:-<Valor>
+
+				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
+				Valor.- Valos que se le asigna a la variable
+
 		Ejemplo:
 
 			save-:-temperatura-:-22
@@ -259,6 +263,10 @@ datos son propios de cada dispositivo
 	
 	Recupera una variable almacenada en el servidor
 
+		load-:-<Nombre Variable>
+
+				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
+
 		Ejemplo:
 
 			load-:-temepratura
@@ -269,6 +277,11 @@ datos son propios de cada dispositivo
 - delete
 
 	Borra una variable creada por el dispositivo
+
+		delete:-<Nombre Variable>
+
+				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
+
 
 		Ejemplo:
 
@@ -284,7 +297,7 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 
 	Borra una variable de un dispositivo
 
-		delete-:-Dispositivo-:-Nombre variable
+		delete-:-<Dispositivo>-:-<Nombre variable>
 
 			Dispositivo.- Nombre del dispositivo del que se quiere borrar la variable
 			Nombre Variable.- Nombre de la variable que se desea borrar
@@ -293,7 +306,7 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 
 	Borra todas las variables de un dispositivo
 
-		deleteall-:-Dispositivo
+		deleteall-:-<Dispositivo>
 
 			Dispositivo.- Nombre del dispositivo del que se quieren borrar todas las variable
 
@@ -302,7 +315,7 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 
 	Visualiza todas las variables de un dispositivo
 
-		show-:-Dispositivo
+		show-:-<Dispositivo>
 
 			Dispositivo.- Nombre del dispositivo del que se quiere visualizar las variables
 
@@ -316,10 +329,13 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 Comando se utiliza para crear una lista de comandos que se ejecutaran de forma secuencial cuando se desee
 
 ```
-	Comando
+- Comando
 
 		Opciones:
-			comando-:-add-:-Nombre Lista-:-comando1&comando2&..&comandoN .- Crea una lista de comandos 
+		
+			comando-:-add-:-<Nombre Lista>-:-<comando1>&<comando2>&..&<comandoN> 
+			
+			Crea una lista de comandos 
 
 				Nombre Lista.- Nombre que se asigna a la lista de comandos
 				comando1.-  Comandos que integran la lista y que se ejecutarán en orden secuencial
@@ -328,15 +344,21 @@ Comando se utiliza para crear una lista de comandos que se ejecutaran de forma s
 					.
 				comandoN.-	
 
-			comando-:-delete-:-Nombre Lista .- Borra una lista de comandos
-
-				Nombre Lista.- Nombre de la lista de comandos que se desea borrar
-
-			comando-:-exec-:-Nombre Lista .- Ejecuta una lista de comandos
-
-				Nombre Lista.- Nombre de la lista de comandos que se desea borrar
+			comando-:-delete-:-<Nombre Lista>
 			
-			comando-:-show .- Visualiza la lista de comandos registrados en el servidor
+			Borra una lista de comandos
+
+				Nombre Lista.- Nombre de la lista de comandos que se desea borrar
+
+			comando-:-exec-:-<Nombre Lista>
+			
+			Ejecuta una lista de comandos
+
+				Nombre Lista.- Nombre de la lista de comandos que se desea ejecutar
+			
+			comando-:-show
+			
+			Visualiza la lista de comandos registrados en el servidor
 
 ```
 
