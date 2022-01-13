@@ -10,7 +10,7 @@
 		* [Principio de funcionamiento][v1PrincipioFuncionamiento]
 		* [Funcionalidades][v1Facilidades]
 		* [Instalación][v1Instalacion]
-		* [Ejecución][viEjecucion]
+		* [Ejecución][v1Ejecucion]
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
