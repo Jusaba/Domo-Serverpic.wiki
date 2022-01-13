@@ -13,7 +13,7 @@ Inicialmente, la instalación se hizo de esa forma, más tarde, utilizamos **Doc
 
 Al igual que en la descripción de la V0,  se deben describir las funcionalidades de la V1, como se instala y como arrancar el servidor, pero antes, haremos una breve descripción del funcionamiento en modo **multiservidor**
 
-## Principio de funcionamiento de Serverpic V1 en modo multiservidor <a name="id2"></a>
+## Principio de funcionamiento de Serverpic V1 en modo multiservidor <a name="id11"></a>
 
 La fiabilidad en este modo de funcionamiento es muy superior a la de la versión V0. Disponer de una red de servidores hace posible que la 'caída' de uno de ellos no afecte al servicio pero, ¿ como funciona el modo **multiservidor** ?
 
@@ -431,11 +431,11 @@ Las facilidades disponibles son las siguientes:
 				Orden .- COntenido del mensaje que se desea enviar
 
 ```
-## Instalación de Serverpic V1 🛠️ <a name="id4"></a>
+## Instalación de Serverpic V1 🛠️ <a name="id12"></a>
 
 Esta versión tiene más opciones de instalación que la V0. Como que puede funcionar con **Docker** o sin el, ya se dan dos opciones de instalación y, dentro de cada una de ellas además, se puede optar por instalación manual y automática.
 
-### Instalación manual de Serverpic V1 sin Docker <a name="id5"></a>
+### Instalación manual de Serverpic V1 sin Docker <a name="id13"></a>
 
 Para la instalación manual, se debe proceder tal como se describe en el bloque **Puesta en marcha** de la [Instalación V0 Manual](https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual).
 
@@ -474,7 +474,7 @@ Así mismo, el paquete, crea un alias de forma que para ver la actividad del ser
 Cuando se desee salir del monitoreo del servidor se debe pulsar ** Ctrl + Z **
 
 
-### Instalación manual de Serverpic V1 con Docker <a name="id6"></a>
+### Instalación manual de Serverpic V1 con Docker <a name="id14"></a>
 
 Antes de describir esta instalación es necesario justificar el uso de **Docker**.
 Como se decía anteriormente, no se va a hacer ningún tutorial ( por lo menos de momento ) de **Docker** en esta documentación pero si que se van a enumerar las ventajas de usar esta tecnología.
@@ -524,7 +524,7 @@ Aprovechando las bondades de **Docker**, podríamos tener en la misma máquina o
 
 	docker run --name serverpic_1 -p 1303:7000 -p 1304:7001 -d  --log-driver json-file --log-opt max-size=10m  jusaba/serverpic:latest -d
 
-### Instalación automática de Serverpic V1 <a name="id7"></a>
+### Instalación automática de Serverpic V1 <a name="id15"></a>
   En lo que respecta a la instalación, por último, abordaremos una instalación automatica similar a la de la V0.
   
   La primera parte del fichero de configuración es identica a la utilizada en el de la V0. Tras los datos de preparación de la Raspberry ( Password, IP's, SSH, ... ) se procede a intalar el servidor y en función de una variable del fichero de configuración se instalará con Docker o directamente
@@ -590,13 +590,13 @@ Ahora, una vez la instalación finalizada, es necesario reiniciar el equipo y co
 
 	sudo reboot -h now
 
-### Ejecución de Serverpic V1 ⚙️ <a name="id8"></a> ###
+### Ejecución de Serverpic V1 ⚙️ <a name="id16"></a> ###
 
 La ejecución de ServerpicV1 admite bastantes posibilidades. Como que ademas, se puede instalar con o sin Docker, las posibilidades se multiplican por dos.
 
 Vamos a tratar por separado las dos modalidades de funcionameinto.
 
-### Ejecución de Serverpic V1 sin Docker <a name="id9"></a>
+### Ejecución de Serverpic V1 sin Docker <a name="id17"></a>
 
 Para ejecutar el **jar** de Serverpic directamente
 
@@ -615,7 +615,7 @@ Como que en la instalación se tuvo en cuenta asignarle un servicio para su arra
 Se debe modificar la linea que llama a Serverpic tanto en la opción **start** como en la opción **restart** 
 Una vez modificado, salvar los cambios con **Ctrl + O** y salimos con **Ctrl + X**
 
-### Ejecución de Serverpic V1 con Docker <a name="id10"></a>
+### Ejecución de Serverpic V1 con Docker <a name="id18"></a>
 
 Para la ejecución con Docker, se debe arrancar el contenedor de Serverpic.
 El contenedor necesita algún parámetro más de los descritos en el apartado anterior. El arranque sería de la siguiente forma

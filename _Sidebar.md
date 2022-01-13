@@ -7,14 +7,10 @@
 			* [Manual][V0InstalacionManual]
 			* [Automática][V0InstalacionAutomatica]
 	* [V1][V1]
-		* [Facilidades][v1Facilidades]
-			* [Comandos Genericos Servidor][v1ComandosGenericosServidor]
-			* [Comandos Genericos Cliente][v1ComandosGenericosCliente]
-			* [Lista][v1Lista]
-			* [Push][v1Push]
-			* [Variables][v1Variables]
-			* [Comando][v1Comando]
-			* [Html][v1html]
+		* [Principio de funcionamiento][v1PrincipioFuncionamiento]
+		* [Funcionalidades][v1Facilidades]
+		* [Instalación][v1Instalacion]
+		* [Ejecución][viEjecucion]
 * [Dispositivos][Dispositivos]
 	* [Dispositivo Basico][DispositivoBasico]
 	* [Alimentador USB][AlimentadorUSB]
@@ -40,7 +36,10 @@
 [V0InstalacionManual]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Manual
 [V0InstalacionAutomatica]:https://github.com/Jusaba/Domo-Serverpic/wiki/V0-Instalaci%C3%B3n-Autom%C3%A1tica
 [v1]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1
+[v1PrincipioFuncionamiento]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id11
 [v1Facilidades]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id10
+[v1Instalacion]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id12
+[v1Ejecucion]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id16
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
 [ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
