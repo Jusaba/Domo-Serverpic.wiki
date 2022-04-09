@@ -51,7 +51,8 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 * 4. [Push](#id4)
 * 5. [Variable](#id5)
 * 6. [Comando](#id6)
-* 7. [HTML](#id7)
+* 7. [Cron](#id7)
+* 7. [HTML](#id8)
 
 
 
@@ -362,10 +363,44 @@ Comando se utiliza para crear una lista de comandos que se ejecutaran de forma s
 			Visualiza la lista de comandos registrados en el servidor
 
 ```
+### Cron<a name="id7"></a>
+Cron se utiliza para añadir funcionalidades de temporizacion a los dispostivios de Serverpic.
+
+- cron 
+
+		Opciones
+
+			cron-:-add-:-<Nombre Cron>-:-<Patron temporizacion>-:-<Comando>
+
+				Crea una nueva tarea cron 
+
+					Nombre Cron.- Nombre que se asigna a la tarea cron
+					Patron temporizacion.- Patron para la secuencia de temporizacion estilo cron de linux
+					Comando.- Comando que se ejecutará con el patron seleccionado
+
+					Ejemplo:
+
+						cron-:-add-:-luzsalon-:-*/10 * * * * *-:-mensaje-:-luz_comedor-:-Change
+
+			cron-:-delete-:-<Nombre Cron>
+
+				Borra un cron existente
+
+					Nombre Cron.- Nombre de la tarea Cron que se quiere borrar
+
+					Ejemplo:
+
+						cron-:-delete-:-luzsalon
+
+			cron-:-list
+
+				Lista todas las tareas cron registradas
 
 
-### Html<a name="id7"></a>
 
+
+
+### Html<a name="id8"></a>
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
 
 Las facilidades disponibles son las siguientes:
