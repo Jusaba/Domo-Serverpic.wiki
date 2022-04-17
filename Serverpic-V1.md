@@ -465,6 +465,44 @@ Las facilidades disponibles son las siguientes:
 				Destinatario .- Dispositivo/Cliente al que se le quiere enviar el mensaje
 				Orden .- COntenido del mensaje que se desea enviar
 
+- variables
+
+	Desde html se ha creado una facilidad para manejar las variables de un dispositivo
+
+		mundo.jusaba.es:puerto/save/<Destinatario>/<Nombre Variable>/<Valor Variable>
+			Registra un valos para una variable de un dispositivo determinado 
+
+				mundo.jusaba.es .- Cualquier mundo de serverpic
+				puerto .- Puerto web del mundo elegido 
+						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+				Destinatario .- Dispositivo/Cliente para el que se quiere registrar una variable
+				Nombre Variable.- Nombre de la variable que se desea registrar
+				Valor.- Valor deseado para esa variable
+
+		mundo.jusaba.es:puerto/load/<Destinatario>/<Nombre Variable>
+			Recupera el calor de una variable almacenada en el servidor para un dispositivo
+				
+				mundo.jusaba.es .- Cualquier mundo de serverpic
+				puerto .- Puerto web del mundo elegido 
+						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+				Destinatario .- Dispositivo/Cliente para del que se quiere recuperar la variable
+				Nombre Variable.- Nombre de la variable que se desea registrar
+
+- Comando
+
+	Permite ejecutar cualquier comando de sevidor o usuario desde html. Si el comando es de servidor, recibiremos
+	el resultado del comando, si es de dispositivo, se ejecutará el comando en el dispositivo pero recibiremos un 'Ok'
+
+	 	mundo.jusaba.es:puerto/comando/<Comando>
+
+				mundo.jusaba.es .- Cualquier mundo de serverpic
+				puerto .- Puerto web del mundo elegido 
+						   ( el Puerto web es el puerto de serverpic + 1 ) 	
+				comando.- Comando que se quiere ejecutar
+
+				ej: picservertest.jusaba.es:2001/comando/cron-:-list  lista todos los Cron registrados
+
+
 ```
 ## Instalación de Serverpic V1 🛠️ <a name="id12"></a>
 
