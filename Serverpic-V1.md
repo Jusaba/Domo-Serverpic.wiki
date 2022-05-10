@@ -503,6 +503,73 @@ Las facilidades disponibles son las siguientes:
 				ej: picservertest.jusaba.es:2001/comando/cron-:-list  lista todos los Cron registrados
 
 
+- Acceso desde Java Script
+
+	Para acceder desde Java Scritp a las facilidades web, utilizaremos JQuery de la siguiente forma
+
+		
+		$.getJSON ( <mundo><comando><argumentos>)
+		Se solicita un comando que puede devolver un Json
+		
+		Ejemplo:
+
+				$.getJSON ("http://picservertest.jusaba.es:2001/dispositivos", funtion (data){
+					.
+					.
+				})
+
+				Recibe un Json con todos los dispositivos del mundo picservertest.jusaba.es:2001 y lo entrega en el parametro
+				data de la función que tratará el Json
+
+		$.get ( <mundo><comando><argumentos>)
+		Se ejecuta un coamndo comando que puede devolver texto plano
+
+		Ejemplos:
+
+				$.get ("http://picservertest.jusaba.es:2001/comando/show-:-web", function (data){
+					.
+					.
+				})
+		
+				Recibe como texto plano las variables del usuario web existentes en el mundo picservertest.jusaba.es:2001
+
+				$.get ("http://picservertest.jusaba.es:2001/save/Estufa/temperatura/20", function (data){})
+
+				Crea en el mundo picservertest.jusaba.es:2001 una variable 'temperatura' con un valor '20' para el usuario 'Estufa'
+
+				$.get ("http://picservertest.jusaba.es:2001/load/Estufa/temperatura", function (data){
+
+				})
+
+				Recupera el valor de la variable temperatura del dispositivo estufa y la trata en la funcion a la que se le pasa como 
+				parametro 'data'
+
+		Las peticiones GET tienen un limite de longitud en las variables que se pasan, para solventar este problema, solo para tratamiento
+		de variables se puede utilizar peticiones POST: La estructura del comando seria
+
+		$.post ( <mundo>+'/save/'+<Dispositivo>+'/',<valor variable>)
+
+		Ejemplo:
+
+			$.post ("http://picservertest.jusaba.es:2001/save/Estufa/temperatura/", 20, function (data){})
+
+			Guarda '20' en la variable 'temperatura' del dispositivo 'Estufa' del mundo http://picservertest.jusaba.es:2001
+
+		Se ha comprobado que esta forma de mandar un post modifica el contendio de la variablecodificandola para el envio web
+		por lo que en la paractica no nos sirve para interactuar con el servidor, en la practica utilizaremos AJAX
+
+		$.ajax({
+        url:"http://picservertest.jusaba.es:2001/save/Estufa/temperatura/",
+        type:"POST",
+        data:'20',
+        contentType:"text/plain",
+        dataType:"text",
+        success: function(){
+          alert("OK")
+        }
+      });       
+
+
 ```
 ## Instalación de Serverpic V1 🛠️ <a name="id12"></a>
 

@@ -1,0 +1,1 @@
+Como editor de texto 
