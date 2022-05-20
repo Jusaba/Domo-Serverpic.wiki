@@ -22,24 +22,10 @@ Ya tenemos el editor instalado, ahora es necesario adaptarlo a C++ y Arduino par
 
 Para compilar utilizaremos Arduino-cli, para ello, lo descargamos del sitio oficial, lo dejamos en c:\Arduino-cli y cargamos el paquete ESP8266 2.7.4 ( Version utilizada en el momento de elaborar este documento ) usado habitualmente y comprobado su correcto funcionamiento. 
 
-El siguiente paso es configurar la extensión Arduino para que utilice Arduino-cli como compilador
+El siguiente paso es configurar la extensión Arduino para que utilice Arduino-cli como compilador según esta configuracion
 
-    MArcar
-        Arduino:Analyze On Open
-        Arduino:Analyze On Setting Change
-    Desmarcar
-        Arduino: Clear Output On Build
+![](Imagenes/VSCode/ConfiguracionArduino_2.jpg)
+![](Imagenes/VSCode/ConfiguracionArduino_3.jpg)
+![](Imagenes/VSCode/ConfiguracionArduino_4.jpg)
 
-    En Arduino:Command Path poner  **arduino-cli.exe**
-    Arduino:Default Baud Rate **115200**
-    Dejar vacio el campo Arduino:Default Timestamp Format
-    Desmarcar
-        Arduino: Disable Intelli Sense Auto Gen
-        Arduino: Enable USBDetection
-        Arduino:Open PDEFiletype
-        
-    En Arduino: Path poner **C:\Arduino-cli**
-    Desmarcar 
-        Arduino:Skip Header Provider
-    Marcar
-    Arduino:Use Arduino Cli    
+Y listo, preparado para utilizar VSCode como IDE para nuestros proyectos
