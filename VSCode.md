@@ -28,6 +28,6 @@ El siguiente paso es configurar la extensión Arduino para que utilice Arduino-c
 ![](Imagenes/VSCode/ConfiguracionArduino_3.jpg)
 ![](Imagenes/VSCode/ConfiguracionArduino_4.jpg)
 
-![](Imagenes/VSCode/ConfiguracionArduino_2.jpg)
+![](Imagenes/VSCode/ConfiguracionArduino_2.JPG)
 
 Y listo, preparado para utilizar VSCode como IDE para nuestros proyectos
