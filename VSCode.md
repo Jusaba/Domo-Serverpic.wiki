@@ -24,8 +24,8 @@ Para compilar utilizaremos Arduino-cli, para ello, lo descargamos del sitio ofic
 
 El siguiente paso es configurar la extensión Arduino para que utilice Arduino-cli como compilador según esta configuracion
 
-![](Imagenes/VSCode/ConfiguracionArduino_2.jpg)
-![](Imagenes/VSCode/ConfiguracionArduino_3.jpg)
-![](Imagenes/VSCode/ConfiguracionArduino_4.jpg)
+![](Imagenes/VSCode/ConfiguracionArduino_2.JPG)
+![](Imagenes/VSCode/ConfiguracionArduino_3.JPG)
+![](Imagenes/VSCode/ConfiguracionArduino_4.JPG)
 
 Y listo, preparado para utilizar VSCode como IDE para nuestros proyectos
