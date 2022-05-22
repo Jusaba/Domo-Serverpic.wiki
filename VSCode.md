@@ -85,7 +85,7 @@ Con estos comandos respetaremos las claves ya registradas en **authorized_keys**
 
 Para probar el acceso sin password ahora pondremos
 
-    ssh ssh -p1222 pi@taragona.jusaba.es
+    ssh -p1222 pi@taragona.jusaba.es
 
 Si todo ha ido bien, ya no necesitaremos el password
 
