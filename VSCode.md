@@ -1,3 +1,5 @@
+# Introducción
+
 El editor de texto deL IDE de la plataforma Arduino, aunque cumple su cometido, resulta ser bastante límitado para un programador por lo que es necesario recurrir a herramientas más adecuadas.
 
 Entre varias posibilidades se ha optado por VSCode que es un editor de texto Open Source desarrollado por Microsoft que destaca por ser ligero, extensible y personalizable y que está cogiendo una gran popularidad.
@@ -8,7 +10,7 @@ Una vez descargado, lo instalamos de la forma habitual
 
 Ya tenemos el editor instalado, ahora es necesario adaptarlo a C++ y Arduino para poder utilizarlo para programar nuestros 'cacharros'. Cargaremos las extensiones
 
-            - C/C++ Extension Pack. Este pack incluye varias extensiones que si bien no son necesarias nos pueden ir muy bien. Este pack incluye las siguientes exensiones:
+            - C/C++ Extension Pack. Este pack incluye varias extensiones que si bien no son necesarias nos pueden ir muy bien. Este pack incluye las siguientes extensiones:
             
                 C/C++ 
                 C/C++ Themes
@@ -32,33 +34,33 @@ El siguiente paso es configurar la extensión Arduino para que utilice Arduino-c
 
 Y listo, preparado para utilizar VSCode como IDE para nuestros proyectos
 
-# 1. Acceso ssh a servidores remotos
+## 1. Acceso ssh a servidores remotos
 
-En ocasiones necesitamos editar ficheros en un servidor remoto, no necesariamente para programar arduino pero si para manejar ficheros html, js.... de alguan web que maneja nuestros cacharros.
+En ocasiones necesitamos editar ficheros en un servidor remoto, no necesariamente para programar arduino pero si para manejar ficheros html, js.... de algun web que maneja nuestros cacharros.
 
-Hacerlo desde linux es bastante engorroso, en ocasiones hemos utilizado el editor **nano** que va muy bien para textos peqeuños pero cuando el proyecto se complica y es necesario tener abiertos varios fuicheros mas o menos grandes lo suyo es utilizr **Vscode**
+Hacerlo desde linux es bastante engorroso, en ocasiones hemos utilizado el editor **nano** que va muy bien para textos peqeuños pero cuando el proyecto se complica y es necesario tener abiertos varios ficheros mas o menos grandes lo suyo es utilizar **Vscode**
 
-Lo primero que haremos será descargar la extension **Remote - SSH** , una vez instalada pulsamos el boton inferior izquierdo verde de conecion a host
+Lo primero que haremos será descargar la extension **Remote - SSH** , una vez instalada pulsamos el botón inferior izquierdo verde de conexión a host
 
 ![](ConectarHost.JPG)
 
-En la barra de seleccion superior, pulsamos **+ ADD New SSH Host**, nos pedira los datos de conexion y pondremos el comando ssh para conectarnos al host, por ejemplo
+En la barra de selección superior, pulsamos **+ ADD New SSH Host**, nos pedirá los datos de conexión y pondremos el comando ssh para conectarnos al host, por ejemplo
 
     ssh -p1222 pi@taragona.jusaba.es
 
-Luego nos preguntara en que fichero deja la configuracion
+Luego nos preguntara en que fichero deja la configuración
 
 ![](FicheroConfiguracion.JPG)
 
 Lo dejamos en el directorio de usuario **.ssh**  que es el directorio donde se dejan por defecto los certificados.
 
-Se puede editar ese fichero de configuracion para modificar los dats del host o incluso añadir/eliminar hosts.
+Se puede editar ese fichero de configuración para modificar los datos del host o incluso añadir/eliminar hosts.
 
-Pulsamos intro y se nos abre una ventana nueva de VSCode, abajo a la izquierda, el icono de conexion ahora refleja una conexion al servidor, cuano llegue a conectar, nos pedira el password y entraremos ya en el servidor.
+Pulsamos intro y se nos abre una ventana nueva de VSCode, abajo a la izquierda, el icono de conexión ahora refleja una conexión al servidor, cuando llegue a conectar, nos pedirá el password y entraremos ya en el servidor.
 
-Si no queremos poner el password cada vez que conectemos con el servidor, podemos utilizar certificados para la conexion SSH
+Si no queremos poner el password cada vez que conectemos con el servidor, podemos utilizar certificados para la conexión SSH
 
-Para hacerlo, en windos abrimos una ventana de comandos (cmd) en linux no es necesario y tecleamos
+Para hacerlo, en windows abrimos una ventana de comandos (cmd) en linux no es necesario y tecleamos
 
     ssh-keygen -b 4096 -t rsa
 
@@ -75,7 +77,7 @@ Desde Windows pondremos lo siguiente
 
     cat C:\Users\Julian/.ssh/id_rsa.pub | ssh -p1222 pi@taragona.jusaba.es "cat >> ~/.ssh/authorized_keys
 
-Desde linux se pueden utilizar otros comandos pero el mismo de windows nos serviria
+Desde linux se pueden utilizar otros comandos pero el mismo de windows nos serviría
 
     cat ~/.ssh/id_rsa.pub | ssh -p1222 pi@taragona.jusaba.es "cat >> ~/.ssh/authorized_keys"
 
@@ -89,7 +91,4 @@ Para probar el acceso sin password ahora pondremos
 
 Si todo ha ido bien, ya no necesitaremos el password
 
-Si tido esto funciona, al hacer la conexion desde vscode ya no nos pedirá el password
-
-
-
+Si todo esto funciona, al hacer la conexión desde vscode ya no nos pedirá el password
