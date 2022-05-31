@@ -1,4 +1,5 @@
 # Introducción
+:::image type="content" source="Imagenes/Alimentador_USB.jpg" alt-text="usb1":::
 
 El editor de texto deL IDE de la plataforma Arduino, aunque cumple su cometido, resulta ser bastante límitado para un programador por lo que es necesario recurrir a herramientas más adecuadas.
 
