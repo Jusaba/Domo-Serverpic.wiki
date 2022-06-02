@@ -81,6 +81,9 @@ Las listas se utilizan para agrupar varios clientes/dispositivos como un solo di
 A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquier comando mandado a la lista
 se envia a todos los componentes de la misma
 
+![lista](Imagenes/Funcionalidades/lista.png)
+
+
 ```
 - lista
 
