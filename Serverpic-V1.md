@@ -57,6 +57,9 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 
 ### Comandos Genericos del Servidor<a name="id1"></a>
+
+![Generalpng](Imagenes/Funcionalidades/General.png)
+
 ```
 - firmwares
 
