@@ -60,7 +60,8 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 ![firmwares](Imagenes/Funcionalidades/firmwares.png)
 ![usuarios](Imagenes/Funcionalidades/usuarios.png)
-
+![servidores](Imagenes/Funcionalidades/servidores.png)
+![broadcast](Imagenes/Funcionalidades/broadcast.png)
 ```
 - firmwares
 
