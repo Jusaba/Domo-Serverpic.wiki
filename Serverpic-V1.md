@@ -76,83 +76,17 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 ![buzon](Imagenes/Funcionalidades/buzon.png)
 ![nombre](Imagenes/Funcionalidades/nombre.png)
 
-### Listas<a name="id3"></a>
-Las listas se utilizan para agrupar varios clientes/dispositivos como un solo dispositivo
-A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquier comando mandado a la lista
-se envia a todos los componentes de la misma
-
-![lista](Imagenes/Funcionalidades/lista.png)
-
-
-```
-- lista
-
-	Crea lista de broadcast de dispositivos
-
-  	  	Opciones:
-
-			lista-:-anadir-:-<Nombre Lista>-:-<Nombre Usuario> .- Añade un usuario a la lista
-			lista-:-eliminar-:-<Nombre Lista>-:-<Nombre Usuario> .- Borra un usuario de la lista
-			lista-:-info .- Devuleve relación de listas creadas
-			lista-:-eliminar-:-<Nombre Lista> .- Elimina una lista
-```
 
 ### Push<a name="id4"></a>
 Comandos para el servicio de alertas Push.
 Para utilizar este servicio es necesario tener una cuanta Pushover, más información en la  [web oficial de Pushover](https://pushover.net/)
 
-```
-- push
-	
-	Manda un pushover
-  
-			push-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Titulo>-:-<Mensaje>-:-<Sonido>
-              
-  	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
-  	  	a teléfonos, tablets, ....
-		
-		Token.-	Parametro proporcionado por Pushover en la suscripción
-		KEY.- Parametro proporcionado por Pushover al crear una aplicación
-		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
-		Titulo.- Titulo de la notificación
-		Mensaje.- Cuerpo del mensaje de la notificación
-		Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
+![push](Imagenes/Funcionalidades/push.png)
+![createpush](Imagenes/Funcionalidades/createpush.png)
+![sendpush](Imagenes/Funcionalidades/sendpush.png)
+![delpush](Imagenes/Funcionalidades/delpush.png)
+![pushall](Imagenes/Funcionalidades/pushall.png)
 
-- createpush
-	
-	Crea un cliente push en el servidor
-
-			createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
-
-		Nombre cliente.- Nombre que se le quiere asignar en el servidor al cliente push
-		Token.-	Parametro proporcionado por Pushover en la suscripción
-		KEY.- Parametro proporcionado por Pushover al crear una aplicación
-		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
-		Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
-
-- sendpush
-	
-	Manda una alerta push a un cliente registrado en el servidor
-
-			sendpush-:-<Nombre cliente>-:-<Titulo>-:-<Cuerpo Mensaje>
-
-		Nombre cliente.- Nombre del cliete push registrado en el servidor
-		Titulo.- Titulo de la notificación
-		Mensaje.- Cuerpo del mensaje de la notificación
-
-- delpush
-
-	Borra un cliente push del servidor
-
-		delpush-:-<Nombre cliente>
-
-	Nombre cliente.- Nombre del cliente push registrado en el servidor que se desea borrar
-
-- pushall
-	
-	Lista todos los clientes push creados en el servidor
-
-```
 
 ### Variables<a name="id5"></a>
 
