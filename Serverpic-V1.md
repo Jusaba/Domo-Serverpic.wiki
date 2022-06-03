@@ -92,9 +92,12 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 
 Los dispositivos tienen la posibilidad de almacenar datos en variables en el servidor
 Cada dispositivo tiene sus variables, aunque dos dispositivos usen el mismo nombre para una variable
-estas son exclusivas para cada dispositivo, como ejemplo, los dispositivos tienen la posibilidad de guardar
-estadisticas de funcionamiento en unas variables cuyos nombres se repiten en cada dispositivo pero los
-datos son propios de cada dispositivo
+estas son exclusivas para cada dispositivo, como ejemplo, los dispositivos tienen la posibilidad de guardar estadisticas de funcionamiento en unas variables cuyos nombres se repiten en cada dispositivo pero los datos son propios de cada dispositivo
+
+![save](Imagenes/Funcionalidades/save.png)
+![load](Imagenes/Funcionalidades/load.png)
+![delete](Imagenes/Funcionalidades/delete.png)
+![show](Imagenes/Funcionalidades/show.png)
 
 ```
 
