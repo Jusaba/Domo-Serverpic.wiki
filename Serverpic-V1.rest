@@ -57,6 +57,13 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 
 ### Comandos Genericos del Servidor<a name="id1"></a>
+
+```
+<span style="color:orange">orange</span>  
+<span style="color:lime">lime</span>  
+<font color='red'>rojo</font>
+```
+
 ```
 - firmwares
 
