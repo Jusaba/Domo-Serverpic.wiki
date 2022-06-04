@@ -152,7 +152,8 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 - Latido
 
 	El Servidor devuelve Ok al dispositivo que le manda el texto Latido
-	Sirve para mantener la conexión con el servidor pues, tras 4 minutos sin actividad de un dispositivo, el servidor cierra el socket y lo elimina de la lista activa
+	Sirve para mantener la conexión con el servidor pues, tras 4 minutos sin actividad de un dispositivo,
+	el servidor cierra el socket y lo elimina de la lista activa
 	Existe la opcion de enviar 
 
 		Latido-:-<Version firmware>
@@ -169,6 +170,26 @@ comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usua
 
 	El servidor remite al dispositivo que lo solicita el ultimo mensaje que se le envio cuando estaba 
 	desconectado
+```
+### Listas<a name="id3"></a>
+Las listas se utilizan para agrupar varios clientes/dispositivos como un solo dispositivo
+A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquier comando mandado a la lista se envia a todos los componentes de la misma
+
+```
+- lista
+
+	Crea lista de broadcast de dispositivos
+
+  	  	Opciones:
+
+			lista-:-anadir-:-<Nombre Lista>-:-<Nombre Usuario> .- Añade un usuario a la lista
+			lista-:-eliminar-:-<Nombre Lista>-:-<Nombre Usuario> .- Borra un usuario de la lista
+			lista-:-info .- Devuleve relación de listas creadas
+			lista-:-eliminar-:-<Nombre Lista> .- Elimina una lista
+
+				Nombre Lista.- Nombre asignado a la lista
+				Nombre Usuario.- Nombre del cliente de Serverpic que se quiere añadir/eliminar a/de la lista
+
 ```
 
 ### Push<a name="id4"></a>
