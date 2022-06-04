@@ -60,7 +60,7 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 ```
 - firmwares
 
-	    #Lista los firmwares registrados para cada uno de los dispositivos
+	    Lista los firmwares registrados para cada uno de los dispositivos
 
 ```
 ```
