@@ -57,7 +57,29 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 
 
 ### Comandos Genericos del Servidor<a name="id1"></a>
+```
+- firmwares
 
+	    Lista los firmwares registrados para cada uno de los dispositivos
+
+```
+```
+- usuarios
+
+	El Servidor devuelve un listado con todos los dispositivos conectados a el.
+	El formato de la información es el siguiente:
+			
+			cliente-:-servidor-:-fecha-:-UC-:-VF -:-UV-:-AD-:-TD
+
+			cliente.- Nombre del usuario
+			servidor.- Servidor dobnde está conectado este cliente 
+			fecha.- Fecha y hora a la que se proporciona la informacion
+			UC.- Ultimo comando tramitado por el cliente
+			VF.- Número de versión de firmware del cliente
+			UV.- Ultimo valor enviado/recibido por/del cliente
+			AD.- Nombre del cliente push/telegram al que notificar el aviso desconexión
+			TD.- Tipo de dispositivo para HomeKit
+```
 ![firmwares](Imagenes/Funcionalidades/firmwares.png)
 ![usuarios](Imagenes/Funcionalidades/usuarios.png)
 ![servidores](Imagenes/Funcionalidades/servidores.png)
@@ -99,57 +121,12 @@ estas son exclusivas para cada dispositivo, como ejemplo, los dispositivos tiene
 ![delete](Imagenes/Funcionalidades/delete.png)
 ![show](Imagenes/Funcionalidades/show.png)
 
-```
-
-- save
-
-	Guarda una variable en el servidor para el uso del dispositivo
-
-			save-:-<Nombre Variable>-:-<Valor>
-
-				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
-				Valor.- Valos que se le asigna a la variable
-
-		Ejemplo:
-
-			save-:-temperatura-:-22
-        
-       Para el usuario que lo manda, el servidor crea una variable llamada
-       temperatura y le asigna el valor 22
-        
-- load
-	
-	Recupera una variable almacenada en el servidor
-
-		load-:-<Nombre Variable>
-
-				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
-
-		Ejemplo:
-
-			load-:-temepratura
-              
-	El servidor recupera el contenido de temperatura almacenada para este
-	dispositivo y se lo envia
-        
-- delete
-
-	Borra una variable creada por el dispositivo
-
-		delete:-<Nombre Variable>
-
-				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
-
-
-		Ejemplo:
-
-			delete-:-temperatura
-              
-- show
-
-	El servidor devuelve un listado con todas las variables almacenadas para este usuario
-
 Para poder gestionar las variables de un dispositivo desde un cliente terminal se crean los siguentes comandos
+
+![delete_r](Imagenes/Funcionalidades/delete_r.png)
+![deleteall_r](Imagenes/Funcionalidades/deleteall_r.png)
+
+```
 
 - delete
 
