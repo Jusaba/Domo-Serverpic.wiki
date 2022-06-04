@@ -60,7 +60,7 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 ```
 - firmwares
 
-	    Lista los firmwares registrados para cada uno de los dispositivos
+	Lista los firmwares registrados para cada uno de los dispositivos
 
 ```
 ```
@@ -69,16 +69,50 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 	El Servidor devuelve un listado con todos los dispositivos conectados a el.
 	El formato de la información es el siguiente:
 			
-			cliente-:-servidor-:-fecha-:-UC-:-VF -:-UV-:-AD-:-TD
+		cliente-:-servidor-:-fecha-:-UC-:-VF -:-UV-:-AD-:-TD
 
-			cliente.- Nombre del usuario
-			servidor.- Servidor dobnde está conectado este cliente 
+		cliente.- Nombre del usuario
+		servidor.- Servidor dobnde está conectado este cliente 
+		fecha.- Fecha y hora a la que se proporciona la informacion
+		UC.- Ultimo comando tramitado por el cliente
+		VF.- Número de versión de firmware del cliente
+		UV.- Ultimo valor enviado/recibido por/del cliente
+		AD.- Nombre del cliente push/telegram al que notificar el aviso desconexión
+		TD.- Tipo de dispositivo para HomeKit
+
+```
+```
+- servidores
+
+	El Servidor devuelve un listado con los servidores conectados al ‘mundo’ al que pertenece el usuario 
+	que lo solicita.
+	El formato de la información es el siguiente:
+
+			servidor-:-IP-:CC -:-fecha-:-VF
+
+			servidor.- Nombre del servidor
+			IP.- Dirección IP del servidor
+			CC.- Número de clientes conectados a ese servidor
 			fecha.- Fecha y hora a la que se proporciona la informacion
-			UC.- Ultimo comando tramitado por el cliente
-			VF.- Número de versión de firmware del cliente
-			UV.- Ultimo valor enviado/recibido por/del cliente
-			AD.- Nombre del cliente push/telegram al que notificar el aviso desconexión
-			TD.- Tipo de dispositivo para HomeKit
+			VF.- Versión de firmware del servidor 
+```
+```
+- broadcast
+
+	broadcast-:<Texto Mensaje>  
+
+	Manda a todos os usuarios conectados al servidor el texto <Texto Mnesaje>
+
+```
+```
+- info	
+
+	Manda un broadcast con el texto #Info
+	Los dispositivos conectados al servidor, responden al comando #Info proporcionando información del 
+	dispositivo
+	La información que transmite el dispositivo se detalla en la librería Serverpic
+
+```
 ```
 ![firmwares](Imagenes/Funcionalidades/firmwares.png)
 ![usuarios](Imagenes/Funcionalidades/usuarios.png)
@@ -86,7 +120,7 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 ![broadcast](Imagenes/Funcionalidades/broadcast.png)
 ![avisodesconexion](Imagenes/Funcionalidades/avisodesconexion.png)
 
-
+```
 
 ### Comandos Genericos del Cliente<a name="id2"></a>
 Relación de comandos genéricos para  los usuarios/dispositivos
