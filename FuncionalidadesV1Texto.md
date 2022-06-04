@@ -73,6 +73,12 @@ Relación de comandos genéricos para  los usuarios/dispositivos
 Los dispositivos, cuando se conectan se comportan como un usuario más del sistema por lo que, cuando en estos 
 comandos nos referimos a usuarios, lo hacemos de forma genérica, entre los usuarios se encuentran los dispositivos.
 
+![mensaje](Imagenes/Funcionalidades/mensaje.png)
+![latido](Imagenes/Funcionalidades/latido.png)
+![exit](Imagenes/Funcionalidades/exit.png)
+![buzon](Imagenes/Funcionalidades/buzon.png)
+![nombre](Imagenes/Funcionalidades/nombre.png)
+
 ```
 - mensaje
 
@@ -130,6 +136,12 @@ se envia a todos los componentes de la misma
 Comandos para el servicio de alertas Push.
 Para utilizar este servicio es necesario tener una cuanta Pushover, más información en la  [web oficial de Pushover](https://pushover.net/)
 
+![push](Imagenes/Funcionalidades/push.png)
+![createpush](Imagenes/Funcionalidades/createpush.png)
+![sendpush](Imagenes/Funcionalidades/sendpush.png)
+![delpush](Imagenes/Funcionalidades/delpush.png)
+![pushall](Imagenes/Funcionalidades/pushall.png)
+
 ```
 - push
 	
@@ -140,12 +152,12 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
   	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
   	  	a teléfonos, tablets, ....
 		
-		Token.-	Parametro proporcionado por Pushover en la suscripción
-		KEY.- Parametro proporcionado por Pushover al crear una aplicación
-		Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la notificación
-		Titulo.- Titulo de la notificación
-		Mensaje.- Cuerpo del mensaje de la notificación
-		Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en Pushover)
+				Token.-	Parametro proporcionado por Pushover en la suscripción
+				KEY.- Parametro proporcionado por Pushover al crear una aplicación
+				Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la     				notificación
+				Titulo.- Titulo de la notificación
+				Mensaje.- Cuerpo del mensaje de la notificación
+				Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en 				 Pushover)
 
 - createpush
 	

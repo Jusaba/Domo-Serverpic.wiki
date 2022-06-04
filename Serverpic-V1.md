@@ -196,12 +196,37 @@ A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquie
 Comandos para el servicio de alertas Push.
 Para utilizar este servicio es necesario tener una cuanta Pushover, más información en la  [web oficial de Pushover](https://pushover.net/)
 
-![push](Imagenes/Funcionalidades/push.png)
-![createpush](Imagenes/Funcionalidades/createpush.png)
-![sendpush](Imagenes/Funcionalidades/sendpush.png)
-![delpush](Imagenes/Funcionalidades/delpush.png)
-![pushall](Imagenes/Funcionalidades/pushall.png)
+```
+- push
+	
+	Manda un pushover
+  
+		push-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Titulo>-:-<Mensaje>-:-<Sonido>
+              
+  	  	Este comando utiliza la aplicación Pushover para mandar mensajes emergentes
+  	  	a teléfonos, tablets, ....
+		
+			Token.-	Parametro proporcionado por Pushover en la suscripción
+			KEY.- Parametro proporcionado por Pushover al crear una aplicación
+			Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar la    				  notificación
+			Titulo.- Titulo de la notificación
+			Mensaje.- Cuerpo del mensaje de la notificación
+			Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos en 			     Pushover)
+```
+```
+- createpush
+	
+	Crea un cliente push en el servidor
 
+		createpush-:-<Nombre cliente>-:-<Token>-:-<KEY>-:-<Dispositivo>-:-<Sonido>
+
+			Nombre cliente.- Nombre que se le quiere asignar en el servidor al cliente push
+			Token.-	Parametro proporcionado por Pushover en la suscripción
+			KEY.- Parametro proporcionado por Pushover al crear una aplicación
+			Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar lanotificación
+			Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos enPushover)
+
+```
 
 ### Variables<a name="id5"></a>
 
