@@ -182,13 +182,13 @@ A un grupo de dispositivos se le asigna un nombre de lista de forma que cualquie
 
   	  	Opciones:
 
-			lista-:-anadir-:-<Nombre Lista>-:-<Nombre Usuario> .- Añade un usuario a la lista
-			lista-:-eliminar-:-<Nombre Lista>-:-<Nombre Usuario> .- Borra un usuario de la lista
-			lista-:-info .- Devuleve relación de listas creadas
-			lista-:-eliminar-:-<Nombre Lista> .- Elimina una lista
+		lista-:-anadir-:-<Nombre Lista>-:-<Nombre Usuario> .- Añade un usuario a la lista
+		lista-:-eliminar-:-<Nombre Lista>-:-<Nombre Usuario> .- Borra un usuario de la lista
+		lista-:-info .- Devuleve relación de listas creadas
+		lista-:-eliminar-:-<Nombre Lista> .- Elimina una lista
 
-				Nombre Lista.- Nombre asignado a la lista
-				Nombre Usuario.- Nombre del cliente de Serverpic que se quiere añadir/eliminar a/de la lista
+			Nombre Lista.- Nombre asignado a la lista
+			Nombre Usuario.- Nombre del cliente  que se quiere añadir/eliminar a/de la lista
 
 ```
 
@@ -197,7 +197,7 @@ Comandos para el servicio de alertas Push.
 Para utilizar este servicio es necesario tener una cuanta Pushover, más información en la  [web oficial de Pushover](https://pushover.net/)
 
 ```
-- push
+- push (deprecated)
 	
 	Manda un pushover
   
@@ -223,9 +223,33 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 			Nombre cliente.- Nombre que se le quiere asignar en el servidor al cliente push
 			Token.-	Parametro proporcionado por Pushover en la suscripción
 			KEY.- Parametro proporcionado por Pushover al crear una aplicación
-			Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar lanotificación
+			Dispositivo.- Nombre del dispositivo registrado en Pusover al que se quiere enviar   		          la notificación
 			Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos enPushover)
+```
+```
+ sendpush
+	
+	Manda una alerta push a un cliente registrado en el servidor
 
+		sendpush-:-<Nombre cliente>-:-<Titulo>-:-<Cuerpo Mensaje>
+
+			Nombre cliente.- Nombre del cliente push registrado en el servidor
+			Titulo.- Titulo de la notificación
+			Mensaje.- Cuerpo del mensaje de la notificación
+```
+```
+- delpush
+
+	Borra un cliente push del servidor
+
+		delpush-:-<Nombre cliente>
+
+			Nombre cliente.- Nombre del cliente push registrado en el servidor 
+```
+```
+- pushall
+	
+	Lista todos los clientes push creados en el servidor
 ```
 
 ### Variables<a name="id5"></a>
@@ -234,18 +258,62 @@ Los dispositivos tienen la posibilidad de almacenar datos en variables en el ser
 Cada dispositivo tiene sus variables, aunque dos dispositivos usen el mismo nombre para una variable
 estas son exclusivas para cada dispositivo, como ejemplo, los dispositivos tienen la posibilidad de guardar estadisticas de funcionamiento en unas variables cuyos nombres se repiten en cada dispositivo pero los datos son propios de cada dispositivo
 
-![save](Imagenes/Funcionalidades/save.png)
-![load](Imagenes/Funcionalidades/load.png)
-![delete](Imagenes/Funcionalidades/delete.png)
-![show](Imagenes/Funcionalidades/show.png)
+```
+- save
+
+	Guarda una variable en el servidor para el uso del dispositivo
+
+		save-:-<Nombre Variable>-:-<Valor>
+
+			Nombre Variable.- Nombre de la variable que se desea crear/actualizar
+			Valor.- Valos que se le asigna a la variable
+
+		Ejemplo:
+
+			save-:-temperatura-:-22
+        
+       Para el usuario que lo manda, el servidor crea una variable llamada
+       temperatura y le asigna el valor 22
+```
+```
+- load
+	
+	Recupera una variable almacenada en el servidor
+
+		load-:-<Nombre Variable>
+
+				Nombre Variable.- Nombre de la variable que se desea crear/actualizar
+
+		Ejemplo:
+
+			load-:-temepratura
+              
+		El servidor recupera el contenido de temperatura almacenada para este dispositivo 
+		y se lo envia
+```
+```
+- delete
+
+	Borra una variable creada por el dispositivo
+
+		delete:-<Nombre Variable>
+
+			Nombre Variable.- Nombre de la variable que se desea crear/actualizar
+
+		Ejemplo:
+
+			delete-:-temperatura
+```
+```            
+- show
+
+	El servidor devuelve un listado con todas las variables almacenadas para este usuario
+```
 
 Para poder gestionar las variables de un dispositivo desde un cliente terminal se crean los siguentes comandos
 
-![delete_r](Imagenes/Funcionalidades/delete_r.png)
-![deleteall_r](Imagenes/Funcionalidades/deleteall_r.png)
 
 ```
-
 - delete
 
 	Borra una variable de un dispositivo
@@ -254,7 +322,8 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 
 			Dispositivo.- Nombre del dispositivo del que se quiere borrar la variable
 			Nombre Variable.- Nombre de la variable que se desea borrar
-
+```
+```
 - deleteall
 
 	Borra todas las variables de un dispositivo
@@ -262,8 +331,8 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 		deleteall-:-<Dispositivo>
 
 			Dispositivo.- Nombre del dispositivo del que se quieren borrar todas las variable
-
-
+```
+```
 - show
 
 	Visualiza todas las variables de un dispositivo
@@ -271,11 +340,11 @@ Para poder gestionar las variables de un dispositivo desde un cliente terminal s
 		show-:-<Dispositivo>
 
 			Dispositivo.- Nombre del dispositivo del que se quiere visualizar las variables
-
+```
+```
 - showall
 
 	Visualiza todas las variables de todos los dispositivos
-
 ```
 
 ### Comando<a name="id6"></a>

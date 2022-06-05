@@ -202,6 +202,12 @@ estas son exclusivas para cada dispositivo, como ejemplo, los dispositivos tiene
 estadisticas de funcionamiento en unas variables cuyos nombres se repiten en cada dispositivo pero los
 datos son propios de cada dispositivo
 
+![save](Imagenes/Funcionalidades/save.png)
+![load](Imagenes/Funcionalidades/load.png)
+![delete](Imagenes/Funcionalidades/delete.png)
+![show](Imagenes/Funcionalidades/show.png)
+
+
 ```
 
 - save
@@ -253,7 +259,11 @@ datos son propios de cada dispositivo
 	El servidor devuelve un listado con todas las variables almacenadas para este usuario
 
 Para poder gestionar las variables de un dispositivo desde un cliente terminal se crean los siguentes comandos
+```
+![delete_r](Imagenes/Funcionalidades/delete_r.png)
+![deleteall_r](Imagenes/Funcionalidades/deleteall_r.png)
 
+```
 - delete
 
 	Borra una variable de un dispositivo
