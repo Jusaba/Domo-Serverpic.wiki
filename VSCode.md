@@ -8,9 +8,13 @@ Lo primero que debemos hacer es descargar el paquete desde el  [sitio oficial](h
 
 Una vez descargado, lo instalamos de la forma habitual
 
-Ya tenemos el editor instalado, ahora es necesario adaptarlo a C++ y Arduino para poder utilizarlo para programar nuestros 'cacharros'. Cargaremos las extensiones
+Ya tenemos el editor instalado, ahora es necesario adaptarlo a C++ y Arduino para poder utilizarlo para programar nuestros 'cacharros'.
 
-            - C/C++ Extension Pack. Este pack incluye varias extensiones que si bien no son necesarias nos pueden ir muy bien. Este pack incluye las siguientes extensiones:
+## Personalización para  Arduino
+
+Para programar en Arduino cargaremos las extensiones
+
+         - C/C++ Extension Pack. Este pack incluye varias extensiones que si bien no son necesarias nos pueden ir muy bien. Este pack incluye las siguientes extensiones:
             
                 C/C++ 
                 C/C++ Themes
@@ -23,14 +27,13 @@ Ya tenemos el editor instalado, ahora es necesario adaptarlo a C++ y Arduino par
             - Arduino    
             - Spanish Languaje Pack for Visual Code
 
-Para compilar utilizaremos Arduino-cli, para ello, lo descargamos del sitio oficial, lo dejamos en c:\Arduino-cli y cargamos el paquete ESP8266 2.7.4 ( Version utilizada en el momento de elaborar este documento ) usado habitualmente y comprobado su correcto funcionamiento. 
+Para compilar utilizaremos Arduino-cli, para ello, lo descargamos del sitio oficial, lo dejamos en c:\Arduino-cli y cargamos el paquete ESP8266 2.7.4 ( Version utilizada en el momento de elaborar este documento ) usado habitualmente y comprobado su correcto funcionamiento.
 
-El siguiente paso es configurar la extensión Arduino para que utilice Arduino-cli como compilador según esta configuracion
+El siguiente paso es configurar la extensión Arduino para que utilice Arduino-cli como compilador según esta configuración
 
 ![](Imagenes/VSCode/ConfiguracionArduino_2.JPG)
 ![](Imagenes/VSCode/ConfiguracionArduino_3.JPG)
 ![](Imagenes/VSCode/ConfiguracionArduino_4.JPG)
-
 
 Y listo, preparado para utilizar VSCode como IDE para nuestros proyectos
 
@@ -38,7 +41,7 @@ Y listo, preparado para utilizar VSCode como IDE para nuestros proyectos
 
 En ocasiones necesitamos editar ficheros en un servidor remoto, no necesariamente para programar arduino pero si para manejar ficheros html, js.... de algun web que maneja nuestros cacharros.
 
-Hacerlo desde linux es bastante engorroso, en ocasiones hemos utilizado el editor **nano** que va muy bien para textos peqeuños pero cuando el proyecto se complica y es necesario tener abiertos varios ficheros mas o menos grandes lo suyo es utilizar **Vscode**
+Hacerlo desde linux es bastante engorroso, en ocasiones hemos utilizado el editor **nano** que va muy bien para textos pequeños pero cuando el proyecto se complica y es necesario tener abiertos varios ficheros mas o menos grandes lo suyo es utilizar **Vscode**
 
 Lo primero que haremos será descargar la extension **Remote - SSH** , una vez instalada pulsamos el botón inferior izquierdo verde de conexión a host
 
@@ -46,9 +49,10 @@ Lo primero que haremos será descargar la extension **Remote - SSH** , una vez i
 
 En la barra de selección superior, pulsamos **+ ADD New SSH Host**, nos pedirá los datos de conexión y pondremos el comando ssh para conectarnos al host, por ejemplo
 
-    ssh -p1222 pi@taragona.jusaba.es
+    ssh -p222 pi@taragona.jusaba.es
 
 Luego nos preguntara en que fichero deja la configuración
+
 
 ![](FicheroConfiguracion.JPG)
 
@@ -64,7 +68,7 @@ Para hacerlo, en windows abrimos una ventana de comandos (cmd) en linux no es ne
 
     ssh-keygen -b 4096 -t rsa
 
-Esto generará  una clave publica y una privada, si no hay incompatibilidades de nombre con otras claves creadas anteriormente dejar el directorio y nombre por defecto y no poner password. 
+Esto generará  una clave publica y una privada, si no hay incompatibilidades de nombre con otras claves creadas anteriormente dejar el directorio y nombre por defecto y no poner password.
 
 En el directorio por defecto dejará dos ficheros
 
