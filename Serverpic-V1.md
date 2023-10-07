@@ -787,6 +787,20 @@ La descripción de los parámetros es la siguiente
 	--server.port.- Puerto donde escucha el servidor html. Si se omite su valor es 7001
 	--serverpic.puero.- Puerto donde escucha serverpic. Si se omite, su valor es 7000
 	--MUNDO.- MUNDO en el que se quiere el servidor, podría ser uno por usuario o por instalación
+	--hostname.- Nombre del host donde se hospeda el servidor
 	--spring.profiles.active.- Variable para habilitar Serverpic como multiservidor
 	--log-driver.- Utiliza un controlador de registro diferente al predeterminado de Docker (json)
 	--log-opt max-size.- Longitud máxima del fichero de registro
+
+En cada mundo, uno y solo uno de los servidores de un **Mundo** debe gestionar Telegram por lo que debe añadirse un nuevo parametro a SPRING_PROFILES_ACTIVE en la ejecución del Docker del servidor encargado de telegram, así el campo en la ejecución del Docker del servidor encargado de Telegram quedará de la siguiente forma
+
+	"SPRING_PROFILES_ACTIVE=mq,dns,telegram"
+
+De igual forma, uno y solo uno de los servidores de un **Mundo** debe gestionar Cron de ese **Mundo**, al Servidor seleccionado se le debe añadir un  nuevo parametro a  SPRING_PROFILES_ACTIVE en la ejecución.
+
+	"SPRING_PROFILES_ACTIVE=mq,dns,cron"
+
+Si en el servidor coincide la gestión de Telegram y Cron
+
+	"SPRING_PROFILES_ACTIVE=mq,dns,telegram,cron"
+
