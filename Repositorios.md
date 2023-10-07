@@ -45,7 +45,7 @@ Actualmente, la aplicación de escritorio de **GitHub**  es mucho mas sencilla d
 Ahora ya no nos serviran las claves generadas con **PuTTY Key Generator** por que **ssh-agent** de windows no reconoce el formato.
 Generamos nuevas claves de la siguiente forma
 
-En el direcotrio **C:\Users\<Usuario>\.ssh** teclear
+En el direcotrio **C:\Users\<Usuario>\\.ssh** teclear
 
     ssh-keygen -t rsa
 
@@ -68,6 +68,28 @@ Podemos comprobar que **ssh-agent** ha registrado la clave tecleando
 
     ssh-add -l
 
+Para ilustrar como funciona ssh-agent se ha extraido esta explicación de la pagina https://juncotic.com/ssh-agent-que-es-y-como-funciona/
 
+![](Imagenes/GitSourcetree/ssh_agent_exchange-1.jpg)
 
-    
+Primero que nada hay que aclarar un punto importante: las claves públicas y privadas de SSH están destinadas a autenticar al usuario, NO a cifrar el contenido del tráfico.
+
+Desde el punto de vista del servidor SSH, el protocolo funciona de la siguiente manera (muy breve y resumido):
+
+```
+El cliente le da su clave pública.
+
+El servidor genera un mensaje denominado Key Challenge, y lo envía al cliente para realizar la verificación de identidad.
+
+El cliente usa la clave privada para realizar la verificación, y responde al servidor.
+
+El servidor constata la veracidad del Key Challenge del cliente.
+
+El servidor ahora sabe que el cliente es quien dice ser y establece el túnel.
+
+```
+Luego de esto se generan claves simétricas efímeras para el intercambio de tráfico cifrado.
+
+Ahora bien, cuando decimos que el cliente usa su clave privada para generar la firma, en realidad «pide» al ssh-agent la firma del mensaje, y el ssh-agent, que tiene acceso a la clave privada, lo firma y la devuelve.
+
+Aquí es donde radica la fortaleza del protocolo cuando se hace uso de ssh-agent: el servicio SSH deja de estar en contacto directo con las claves privadas, que pasan a estar gestionadas por un servicio independiente.    
