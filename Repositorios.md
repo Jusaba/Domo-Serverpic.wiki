@@ -5,7 +5,7 @@ Partimos de que tenemos una cuenta creada, en nuestro caso, tenemos una cuanta d
 Para la gestión de **git** en local nos hemos decantado por **Sourcetree**.
 
 En los siguientes apartados se va a detallar como crear un repositorio en la cuenta de **github** y como se va a enlazar con **sourcetree** para ir actualizando el repositorio desde calquier ordenador pero antes, es necesario unos pasos previos de configuración.
-
+## SourceTree
 ## Configuración previsa Github <-> SourceTree 🛠️
 
 Antes de  incluir cualquier repositorio, lo primero que debemos hacer es decir a **SourceTree** que vamos a enlzar con **Github** por SSH, para ello, el menu, en la opcion **Tools**, seleccionamos **Create or import SSH Keys**, se nos abre **PuTTY Key Generator**
@@ -38,3 +38,36 @@ Por último, tenemos que decir  a **SorcTree** que debe utilizar SSH para comuni
 
 Con esto ya tenemos establecido la consxión SSH entre **SourceTree** y **Github**
 y pasamos a crear y sincronizar nuestro primer repositorio.
+
+## Github Desktop
+
+Actualmente, la aplicación de escritorio de **GitHub**  es mucho mas sencilla de manejar que **SorcTree** por lo que desde Octubre del 23 dejamos de utilizar **SorcTree** y pasamos a **Github Desktop**
+Ahora ya no nos serviran las claves generadas con **PuTTY Key Generator** por que **ssh-agent** de windows no reconoce el formato.
+Generamos nuevas claves de la siguiente forma
+
+En el direcotrio **C:\Users\<Usuario>\.ssh** teclear
+
+    ssh-keygen -t rsa
+
+Nos preguntara nombre y si queremos password, en el nombre ponemos por ejemplo Git para identificar los ficheros
+
+Esto generará un par de claves Publica/Privada
+
+    Git
+    Git.pub
+
+Para activar estas claves , tenemos que registrar la clave publica en **GitHub** tal como se detallo en **SorcTree**, añadiendo una nueva clave ssh en el menú y copiando el contenido de Git.pub.
+
+En el terminal de windows tendremos que agregar la clave privada a **ssh-agent**. Es posible que el servicio este desactivado por lo que lo primero que se ha de hacer es activarlo en **Servicios** de windows y luego teclear:
+
+    ssh-add C:\Users\<Usuario>\.ssh\Git
+
+Con eso se añadirá la clave privada **ssh-agent** y ahora  **Github Desktop** ya podrá operar con **GitHub** sin problemas.
+
+Podemos comprobar que **ssh-agent** ha registrado la clave tecleando
+
+    ssh-add -l
+
+
+
+    
