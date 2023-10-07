@@ -804,3 +804,12 @@ Si en el servidor coincide la gestión de Telegram y Cron
 
 	"SPRING_PROFILES_ACTIVE=mq,dns,telegram,cron"
 
+
+Será deseable que los contenedores arranquen automaticamente cuando arranaca la máquina por lo que en el arranque  habrá que incluir 
+
+    --restart=always o --restart unless-stopped
+
+Si queremos que todos los contenedores que ya están correindo tengan esta particularidad, en el terminal de la máquina en cuenstión teclearemos
+
+     docker update --restart unless-stopped $(docker ps -q)
+

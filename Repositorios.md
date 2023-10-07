@@ -5,8 +5,8 @@ Partimos de que tenemos una cuenta creada, en nuestro caso, tenemos una cuanta d
 Para la gestión de **git** en local nos hemos decantado por **Sourcetree**.
 
 En los siguientes apartados se va a detallar como crear un repositorio en la cuenta de **github** y como se va a enlazar con **sourcetree** para ir actualizando el repositorio desde calquier ordenador pero antes, es necesario unos pasos previos de configuración.
-## SourceTree
-## Configuración previsa Github <-> SourceTree 🛠️
+
+## Configuración previa Github <-> SourceTree 🛠️
 
 Antes de  incluir cualquier repositorio, lo primero que debemos hacer es decir a **SourceTree** que vamos a enlzar con **Github** por SSH, para ello, el menu, en la opcion **Tools**, seleccionamos **Create or import SSH Keys**, se nos abre **PuTTY Key Generator**
 
@@ -39,7 +39,8 @@ Por último, tenemos que decir  a **SorcTree** que debe utilizar SSH para comuni
 Con esto ya tenemos establecido la consxión SSH entre **SourceTree** y **Github**
 y pasamos a crear y sincronizar nuestro primer repositorio.
 
-## Github Desktop
+## Configuración previa Github <-> Github Desktop 🛠️
+
 
 Actualmente, la aplicación de escritorio de **GitHub**  es mucho mas sencilla de manejar que **SorcTree** por lo que desde Octubre del 23 dejamos de utilizar **SorcTree** y pasamos a **Github Desktop**
 Ahora ya no nos serviran las claves generadas con **PuTTY Key Generator** por que **ssh-agent** de windows no reconoce el formato.
