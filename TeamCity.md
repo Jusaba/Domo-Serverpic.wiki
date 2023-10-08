@@ -8,6 +8,8 @@ Existen tres suscripciones para su uso, en nuestro caso nos decantamos por la op
 
 Para Serverpic, el host donde vamos a ubicar TeamCity es  lleida.jusaba.es en el puerto 8111
 
+### Servidor
+
 para la instalación del servidor se ha utilizado un contenedor docker y se ha inicializado de la siguiente forma
 
 ```
@@ -17,7 +19,11 @@ para la instalación del servidor se ha utilizado un contenedor docker y se ha i
     jetbrains/teamcity-server
 ```
 
-Aunque es posible utilizar tres agentes, de entrada utilizaremos uno solo en la misma máquina, para inicializar el contenedor se ha utilizado lo siguiente
+Es posible utilizar tres agentes, de entrada utilizaremos uno en contenedor docker solo en la misma máquina y otro directamente en el sistema ( sin contenedor ).
+
+### Agente en Docker
+
+Para inicializar el contenedor se ha utilizado lo siguiente
 ```
   docker run -d --name teamcity-agent-instance \
    -e SERVER_URL="http://server:8111" --link server  \
@@ -45,9 +51,36 @@ Comprobar que el fichero **/data/teamcity_agent/conf** tiene actualizados todos 
 
 Salir del contenedor con **Ctrl + D**
 
-Ahora ya podemos acceder a TeamCity via web en http://lleida.jusaba.es:8111 con el usuario **admin** y el password de costumbre.
+### Agente en el sistema
 
-Comprobar que el Agente esta disponible, en la barra superior de la pagina aparecera un **1** en la opcion **Agents**
+En principio se había utilizado el Agente Docker y habia funcionado perfectamente pero dio problemas cuando se intento utilizar para hacer buildx utilizando otro contenedor (buildkitd), por ello, se ha optado por tener un agente instalado en el sistema directamente de esta forma se consigue hacer build manejando otros contenedores sin ningun problema
+Lo primero que tenemos que hacer es bajar el agente en un directorio creado para tal fin, descomprimirlo y configurarlo, antes de configurarlo es aconsejable hacer una copia del fichero original de configuracion
+
+```
+    mkdir TeamcityAgent
+    cd TeamcityAgent 
+    curl http://lleida.jusaba.es:8111/update/buildAgent.zip --output agent.zip
+    unzip agent.zip
+    cd conf
+    cp buildAgent.dist.properties buildAgent.properties
+``` 
+    Para poner en marcha el Agente, desde el directorio TeamcityAgent proceder de la siguiente forma
+
+```
+    cd bin
+    chmod 777 agent.sh 
+    ./agent.sh start
+```
+
+Ahora ya podemos acceder a TeamCity via web en http://lleida.jusaba.es:8111 con el usuario **admin** y el password de costumbre e incorporar los agentes.
+
+Habilitar el/los agentes y comprobar que  estan disponibles, en la barra superior debe a parecer un  **1 o 2** en la opcion **Agents**
+
+![](Imagenes/TeamCityGit/TeamCityAgentes.jpg)
+
+Pulsando en el icono de Agentes se accede a la configuracion de los agentes, en el Pool se pueden activar/desactivar y etrando en cada uno de ellos se puede acceder a caracteristicas indiciduales.
+
+![](Imagenes/TeamCityGit/TeamCityAgentes_1.jpg)
 
 Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con GitHub, para conseguirlo se han de realizar las configuraciones en ambas aplicaciones según el detalle de los siguientes capitulos. Por un lado tendremos que configurar [GitHub](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity) y por otro, deberemos configurar [TeamCity](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-TeamCity-para-enlazar-con-Git)
 
