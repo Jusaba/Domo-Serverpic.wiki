@@ -59,7 +59,11 @@ Esto generará un par de claves Publica/Privada
 
 Para activar estas claves , tenemos que registrar la clave publica en **GitHub** tal como se detallo en **SorcTree**, añadiendo una nueva clave ssh en el menú y copiando el contenido de Git.pub.
 
-En el terminal de windows tendremos que agregar la clave privada a **ssh-agent**. Es posible que el servicio este desactivado por lo que lo primero que se ha de hacer es activarlo en **Servicios** de windows y luego teclear:
+En el terminal de windows tendremos que agregar la clave privada a **ssh-agent**. Es posible que el servicio este desactivado por lo que lo primero que se ha de hacer es activarlo, para ello en **Servicios** de windows debe ponerse  **OpenSSHy Autthentication Agent** en inicio automatico y desde **PowerShwll** teclear:
+
+    Start-Service ssh-agent
+
+ Ahora ya, desde una ventana **CMD* escribir:   
 
     ssh-add C:\Users\<Usuario>\.ssh\Git
 
