@@ -86,4 +86,42 @@ Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con Git
 
 
 
+### Agente Remoto 
+
+Puede ser que interese tener un agente en una máquina remota con el objetivo de descargar la local o aproverchar la potencia de otra máquina.
+Lo primero que se debe hacer es instalar el Agente en el sisteema remoto tal como se ha descrito en el apartado anterior 
+
+```
+    mkdir TeamcityAgent
+    cd TeamcityAgent 
+    curl http://lleida.jusaba.es:8111/update/buildAgent.zip --output agent.zip
+    unzip agent.zip
+    cd conf
+    cp buildAgent.dist.properties buildAgent.properties
+``` 
+Ahora debemos editar el fichero de configuración y en la  linea
+
+    serverUrl=http://localhost:8111/
+
+deberemos especificar donde se encuentra el servidor de Teamcity, en nuestro caso quedaría
+
+    serverUrl=http://lleida.jusaba.es:8111/
+
+y en la linea
+
+    name=
+
+Le pondremos el nombre que queremos asignar a este agente
+
+    name=Remoto
+
+ya solo queda poner en marcha el Agente
+
+```
+    cd bin
+    chmod 777 agent.sh 
+    ./agent.sh start
+```
+
+Ahora en el servidor tendremos que habilitar y autorizar el Agente tal como se hizo en el apartado anterior
 
