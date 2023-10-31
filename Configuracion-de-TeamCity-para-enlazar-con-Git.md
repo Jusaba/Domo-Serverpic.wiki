@@ -2,7 +2,16 @@ En la pantalla principal de **TeamCity**, accedemos a **Administration**
 
 ![](Imagenes/TeamCityGit/TaeamCityGitAdministration.jpg)
 
-y desde ahí, en el menú de la izquierda vamos a **Projects** y seleccionamos **Root Project**
+En la mayoría de los casos, TeamCity detecta automáticamente  su propia URL y la establece como URL del servidor,  sin embargo, a veces la detección automática no es posible se debe  especificar la URL del servidor, para eso, vamos a la opción **Global Settings** en el menu de la izquierda
+
+![](Imagenes/TeamCityGit/TaeamCityTaeamCityGitAdministrationUrl.jpg)
+
+Ahora debemos asegurarnos que  el campo Server URL contiene el nombre del servidor donde se aloja Teamcity y si no es así, es necesario modificarlo
+
+![](Imagenes/TeamCityGit/TaeamCityTaeamCityGitUrl.jpg)
+
+Ahora debemos configurar los datos generales para todos los proyector, volvemos
+al menú de la izquierda,  vamos a **Projects** y seleccionamos **Root Project**
 
 ![](Imagenes/TeamCityGit/TaeamCityGitAdministration_1.jpg)
 
