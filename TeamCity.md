@@ -82,8 +82,6 @@ Pulsando en el icono de Agentes se accede a la configuracion de los agentes, en 
 
 ![](Imagenes/TeamCityGit/TeamCityAgentes_1.jpg)
 
-Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con GitHub, para conseguirlo se han de realizar las configuraciones en ambas aplicaciones según el detalle de los siguientes capitulos. Por un lado tendremos que configurar [GitHub](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity) y por otro, deberemos configurar [TeamCity](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-TeamCity-para-enlazar-con-Git)
-
 
 
 ### Agente Remoto 
@@ -123,5 +121,8 @@ ya solo queda poner en marcha el Agente
     ./agent.sh start
 ```
 
-Ahora en el servidor tendremos que habilitar y autorizar el Agente tal como se hizo en el apartado anterior
+En el servidor tendremos que habilitar y autorizar el Agente tal como se hizo en el apartado anterior
+
+
+Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con GitHub, para conseguirlo se han de realizar las configuraciones en ambas aplicaciones según el detalle de los siguientes capitulos. Por un lado tendremos que configurar [GitHub](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity) y por otro, deberemos configurar [TeamCity](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-TeamCity-para-enlazar-con-Git)
 
