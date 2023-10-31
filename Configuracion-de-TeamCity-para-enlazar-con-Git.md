@@ -8,7 +8,7 @@ En la mayoría de los casos, TeamCity detecta automáticamente  su propia URL y 
 
 Ahora debemos asegurarnos que  el campo Server URL contiene el nombre del servidor donde se aloja Teamcity y si no es así, es necesario modificarlo
 
-![](Imagenes/TeamCityGit/TaeamCityGitUrl.jpg)
+![](Imagenes/TeamCityGit/TeamCityGitUrl.jpg)
 
 Ahora debemos configurar los datos generales para todos los proyector, volvemos
 al menú de la izquierda,  vamos a **Projects** y seleccionamos **Root Project**
