@@ -98,22 +98,22 @@ Queda un último paso en la configuracion del proyecto, vamos al **Build** del p
 
 ![](Imagenes/TeamCityGit/TaeamCityGitTrigger_1.jpg)
 
-Desde el menu de configuración del **build**, accedemos a **Triggers** y añadimos un nuevo **Trigger** pulsando el boton **Add new trigger** y enb el desplegable seleccionamos **VCS Trigger** 
+Desde el menu de configuración del **build**, accedemos a **Triggers** y añadimos un nuevo **Trigger** pulsando el boton **Add new trigger** y en el desplegable seleccionamos **VCS Trigger** 
 
 ![](Imagenes/TeamCityGit/TaeamCityGitTrigger_2.2.jpg)
 
-Añadimos una nueva condicion para que se ignore la accion de **Command Line** cua ndo en el texto de **commit** aparezca la palabra **skip**, para eso. pulsamos el boton **Add new rule** , aparece una ventana y la rellenamos con los siguientes datos.
+Añadimos una nueva condicion para que se ignore la accion de **Command Line** cuando en el texto de **commit** aparezca la palabra **skip**, para eso, pulsamos el boton **Add new rule** , aparece una ventana y la rellenamos con los siguientes datos.
 
 ![](Imagenes/TeamCityGit/TaeamCityGitTrigger_4.jpg)
 
 En **File wildcard** se graba el patron -:comment=(.*?)skip(.*?):**
 
-Una vez añadido nos aparece la siguiente pantalla, pulsando sobre **Save** quedará grabado el nuevo **Trigger**
+Una vez añadido nos aparece la siguiente pantalla.
 
 ![](Imagenes/TeamCityGit/TaeamCityGitTrigger_5.jpg)
 
 
-Pulsamos **Save** y de esta forma, cuando el comentario de un **commit** contenga el texto **[skip]**, teamCity no ejecutara el proceso **Build**
+Pulsamos **Save** y de esta forma, cuando el comentario de un **commit** contenga el texto **skip**, teamCity no ejecutara el proceso **Build**
 
 Estas operaciones deben realizarse con cada nuevo proyecto de TeamCity
 
