@@ -543,7 +543,7 @@ Una vez descargado, lo descompimiremos
 
 	sudo dpkg -i ServerPic.deb
   
-Por defecto el servidor escuchara en el puerto 2001, podemos cambiar ese puerto editando dos líneas del ficher o** /usr/local/bin/serverpic.s**h con
+Por defecto el servidor escuchara en el puerto 2001, podemos cambiar ese puerto editando dos líneas del fichero **/usr/local/bin/serverpic.sh**  con
 
 	sudo nano /usr/local/bin/serverpic.sh
 

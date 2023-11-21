@@ -11,7 +11,7 @@ Ahora,  en /home/pi descargaremos los ficheros **Instalacion.sh** y **configurac
 	wget https://www.dropbox.com/s/k78qy95ja3nnt2q/configuracion
 
   
-**Instalación.sh** es el fichero bash que se encarga de todo el proceso, personalizado la instalación según los datos contenidos en **configuracion**. Es aconsejable echar un vistazo al fichero, es posible que con nuevas versiones delos paquetes software, este instalador podría falla pero, con un poco de esfuerzo se podría modificar parar solucionar esos problemas de instalación 
+**Instalación.sh** es el fichero bash que se encarga de todo el proceso, personalizado la instalación según los datos contenidos en **configuracion**. Es aconsejable echar un vistazo al fichero, es posible que con nuevas versiones de los paquetes software, este instalador podría fallar pero, con un poco de esfuerzo se podría modificar parar solucionar esos problemas de instalación 
 
 El fichero **configuracion** se debe editar con los datos con los que precisamos para nuestra instalación 
 

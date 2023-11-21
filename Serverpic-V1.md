@@ -52,7 +52,8 @@ Como existen bastantes comandos, se distribuyen en los siguientes bloques:
 * 5. [Variable](#id5)
 * 6. [Comando](#id6)
 * 7. [Cron](#id7)
-* 7. [HTML](#id8)
+* 8. [Mundo](#id8)
+* 9. [HTML](#id9)
 
 
 
@@ -227,7 +228,7 @@ Para utilizar este servicio es necesario tener una cuanta Pushover, más informa
 			Sonido.- Sonido del aviso cuando se reciba en un dispositivo ( lista de sonidos enPushover)
 ```
 ```
- sendpush
+- sendpush
 	
 	Manda una alerta push a un cliente registrado en el servidor
 
@@ -353,32 +354,32 @@ Comando se utiliza para crear una lista de comandos que se ejecutaran de forma s
 ```
 - Comando
 
-		Opciones:
+	Opciones:
 		
-			comando-:-add-:-<Nombre Lista>-:-<comando1>&<comando2>&..&<comandoN> 
+		comando-:-add-:-<Nombre Lista>-:-<comando1>&<comando2>&..&<comandoN> 
 			
 			Crea una lista de comandos 
 
-				Nombre Lista.- Nombre que se asigna a la lista de comandos
-				comando1.-  Comandos que integran la lista y que se ejecutarán en orden secuencial
-				comando2.-
-				    .
-					.
-				comandoN.-	
+			Nombre Lista.- Nombre que se asigna a la lista de comandos
+			comando1.-  Comandos que integran la lista y que se ejecutarán en orden secuencial
+			comando2.-
+			    .
+				.
+			comandoN.-	
 
-			comando-:-delete-:-<Nombre Lista>
+		comando-:-delete-:-<Nombre Lista>
 			
 			Borra una lista de comandos
 
-				Nombre Lista.- Nombre de la lista de comandos que se desea borrar
+			Nombre Lista.- Nombre de la lista de comandos que se desea borrar
 
-			comando-:-exec-:-<Nombre Lista>
+		comando-:-exec-:-<Nombre Lista>
 			
 			Ejecuta una lista de comandos
 
-				Nombre Lista.- Nombre de la lista de comandos que se desea ejecutar
+			Nombre Lista.- Nombre de la lista de comandos que se desea ejecutar
 			
-			comando-:-show
+		comando-:-show
 			
 			Visualiza la lista de comandos registrados en el servidor
 
@@ -386,41 +387,64 @@ Comando se utiliza para crear una lista de comandos que se ejecutaran de forma s
 ### Cron<a name="id7"></a>
 Cron se utiliza para añadir funcionalidades de temporizacion a los dispostivios de Serverpic.
 
+```
 - cron 
 
-		Opciones
+	Opciones
 
-			cron-:-add-:-<Nombre Cron>-:-<Patron temporizacion>-:-<Comando>
+		cron-:-add-:-<Nombre Cron>-:-<Patron temporizacion>-:-<Comando>
 
-				Crea una nueva tarea cron 
+			Crea una nueva tarea cron 
 
-					Nombre Cron.- Nombre que se asigna a la tarea cron
-					Patron temporizacion.- Patron para la secuencia de temporizacion estilo cron de linux
-					Comando.- Comando que se ejecutará con el patron seleccionado
+				Nombre Cron.- Nombre que se asigna a la tarea cron
+				Patron temporizacion.- Patron para la secuencia de temporizacion estilo cron de linux
+				Comando.- Comando que se ejecutará con el patron seleccionado
 
 					Ejemplo:
 
 						cron-:-add-:-luzsalon-:-*/10 * * * * *-:-mensaje-:-luz_comedor-:-Change
 
-			cron-:-delete-:-<Nombre Cron>
+		cron-:-delete-:-<Nombre Cron>
 
-				Borra un cron existente
+			Borra un cron existente
 
-					Nombre Cron.- Nombre de la tarea Cron que se quiere borrar
+				Nombre Cron.- Nombre de la tarea Cron que se quiere borrar
 
 					Ejemplo:
 
 						cron-:-delete-:-luzsalon
 
-			cron-:-list
+		cron-:-list
 
 				Lista todas las tareas cron registradas
+```
 
 
+### Mundo<a name="id8"></a>
+Mundo se utiliza para notificar alarmas de caida de nodos dentro de un mundo
+Se establece un umbral de servidores minimos y cuando una caida provoca que el numero de servidores activos esta por debajo del umbral, notifica la alarma a los usuarios seleccionados de de Telegram.
 
+```
+-mundo
 
+	Opciones
 
-### Html<a name="id8"></a>
+		mundo
+
+			Devuelve la información del umbral de servidores y de los usuarios de Telegram habilitados para recibir la alarma
+
+			<Numero Servidores>-:-<Usuario Telegram 1>-:-...-:-<Usuario Telegram N>
+		
+		mundo-:-<Numero Servidores>-:-<Usuario Telegram 1>-:-...-:-<Usuario Telegram N>
+
+			Registra los parametros bajo los que el sistema debe enviar avisos de desconexion de servidores
+
+			Numero Servidores.- Umbral de alarma para aviso de caida critica de servidores
+			Usuario Telegram N.- Usuarios de telegram que recibiran la notificación.
+
+```
+
+### Html<a name="id9"></a>
 Serverpic V1 ademas de las funcionalidades via socket tiene otras funcionalidades via web. Estas otras funcionalidades se han creado para facilitar al acceso a Serverpic via web y poder implantar controles desde **html** y **js**
 
 Las facilidades disponibles son las siguientes:
