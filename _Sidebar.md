@@ -25,7 +25,7 @@
 	* [VSCode][VSCode]
 
 
-[home]: https://github.com/Jusaba/Domo-Serverpic.wiki.git
+[home]: https://github.com/Jusaba/Domo-Serverpic/wiki
 [historia]: https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-Historia
 [Serverpic]:  https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic
 [Dispositivos]: https://github.com/Jusaba/Domo-Serverpic/wiki/Dispositivos
