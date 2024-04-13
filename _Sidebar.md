@@ -16,6 +16,7 @@
 	* [Alimentador USB][AlimentadorUSB]
 	* [SonOff S20][SonOffS20]
 * [Infraestrucutra][Infraestructura]
+    * [Servidor DNS][ServidorDNS]   
 	* [Repositorios][Repositorios]
 		* [github][github]
 		* [sourcetree][sourcetree]
@@ -41,6 +42,7 @@
 [v1Instalacion]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id12
 [v1Ejecucion]:https://github.com/Jusaba/Domo-Serverpic/wiki/Serverpic-V1#id16
 [Infraestructura]:https://github.com/Jusaba/Domo-Serverpic/wiki/Infraestructura
+[ServidorDNS]:https://github.com/Jusaba/Domo-Serverpic/wiki/ServidorDNS
 [TeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/TeamCity
 [ConfiguracionGit]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity
 [ConfiguracionTeamCity]:https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-TeamCity-para-enlazar-con-Git
