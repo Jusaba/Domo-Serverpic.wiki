@@ -1,8 +1,10 @@
 Un componente de la infrastructura fundamental es el **Servidor de DNS**. Es este capitulo descirbiremos que papel juega el servidor, su isntalación y su configuración de acuerdo a los siguientes apartados
 
 
-* 1. [Comandos Genericos del Servidor](#id1)
-
+* 1. [Principio de funcionamiento del servidor DNS](#id1)
+* 2. [Instalacion](#id2)
+  3. [Configuracion](#id3)
+  
 ## Principio de funcionamiento del servidor DNS <a name="id1"></a>
 
 Como se detalló cuando se describió el principio de funcionamiento de Serverpic V1, la dirección **IP** de **mundo** va cambiando y va adoptando de forma ciclica cada una de las direeciones de los distintos servidores que soportan el **mundo**.
@@ -14,11 +16,15 @@ Cuando el sistema arranca, el mundo **micasa.serverpic.es** adopta la dirección
 
 En este sistema juega un papel imprescindible el **servidor de DNS**  
 
+## Instalacion <a name="id2"></a>
+
 El **servidor de DNS**  se soporta en **minidyndns** de **arkanis**. Para detalles de este software se puede acceder al repositorio en https://github.com/arkanis/minidyndns .
 
-Hay dos servidores que se habilitan como **servidor de DNS**, para nuestro ejemplo **dns1.com** y **dns2.com**. 
+Hay dos Host que se habilitan como **servidor de DNS**, para nuestro ejemplo **dns1.com** y **dns2.com**. 
 
-Instalamos el paquete por ejemplo en **/home/pi/minidyndns**,  una vez instalado copiamos los ficheros **config.example.yml** y **db.example.yml** a **config.yml** y **db.yml**
+Instalamos el paquete del repositorio en por ejemplo  **/home/pi/minidyndns**,  una vez instalado copiamos los ficheros **config.example.yml** y **db.example.yml** a **config.yml** y **db.yml**
+
+## Configuracion <a name="id3"></a>
 
 Ahora, para configurar el servidor lo primero es decirle que dominio vamos a utilizar, para eso, accedemos a **config.yml** y  ponemos nuestro dominio **serverpic.es**
 
