@@ -9,15 +9,29 @@ Existen tres suscripciones para su uso, en nuestro caso nos decantamos por la op
 Para Serverpic, el host donde vamos a ubicar TeamCity es  lleida.jusaba.es en el puerto 8111
 
 ### Servidor
-
-para la instalación del servidor se ha utilizado un contenedor docker y se ha inicializado de la siguiente forma
+Para poner en marcha el servidor **teamcity**, antes de nada creamos los directorios que usaremos como volumnes en
 
 ```
-  docker run -d --name server -v /Users/oscar/teamcity/data:/data/teamcity_server/datadir \
-    -v /Users/oscar/teamcity/logs:/opt/teamcity/logs  \
+    /home/pi/teamcity/logs
+    /home/pi/teamcity/data
+```
+
+y les daremos autporización de acceso total
+
+```
+    chmod 777 /home/pi/teamcity/logs/
+    chmod 777 /home/pi/teamcity/data/
+```
+
+por ultimo, arrancamos el contenedor
+
+```
+  docker run -d --name server -v /home/pi/teamcity/data:/data/teamcity_server/datadir \
+    -v /home/pi/teamcity/logs:/opt/teamcity/logs  \
     -p 8111:8111 \
     jetbrains/teamcity-server
 ```
+
 
 Es posible utilizar tres agentes, de entrada utilizaremos uno en contenedor docker solo en la misma máquina y otro directamente en el sistema ( sin contenedor ).
 

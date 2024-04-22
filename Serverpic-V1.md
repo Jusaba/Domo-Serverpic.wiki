@@ -431,13 +431,15 @@ Se establece un umbral de servidores minimos y cuando una caida provoca que el n
 
 		mundo
 
-			Devuelve la información del umbral de servidores y de los usuarios de Telegram habilitados para recibir la alarma
+			Devuelve la información del umbral de servidores y de los usuarios de Telegram habilitados 
+			para recibir la alarma
 
 			<Numero Servidores>-:-<Usuario Telegram 1>-:-...-:-<Usuario Telegram N>
 		
 		mundo-:-<Numero Servidores>-:-<Usuario Telegram 1>-:-...-:-<Usuario Telegram N>
 
-			Registra los parametros bajo los que el sistema debe enviar avisos de desconexion de servidores
+			Registra los parametros bajo los que el sistema debe enviar avisos de desconexion 
+			de servidores
 
 			Numero Servidores.- Umbral de alarma para aviso de caida critica de servidores
 			Usuario Telegram N.- Usuarios de telegram que recibiran la notificación.
@@ -485,8 +487,18 @@ Las facilidades disponibles son las siguientes:
 					"hostname": "jusaba_com",
 					"ultimoValor": "Off",
 					"lastCommand": "Latido",
-					"version": "92"
-				}
+					"version": "92",
+					"avisoDesconexion": "Julian",
+					"valores": {
+      					"Frecuencia": "50.00",
+      					"Amperimetro": " 0.32",
+    					"FactorPotencia": "0.49",
+    					"Potencia": "  36.90",
+    					"Energia": "  5128.64",
+    					"Voltimetro": "235.30"
+					}
+				}	
+
 	No es necesario describir cada uno de los campos por ser evidente
 
 	Como alternativa, si se el solicita un solo cliente, se obtendrán los datos solo de ese 
@@ -508,7 +520,7 @@ Las facilidades disponibles son las siguientes:
 						   ( el Puerto web es el puerto de serverpic + 1 ) 	
 				Destinatario .- Dispositivo/Cliente al que se le quiere enviar el mensaje
 				Orden .- COntenido del mensaje que se desea enviar
-
+===============================================
 - variables
 
 	Desde html se ha creado una facilidad para manejar las variables de un dispositivo
