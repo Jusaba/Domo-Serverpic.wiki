@@ -504,11 +504,23 @@ En primer lugar, al igual que en el apartado anterior, se procederá según se d
 
 Una vez preparado el equipo, se intalará **Docker**
 
-	sudo apt-get update -y
-	sudo curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -	
-	sudo curl -sSL https://get.docker.com/ | sh
-	sudo groupadd docker
-	sudo usermod -aG docker pi
+Primero actualizamos el sisterma
+
+	apt update && sudo apt upgrade
+
+Luego instalamos **curl**
+
+	apt-get install curl
+
+Después instalamos **Docker**
+
+	apt-get install ca-certificates curl gnupg lsb-release
+	mkdir -p /etc/apt/keyrings
+	curl -fsSL https://download.docker.com/linux/debian/gpg |  gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+	curl -fsSL https://download.docker.com/linux/debian/gpg |  apt-key add -	
+	curl -sSL https://get.docker.com/ | sh
+	groupadd docker
+	usermod -aG docker pi
 
 Ya tenemos instalado **Docker** y además se ha instalado como servicio, para habilitarlo ( el servicio )
 

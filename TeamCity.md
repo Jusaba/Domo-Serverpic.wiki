@@ -68,12 +68,39 @@ Salir del contenedor con **Ctrl + D**
 ### Agente en el sistema
 
 En principio se había utilizado el Agente Docker y habia funcionado perfectamente pero dio problemas cuando se intento utilizar para hacer buildx utilizando otro contenedor (buildkitd), por ello, se ha optado por tener un agente instalado en el sistema directamente de esta forma se consigue hacer build manejando otros contenedores sin ningun problema
-Lo primero que tenemos que hacer es bajar el agente en un directorio creado para tal fin, descomprimirlo y configurarlo, antes de configurarlo es aconsejable hacer una copia del fichero original de configuracion
+Para instalar el Agente es necesario tener instalado **JDK**. Hemos instalado en **Debian 10** el paquete **jdk-17**
 
 ```
-    mkdir TeamcityAgent
-    cd TeamcityAgent 
-    curl http://lleida.jusaba.es:8111/update/buildAgent.zip --output agent.zip
+    mkdir /home/pi/AgentTeamcity
+    cd /home/pi/AgentTeamcity
+    wget https://download.oracle.com/java/17/latest/jdk-17_linux-x64_bin.deb
+    apt install ./jdk-17_linux-x64_bin.deb
+'''
+
+Configuramos el entorno Java
+
+```
+    cat <<EOF | tee /etc/profile.d/jdk.sh
+    export JAVA_HOME=/usr/lib/jvm/jdk-17/
+    export PATH=\$PATH:\$JAVA_HOME/bin
+    EOF
+```
+
+Verificamos que la instalación es correcta
+
+```
+    source /etc/profile.d/jdk.sh
+    java -version
+```
+
+Lo primero que tenemos que hacer es bajar el agente en un directorio creado para tal fin, descomprimirlo y configurarlo, antes de configurarlo es aconsejable hacer una copia del fichero original de configuracion
+
+Para bajar el agente lo haremos desde el host donde se encuentra el servidor Teamcity, en este caso en  **localhost**.
+
+```
+    
+    cd /home/pi/AgentTeamcity
+    curl http://localhost:8111/update/buildAgent.zip --output agent.zip
     unzip agent.zip
     cd conf
     cp buildAgent.dist.properties buildAgent.properties
