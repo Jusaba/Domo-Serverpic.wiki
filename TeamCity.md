@@ -75,7 +75,7 @@ Para instalar el Agente es necesario tener instalado **JDK**. Hemos instalado en
     cd /home/pi/AgentTeamcity
     wget https://download.oracle.com/java/17/latest/jdk-17_linux-x64_bin.deb
     apt install ./jdk-17_linux-x64_bin.deb
-'''
+```
 
 Configuramos el entorno Java
 
@@ -93,7 +93,7 @@ Verificamos que la instalación es correcta
     java -version
 ```
 
-Lo primero que tenemos que hacer es bajar el agente en un directorio creado para tal fin, descomprimirlo y configurarlo, antes de configurarlo es aconsejable hacer una copia del fichero original de configuracion
+Ahora tenemos que  bajar el agente en un directorio creado para tal fin, descomprimirlo y configurarlo, antes de configurarlo es aconsejable hacer una copia del fichero original de configuracion
 
 Para bajar el agente lo haremos desde el host donde se encuentra el servidor Teamcity, en este caso en  **localhost**.
 
@@ -105,7 +105,9 @@ Para bajar el agente lo haremos desde el host donde se encuentra el servidor Tea
     cd conf
     cp buildAgent.dist.properties buildAgent.properties
 ``` 
+
     Para poner en marcha el Agente, desde el directorio TeamcityAgent proceder de la siguiente forma
+
 
 ```
     cd bin
@@ -119,7 +121,7 @@ Habilitar el/los agentes y comprobar que  estan disponibles, en la barra superio
 
 ![](Imagenes/TeamCityGit/TeamCityAgentes.jpg)
 
-Pulsando en el icono de Agentes se accede a la configuracion de los agentes, en el Pool se pueden activar/desactivar y etrando en cada uno de ellos se puede acceder a caracteristicas indiciduales.
+Pulsando en el icono de Agentes se accede a la configuracion de los agentes, en el Pool se pueden activar/desactivar y etrando en cada uno de ellos se puede acceder a caracteristicas individuales.
 
 ![](Imagenes/TeamCityGit/TeamCityAgentes_1.jpg)
 
@@ -164,6 +166,12 @@ ya solo queda poner en marcha el Agente
 
 En el servidor tendremos que habilitar y autorizar el Agente tal como se hizo en el apartado anterior
 
+Para poder utilizar los agentes para compilaciones multiplataforma teclearemos el siguiente comando
+
+```
+    docker buildx create --name mibuilder --bootstrap --use
+```
+Esto hará que se baje y se ejecute automaticamente el contenedor **moby/buildkit** que permitira al agente compilar multiplataformas
 
 Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con GitHub, para conseguirlo se han de realizar las configuraciones en ambas aplicaciones según el detalle de los siguientes capitulos. Por un lado tendremos que configurar [GitHub](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity) y por otro, deberemos configurar [TeamCity](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-TeamCity-para-enlazar-con-Git)
 
