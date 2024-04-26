@@ -104,10 +104,10 @@ Para bajar el agente lo haremos desde el host donde se encuentra el servidor Tea
     unzip agent.zip
     cd conf
     cp buildAgent.dist.properties buildAgent.properties
-``` 
 
-    Para poner en marcha el Agente, desde el directorio TeamcityAgent proceder de la siguiente forma
+```
 
+Para poner en marcha el Agente, desde el directorio TeamcityAgent proceder de la siguiente forma
 
 ```
     cd bin
@@ -125,14 +125,13 @@ Pulsando en el icono de Agentes se accede a la configuracion de los agentes, en 
 
 ![](Imagenes/TeamCityGit/TeamCityAgentes_1.jpg)
 
-
-
 ### Agente Remoto 
 
 Puede ser que interese tener un agente en una máquina remota con el objetivo de descargar la local o aproverchar la potencia de otra máquina.
 Lo primero que se debe hacer es instalar el Agente en el sisteema remoto tal como se ha descrito en el apartado anterior 
 
 ```
+
     mkdir TeamcityAgent
     cd TeamcityAgent 
     curl http://lleida.jusaba.es:8111/update/buildAgent.zip --output agent.zip
@@ -140,6 +139,7 @@ Lo primero que se debe hacer es instalar el Agente en el sisteema remoto tal com
     cd conf
     cp buildAgent.dist.properties buildAgent.properties
 ``` 
+
 Ahora debemos editar el fichero de configuración y en la  linea
 
     serverUrl=http://localhost:8111/
@@ -171,6 +171,7 @@ Para poder utilizar los agentes para compilaciones multiplataforma teclearemos e
 ```
     docker buildx create --name mibuilder --bootstrap --use
 ```
+
 Esto hará que se baje y se ejecute automaticamente el contenedor **moby/buildkit** que permitira al agente compilar multiplataformas
 
 Ahora, como se ha comentado anteriormente, es necesario enlazar TeamCity con GitHub, para conseguirlo se han de realizar las configuraciones en ambas aplicaciones según el detalle de los siguientes capitulos. Por un lado tendremos que configurar [GitHub](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-Git-para-incorporar-TeamCity) y por otro, deberemos configurar [TeamCity](https://github.com/Jusaba/Domo-Serverpic/wiki/Configuracion-de-TeamCity-para-enlazar-con-Git)
