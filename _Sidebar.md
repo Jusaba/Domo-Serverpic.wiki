@@ -2,7 +2,7 @@
 * [Home][home]
 * [Un poco de historia][historia]
 * [Serverpic][Serverpic]
-	* [V0][V0]
+	* [V0 (En Desuso)][V0]
 		* Instalación
 			* [Manual][V0InstalacionManual]
 			* [Automática][V0InstalacionAutomatica]
@@ -20,9 +20,10 @@
 	* [Repositorios][Repositorios]
 		* [github][github]
 		* [sourcetree][sourcetree]
-	* [TeamCity][TeamCity]
+	* [TeamCity (En Desuso)][TeamCity]
 		* [Configuracion git][ConfiguracionGit]
 		* [Configuracion TeamCity][ConfiguracionTeamCity]
+	* [Actions][Actions]	
 	* [VSCode][VSCode]
 
 
@@ -50,3 +51,4 @@
 [github]:https://github.com/Jusaba/Domo-Serverpic/wiki/Github
 [sourcetree]:https://github.com/Jusaba/Domo-Serverpic/wiki/Sourcetree
 [VSCode]:https://github.com/Jusaba/Domo-Serverpic/wiki/VSCode
+[Actions]:https://github.com/Jusaba/Domo-Serverpic/wiki/Actions
