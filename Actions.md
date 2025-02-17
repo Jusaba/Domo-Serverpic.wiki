@@ -114,7 +114,7 @@ Pulsamos el boton **Generate New Token** y nos aparece una ventana para generar 
 
 Pulsamos el boton **Generate Token**
 
-![](Imagenes/Actions/ActionsGenerateToken_3.jpg)
+![](Imagenes/Actions/ActionsGenerateToken_4.jpg)
 
 La siguiente pantalla es la presentación de la clave **Token** que necesitaremos para configurar Acceder a los repositorios desde Actions.
 Se debe copiar uy guardar el **Token** porque se necesitará en cada uno de lso repositoriosa los que queramos agregar Actions y ya no podremos volver a obtener el contenido del Token desde Github
