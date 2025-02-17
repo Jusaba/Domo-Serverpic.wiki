@@ -6,6 +6,8 @@ nueva versión y se distribuya entre los dispositivos que utilicen ese software.
 
 Para que Actions actue en GitHub, incluiremos un fichero **build.yml** en **.github\workflows** en nuestra carpeta de trabajo
 
+### build.yml
+
 Como ejemplo, esto sería el  **build.yml** debidamente comentado  para el proyecto **TermostatoM5Dial**
 
 ``` bash
@@ -91,8 +93,13 @@ jobs:
           sh boardlist.sh ${{ github.run_number }} ${{ github.workspace }}
 
 ```
-Como se observa, en **build.yml**, para acceder a otros repositorios utilizamos la variable secreta **gh_token**. Para crear esta variable, 
-vamos a la opcion **Settings**
+Como se observa, en **build.yml**, para acceder a otros repositorios utilizamos la variable secreta **gh_token**.
+En el siguiente apartado se detalla como crear esa variable y como se congfigura el repositorio para que **Actions** pueda actuar.
+
+ ### Configuracion GitHub
+
+Lo primero que debenmos conseguir es el **Token** por si desde el repositorio se debe acceder a otros repositorios de la misma cuenta, para ello, primero vamos a la opcion **Settings** de la cuenta.
+
 
 ![](Imagenes/TeamCityGit/GitTeamCitySetting.jpg)
 
@@ -135,17 +142,28 @@ Ahora, en la pestaña **Secrets** pulsamos el boton **New repository secret**
 
 ![](Imagenes/Actions/ActionsGenerateToken_7.jpg)
 
-Escribimos el nombre del **Token** ( nen nuestro caso **gh_token** ) y escribimos el congtenido del **Token** que habíamso copiado y depositado en un sitio seguro anteriormente.
+Escribimos el nombre del **Token** ( nen nuestro caso **gh_token** ) y escribimos el contenido del **Token** que habíamso copiado y depositado en un sitio seguro anteriormente.
 
-![](Imagenes/Actions/ActionsGenerateToken_7.jpg)
+![](Imagenes/Actions/ActionsGenerateToken_8.jpg)
 
 Pulsamos el boton **Add secret** y listo, ya tenmos **gh_token** disponible para **build.yml** 
 
+Además de registrar el **Token**, para que **Actions** funcione, en el mismo menu izquierdo, ahora debemos ir a la opcion **General** de **Actions**
+
+![](Imagenes/Actions/ActionsGenerateToken_9.jpg)
+
+y Salvar la siguiente confoiguracion 
+
+![](Imagenes/Actions/ActionsGenerateToken_10.jpg)
+
+### boardlist.sh
 
 Siguiendo con el mismo ejemoplo **TermostatoM5Dial**, el bash **boardlist.sh** sería de la siguiente forma
 
 ``` bash
-
+# Genera el fichero parametros.env para pasar parametros al contenedor Docker. Como contenido incluye el nombre del ino y el fqbn del hardware utilizado
+# _ino="TermostatoM5Dial.ino"
+# _fqbn=esp32:esp32:stamp-s3 
 Genera_Parametros () {
     rm parametros.env
     touch parametros.env
@@ -157,7 +175,7 @@ Genera_Parametros () {
     esac
 }
 
-
+#Recorremos todos los Hardwares que utilizan este ino
 for cLinea in $(cat hardware)
 
 do
@@ -165,9 +183,9 @@ echo "------------------------"
 echo $cLinea
 echo "-------------------------"
 
+ # Si existe un hardware leido 
  if [ !  -z $cLinea ];then
        
-
         nLinea=$(grep "//Hardware Utilizado" -n ServerPic.h | cut -d ":" -f 1 )     #Buscamos la linea en ServerPic.h donde poner el hardware obtenido del fiochero harwad
         #------------------------------------------------------------------------------------------------
         # Ponemos en ServerPic.h el hardware con el que compilar
@@ -203,15 +221,24 @@ echo "-------------------------"
         Genera_Parametros $cModelo
 
 
-
-
+        #Elaboramos el nombre del bin que correpsonde a este Hardware con su numero de version
+        #y recuperamos el nombre original (master) del bin
         cInoVersion=$cIno"_$1.bin"
         cInoTmp="TermostatoM5Dial.bin"
 
+        #Llamamos al contenedor Docker 
+        #Para mas informacion de la imagen docker, visitar 
+        #       https://github.com/Jusaba/esp32-cli 
+        #       o 
+        #       https://hub.docker.com/repository/docker/jusaba/esp32-cli/general
 
         docker run --rm -v ${2}/Librerias:/root/Arduino/libraries -v ${2}:/home/bin/esp32 --env-file parametros.env -i jusaba/esp32-cli:latest
 
+        # Renombremos el bin master al bin con numero de version correspondiente a este hardware
+
         mv $cInoTmp $cInoVersion
+
+        # Subimos el bin obtenido a Serverpic
         curl  http://picservertest.jusaba.es:2001/firmware -F "file=@$cInoVersion"
 
 
