@@ -1,10 +1,12 @@
 Actions es una solución de integración continua en GitHub.
 
-Vamos a utilizar Actions para compilar y distribuir las nuevas versiones del software de los dispositivos. Para conseguirlo, es imprescindible configuras GitHub Actions de forma que cuando subamos una nueva versión de software a GitHub se desencadenen las acciones para compilar esta nueva versión y se distribuya entre los dispositivos que utilicen ese software. 
+Vamos a utilizar Actions para compilar y distribuir las nuevas versiones del software de los dispositivos. Para conseguirlo, es imprescindible 
+configuras GitHub Actions de forma que cuando subamos una nueva versión de software a GitHub se desencadenen las acciones para compilar esta 
+nueva versión y se distribuya entre los dispositivos que utilicen ese software. 
 
 Para que Actions actue en GitHub, incluiremos un fichero **build.yml** en **.github\workflows** en nuestra carpeta de trabajo
 
-Como ejemplo, esto seria el  **build.yml** para el proyecto **TermostatoM5Dial**
+Como ejemplo, esto sería el  **build.yml** debidamente comentado  para el proyecto **TermostatoM5Dial**
 
 ``` bash
 name: Build de TermostatoM5Dial
@@ -29,7 +31,7 @@ jobs:
           sed -i "${nLinea} d" ServerPic.h
           sed -i "${nLinea} s|^|\t#define VBuild  \"${{ github.run_number }}\"\n|" ServerPic.h
       
-      # Hacemos Push del nuevo ServerPic.h con el comentario [skip ci] para no 'disparar' Actions 
+      # Hacemos Push del nuevo ServerPic.h con el comentario [skip ci] para no volver a 'disparar' Actions 
       - name: Commit version update
         run: |
           git config --global user.name 'Github action'
@@ -38,8 +40,8 @@ jobs:
           git commit -am "[skip ci] version actualizada"
           git push
       
-      # Creamos en el espacion de trabajo los direcotrios librerias y librerias/Serverpic
-      # En librerias copiaremso las carpetas de jusaba/Librerias-Cli
+      # Creamos en el espacio de trabajo los direcotrios librerias y librerias/Serverpic
+      # En librerias copiaremos las carpetas de jusaba/Librerias-Cli
       # En librerias/Serverpic dejaremos los ficheros correrspondientes a la libreria de Serverpic almacenados en jusaba/LibreriasServerpic
       - name: Crear carpetas librerias
         run: |
@@ -83,11 +85,43 @@ jobs:
 
       # Llamamos a boardlist.sh que es un ficehro bash que recorrera todos los hardwares utilizados
       # y llamara a Docker ESP32-Cli con los parametro necesarios para cada Hardware   
+      # A boardlist.sh le pasamos los parametros Numero de compilacion y Nombre del area de trabajo 
       - name: Leer líneas de Hardware y Compilar
         run: |
           sh boardlist.sh ${{ github.run_number }} ${{ github.workspace }}
 
 ```
+Como se observa, en **build.yml**, para acceder a otros repositorios utilizamos la variable secreta **gh_token**. Para crear esta variable, 
+vamos a la opcion **Settings**
+
+![](Imagenes/TeamCityGit/GitTeamCitySetting.jpg)
+
+Ahora se debe seleccionar **Developer settings**
+
+![](Imagenes/TeamCityGit/GitTeamCityDeveloper.jpg)
+
+Seleccionamos ahora la opción **Personal access tokens**
+
+![](Imagenes/TeamCityGit/GitTeamCityGenerateToken.jpg)
+
+Pulsamos el boton **Generate New Token** y nos aparece una ventana para generar el Token, en esa ventana ponemos una referencia para el Token **Token Actions**, le decimos que no expire y autorizamos todos los permisos
+
+![](Imagenes/Actions/ActionsGenerateToken_1.jpg)
+
+![](Imagenes/Actions/ActionsGenerateToken_2.jpg)
+
+![](Imagenes/Actions/ActionsGenerateToken_3.jpg)
+
+Pulsamos el boton **Generate Token**
+
+![](Imagenes/Actions/ActionsGenerateToken_3.jpg)
+
+La siguiente pantalla es la presentación de la clave **Token** que necesitaremos para configurar Acceder a los repositorios desde Actions.
+Se debe copiar uy guardar el **Token** porque se necesitará en cada uno de lso repositoriosa los que queramos agregar Actions y ya no podremos volver a obtener el contenido del Token desde Github
+
+![](Imagenes/TeamCityGit/GitTeamCityGenerateToken_3.jpg)
+
+
 
 Siguiendo con el mismo ejemoplo **TermostatoM5Dial**, el bash **boardlist.sh** sería de la siguiente forma
 
