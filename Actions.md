@@ -121,6 +121,25 @@ Se debe copiar uy guardar el **Token** porque se necesitará en cada uno de lso 
 
 ![](Imagenes/TeamCityGit/GitTeamCityGenerateToken_3.jpg)
 
+Ya tenemos el **Token**, para utilizarlo desde **build.yml** lo tenemos que registrar en el repositorio con el que vamos a trabajar, en este caso **TermostatoM5Dial**.
+
+Vamos a **Settings** del repositorio
+
+![](Imagenes/Actions/ActionsGenerateToken_5.jpg)
+
+En el menu izquierdo, seleccionamos **Actions** en **Secrets and variables**
+
+![](Imagenes/Actions/ActionsGenerateToken_6.jpg)
+
+Ahora, en la pestaña **Secrets** pulsamos el boton **New repository secret**
+
+![](Imagenes/Actions/ActionsGenerateToken_7.jpg)
+
+Escribimos el nombre del **Token** ( nen nuestro caso **gh_token** ) y escribimos el congtenido del **Token** que habíamso copiado y depositado en un sitio seguro anteriormente.
+
+![](Imagenes/Actions/ActionsGenerateToken_7.jpg)
+
+Pulsamos el boton **Add secret** y listo, ya tenmos **gh_token** disponible para **build.yml** 
 
 
 Siguiendo con el mismo ejemoplo **TermostatoM5Dial**, el bash **boardlist.sh** sería de la siguiente forma
